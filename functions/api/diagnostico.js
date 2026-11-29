@@ -36,7 +36,8 @@ export async function onRequestPost(context) {
   const empresa = limpiar(datos.empresa);
   const sistemas = limpiar(datos.sistemas);
 
-  if (!nombre || !correo || !empresa || !sistemas) {
+  // "sistemas" es opcional en el formulario (la persona puede no saberlo aún)
+  if (!nombre || !correo || !empresa) {
     return jsonRespuesta({ ok: false, error: "campos-faltantes" }, 400);
   }
   if (!CORREO_VALIDO.test(correo)) {
