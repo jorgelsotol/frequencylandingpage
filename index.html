@@ -1233,6 +1233,7 @@
       font-weight: 600;
       color: var(--tinta);
     }
+    .error-envio[hidden] { display: none; }
     .error-envio::before {
       content: "";
       flex: none;
@@ -1809,7 +1810,6 @@
               <button class="boton boton-pulso" type="submit">
                 <span class="texto-boton">Agendar diagnóstico</span>
               </button>
-              <!-- TODO: enlazar el aviso de privacidad real (requisito legal en México) -->
               <p class="aviso-formulario">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>. Solo usamos tus datos para contactarte.</p>
             </div>
 
