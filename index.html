@@ -1,392 +1,467 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FBF7F2">
-
-  <title>Frecuency · El analista de datos externo para tu PyME</title>
-  <meta name="description" content="Frecuency es el analista de datos externo para tu PyME: conectamos tus sistemas, ordenamos tus números y te los explicamos en español simple. Tu primer tablero en 2 semanas. Agenda un diagnóstico sin costo.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://frecuency.ai/">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" href="/favicon.svg">
-
-  <meta property="og:site_name" content="Frecuency">
-  <meta property="og:title" content="Frecuency · Tu data en tu idioma">
-  <meta property="og:description" content="El analista de datos externo para tu PyME: conectamos tus sistemas, ordenamos tus números y te los explicamos en español simple. Tu primer tablero en 2 semanas.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://frecuency.ai/">
-  <meta property="og:locale" content="es_MX">
-  <!-- TODO: crear la imagen social real de 1200x630 con el logo y el mensaje principal -->
-  <meta property="og:image" content="https://frecuency.ai/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Frecuency · Tu data en tu idioma">
-  <meta name="twitter:description" content="El analista de datos externo para tu PyME. Conectamos, ordenamos y explicamos tus números en español simple.">
-  <meta name="twitter:image" content="https://frecuency.ai/og-image.png">
-
-  <!-- Fuentes propias (carpeta /fonts, licencia OFL-1.1), sin Google Fonts -->
-  <link rel="preload" href="fonts/arimo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.classList.add('js');</script>
-
-  <!-- Diseño: app "Frecuency" de AI Studio (repo jorgelsotol/frecuency-2), llevada a HTML
-       estático. El CSS es el de Tailwind compilado desde esos componentes; para cambiar
-       clases que no existan aquí hay que recompilarlo desde ese repositorio. -->
-  <style>
-    @font-face { font-family: 'Arimo'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/arimo-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-    @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/space-mono-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-    @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/space-mono-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-    /* Sin JavaScript, el contenido se ve completo (las entradas suaves solo aplican con JS) */
-    html:not(.js) .scroll-reveal { opacity: 1; transform: none; }
-
-/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
-@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial;--tw-duration:initial;--tw-ease:initial;--tw-scale-x:1;--tw-scale-y:1;--tw-scale-z:1}}}@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:"Space Mono", "Courier New", monospace;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--container-lg:32rem;--container-xl:36rem;--container-2xl:42rem;--container-5xl:64rem;--font-weight-normal:400;--font-weight-medium:500;--font-weight-bold:700;--tracking-tight:-.025em;--leading-tight:1.25;--leading-relaxed:1.625;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--blur-sm:8px;--blur-xl:24px;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-tinta:#23205f;--color-papel:#fbf7f2;--color-pulso:#d73220;--color-frecuencia:#2d6be4;--color-frecuencia-deep:#2058c2;--color-violeta:#7b3ff2;--color-estable:#177e63;--color-ambar:#dfa032;--color-lila:#eae7f8;--color-durazno:#fde4d8;--color-menta:#dcefe6;--color-cielo:#deebfc;--color-humo:#e9e2d8;--color-grafito:#5a564f;--color-borde-suave:#23205f1a;--font-arimo:"Arimo", Arial, sans-serif;--radius-card:22px}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}html{scroll-behavior:smooth;color:#23205f;background-color:#fbf7f2;font-family:Arimo,Arial,sans-serif}body{min-height:100vh;margin:0;padding:0;overflow-x:hidden}}@layer components;@layer utilities{.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{inset-inline:0}.top-0{top:0}.left-0{left:0}.z-0{z-index:0}.z-10{z-index:10}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[110\]{z-index:110}.m-4{margin:calc(var(--spacing) * 4)}.mx-auto{margin-inline:auto}.my-4{margin-block:calc(var(--spacing) * 4)}.mt-0\.5{margin-top:calc(var(--spacing) * .5)}.mt-1{margin-top:var(--spacing)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mr-1\.5{margin-right:calc(var(--spacing) * 1.5)}.mb-1{margin-bottom:var(--spacing)}.ml-1{margin-left:var(--spacing)}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.h-1\.5{height:calc(var(--spacing) * 1.5)}.h-2{height:calc(var(--spacing) * 2)}.h-2\.5{height:calc(var(--spacing) * 2.5)}.h-3\.5{height:calc(var(--spacing) * 3.5)}.h-4{height:calc(var(--spacing) * 4)}.h-5{height:calc(var(--spacing) * 5)}.h-6{height:calc(var(--spacing) * 6)}.h-8{height:calc(var(--spacing) * 8)}.h-9{height:calc(var(--spacing) * 9)}.h-10{height:calc(var(--spacing) * 10)}.h-11{height:calc(var(--spacing) * 11)}.h-12{height:calc(var(--spacing) * 12)}.h-28{height:calc(var(--spacing) * 28)}.h-32{height:calc(var(--spacing) * 32)}.h-\[2px\]{height:2px}.h-full{height:100%}.min-h-\[34px\]{min-height:34px}.min-h-\[36px\]{min-height:36px}.min-h-\[40px\]{min-height:40px}.min-h-\[44px\]{min-height:44px}.min-h-\[52px\]{min-height:52px}.min-h-screen{min-height:100vh}.w-1\.5{width:calc(var(--spacing) * 1.5)}.w-2{width:calc(var(--spacing) * 2)}.w-2\.5{width:calc(var(--spacing) * 2.5)}.w-3\.5{width:calc(var(--spacing) * 3.5)}.w-4{width:calc(var(--spacing) * 4)}.w-5{width:calc(var(--spacing) * 5)}.w-6{width:calc(var(--spacing) * 6)}.w-8{width:calc(var(--spacing) * 8)}.w-9{width:calc(var(--spacing) * 9)}.w-full{width:100%}.max-w-2xl{max-width:var(--container-2xl)}.max-w-lg{max-width:var(--container-lg)}.max-w-md{max-width:var(--container-md)}.max-w-xl{max-width:var(--container-xl)}.min-w-0{min-width:0}.min-w-\[44px\]{min-width:44px}.shrink-0{flex-shrink:0}.origin-left{transform-origin:0}.rotate-180{rotate:180deg}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.cursor-pointer{cursor:pointer}.scroll-mt-24{scroll-margin-top:calc(var(--spacing) * 24)}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-baseline{align-items:baseline}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.gap-0\.5{gap:calc(var(--spacing) * .5)}.gap-1{gap:var(--spacing)}.gap-1\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-2\.5{gap:calc(var(--spacing) * 2.5)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-3\.5{gap:calc(var(--spacing) * 3.5)}.gap-4{gap:calc(var(--spacing) * 4)}.gap-5{gap:calc(var(--spacing) * 5)}.gap-6{gap:calc(var(--spacing) * 6)}.gap-7{gap:calc(var(--spacing) * 7)}.gap-8{gap:calc(var(--spacing) * 8)}.self-start{align-self:flex-start}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-x-hidden{overflow-x:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-\[8px\]{border-radius:8px}.rounded-\[10px\]{border-radius:10px}.rounded-\[24px\]{border-radius:24px}.rounded-card{border-radius:var(--radius-card)}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-xl{border-radius:var(--radius-xl)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-l-2{border-left-style:var(--tw-border-style);border-left-width:2px}.border-ambar{border-color:var(--color-ambar)}.border-borde-suave{border-color:var(--color-borde-suave)}.border-borde-suave\/60{border-color:#23205f10}@supports (color:color-mix(in lab, red, red)){.border-borde-suave\/60{border-color:color-mix(in oklab, var(--color-borde-suave) 60%, transparent)}}.border-borde-suave\/70{border-color:#23205f12}@supports (color:color-mix(in lab, red, red)){.border-borde-suave\/70{border-color:color-mix(in oklab, var(--color-borde-suave) 70%, transparent)}}.border-borde-suave\/80{border-color:#23205f15}@supports (color:color-mix(in lab, red, red)){.border-borde-suave\/80{border-color:color-mix(in oklab, var(--color-borde-suave) 80%, transparent)}}.border-estable{border-color:var(--color-estable)}.border-estable\/20{border-color:#177e6333}@supports (color:color-mix(in lab, red, red)){.border-estable\/20{border-color:color-mix(in oklab, var(--color-estable) 20%, transparent)}}.border-estable\/25{border-color:#177e6340}@supports (color:color-mix(in lab, red, red)){.border-estable\/25{border-color:color-mix(in oklab, var(--color-estable) 25%, transparent)}}.border-frecuencia{border-color:var(--color-frecuencia)}.border-frecuencia\/15{border-color:#2d6be426}@supports (color:color-mix(in lab, red, red)){.border-frecuencia\/15{border-color:color-mix(in oklab, var(--color-frecuencia) 15%, transparent)}}.border-frecuencia\/30{border-color:#2d6be44d}@supports (color:color-mix(in lab, red, red)){.border-frecuencia\/30{border-color:color-mix(in oklab, var(--color-frecuencia) 30%, transparent)}}.border-frecuencia\/35{border-color:#2d6be459}@supports (color:color-mix(in lab, red, red)){.border-frecuencia\/35{border-color:color-mix(in oklab, var(--color-frecuencia) 35%, transparent)}}.border-frecuencia\/40{border-color:#2d6be466}@supports (color:color-mix(in lab, red, red)){.border-frecuencia\/40{border-color:color-mix(in oklab, var(--color-frecuencia) 40%, transparent)}}.border-pulso\/30{border-color:#d732204d}@supports (color:color-mix(in lab, red, red)){.border-pulso\/30{border-color:color-mix(in oklab, var(--color-pulso) 30%, transparent)}}.border-tinta\/25{border-color:#23205f40}@supports (color:color-mix(in lab, red, red)){.border-tinta\/25{border-color:color-mix(in oklab, var(--color-tinta) 25%, transparent)}}.bg-ambar{background-color:var(--color-ambar)}.bg-cielo{background-color:var(--color-cielo)}.bg-cielo\/40{background-color:#deebfc66}@supports (color:color-mix(in lab, red, red)){.bg-cielo\/40{background-color:color-mix(in oklab, var(--color-cielo) 40%, transparent)}}.bg-cielo\/70{background-color:#deebfcb3}@supports (color:color-mix(in lab, red, red)){.bg-cielo\/70{background-color:color-mix(in oklab, var(--color-cielo) 70%, transparent)}}.bg-cielo\/80{background-color:#deebfccc}@supports (color:color-mix(in lab, red, red)){.bg-cielo\/80{background-color:color-mix(in oklab, var(--color-cielo) 80%, transparent)}}.bg-durazno\/50{background-color:#fde4d880}@supports (color:color-mix(in lab, red, red)){.bg-durazno\/50{background-color:color-mix(in oklab, var(--color-durazno) 50%, transparent)}}.bg-durazno\/70{background-color:#fde4d8b3}@supports (color:color-mix(in lab, red, red)){.bg-durazno\/70{background-color:color-mix(in oklab, var(--color-durazno) 70%, transparent)}}.bg-estable{background-color:var(--color-estable)}.bg-frecuencia{background-color:var(--color-frecuencia)}.bg-frecuencia-deep{background-color:var(--color-frecuencia-deep)}.bg-humo{background-color:var(--color-humo)}.bg-lila{background-color:var(--color-lila)}.bg-menta{background-color:var(--color-menta)}.bg-menta\/50{background-color:#dcefe680}@supports (color:color-mix(in lab, red, red)){.bg-menta\/50{background-color:color-mix(in oklab, var(--color-menta) 50%, transparent)}}.bg-menta\/55{background-color:#dcefe68c}@supports (color:color-mix(in lab, red, red)){.bg-menta\/55{background-color:color-mix(in oklab, var(--color-menta) 55%, transparent)}}.bg-papel{background-color:var(--color-papel)}.bg-papel\/60{background-color:#fbf7f299}@supports (color:color-mix(in lab, red, red)){.bg-papel\/60{background-color:color-mix(in oklab, var(--color-papel) 60%, transparent)}}.bg-papel\/70{background-color:#fbf7f2b3}@supports (color:color-mix(in lab, red, red)){.bg-papel\/70{background-color:color-mix(in oklab, var(--color-papel) 70%, transparent)}}.bg-tinta\/40{background-color:#23205f66}@supports (color:color-mix(in lab, red, red)){.bg-tinta\/40{background-color:color-mix(in oklab, var(--color-tinta) 40%, transparent)}}.bg-white{background-color:var(--color-white)}.bg-white\/75{background-color:#ffffffbf}@supports (color:color-mix(in lab, red, red)){.bg-white\/75{background-color:color-mix(in oklab, var(--color-white) 75%, transparent)}}.bg-white\/80{background-color:#fffc}@supports (color:color-mix(in lab, red, red)){.bg-white\/80{background-color:color-mix(in oklab, var(--color-white) 80%, transparent)}}.bg-white\/85{background-color:#ffffffd9}@supports (color:color-mix(in lab, red, red)){.bg-white\/85{background-color:color-mix(in oklab, var(--color-white) 85%, transparent)}}.bg-white\/92{background-color:#ffffffeb}@supports (color:color-mix(in lab, red, red)){.bg-white\/92{background-color:color-mix(in oklab, var(--color-white) 92%, transparent)}}.p-2{padding:calc(var(--spacing) * 2)}.p-2\.5{padding:calc(var(--spacing) * 2.5)}.p-3{padding:calc(var(--spacing) * 3)}.p-3\.5{padding:calc(var(--spacing) * 3.5)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.p-6{padding:calc(var(--spacing) * 6)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-3\.5{padding-inline:calc(var(--spacing) * 3.5)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-0\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\.5{padding-block:calc(var(--spacing) * 2.5)}.py-6{padding-block:calc(var(--spacing) * 6)}.py-8{padding-block:calc(var(--spacing) * 8)}.pt-0\.5{padding-top:calc(var(--spacing) * .5)}.pt-1{padding-top:var(--spacing)}.pt-2{padding-top:calc(var(--spacing) * 2)}.pt-3{padding-top:calc(var(--spacing) * 3)}.pt-4{padding-top:calc(var(--spacing) * 4)}.pr-1{padding-right:var(--spacing)}.pb-1{padding-bottom:var(--spacing)}.pb-2{padding-bottom:calc(var(--spacing) * 2)}.pb-3{padding-bottom:calc(var(--spacing) * 3)}.pb-3\.5{padding-bottom:calc(var(--spacing) * 3.5)}.pb-4{padding-bottom:calc(var(--spacing) * 4)}.pb-6{padding-bottom:calc(var(--spacing) * 6)}.pb-8{padding-bottom:calc(var(--spacing) * 8)}.pb-20{padding-bottom:calc(var(--spacing) * 20)}.text-center{text-align:center}.text-left{text-align:left}.align-middle{vertical-align:middle}.font-arimo{font-family:var(--font-arimo)}.font-mono{font-family:var(--font-mono)}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12\.5px\]{font-size:12.5px}.text-\[12px\]{font-size:12px}.text-\[13\.5px\]{font-size:13.5px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[19px\]{font-size:19px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[32px\]{font-size:32px}.text-\[34px\]{font-size:34px}.text-\[36px\]{font-size:36px}.leading-\[1\.05\]{--tw-leading:1.05;line-height:1.05}.leading-\[1\.5\]{--tw-leading:1.5;line-height:1.5}.leading-\[1\.55\]{--tw-leading:1.55;line-height:1.55}.leading-\[1\.58\]{--tw-leading:1.58;line-height:1.58}.leading-relaxed{--tw-leading:var(--leading-relaxed);line-height:var(--leading-relaxed)}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.tracking-\[-0\.02em\]{--tw-tracking:-.02em;letter-spacing:-.02em}.tracking-\[-0\.03em\]{--tw-tracking:-.03em;letter-spacing:-.03em}.tracking-\[-0\.04em\]{--tw-tracking:-.04em;letter-spacing:-.04em}.tracking-\[0\.1em\]{--tw-tracking:.1em;letter-spacing:.1em}.tracking-\[0\.08em\]{--tw-tracking:.08em;letter-spacing:.08em}.tracking-\[0\.10em\]{--tw-tracking:.1em;letter-spacing:.1em}.tracking-\[0\.12em\]{--tw-tracking:.12em;letter-spacing:.12em}.tracking-\[0\.16em\]{--tw-tracking:.16em;letter-spacing:.16em}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.text-balance{text-wrap:balance}.whitespace-nowrap{white-space:nowrap}.text-ambar{color:var(--color-ambar)}.text-estable{color:var(--color-estable)}.text-frecuencia{color:var(--color-frecuencia)}.text-grafito{color:var(--color-grafito)}.text-pulso{color:var(--color-pulso)}.text-tinta{color:var(--color-tinta)}.text-violeta{color:var(--color-violeta)}.text-white{color:var(--color-white)}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, )}.no-underline{text-decoration-line:none}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_18px_40px_-15px_rgba\(35\,32\,95\,0\.22\)\]{--tw-shadow:0 18px 40px -15px var(--tw-shadow-color,#23205f38);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-cta{--tw-shadow:0 18px 38px -14px var(--tw-shadow-color,#2058c261);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-tarjeta{--tw-shadow:0 24px 60px -30px var(--tw-shadow-color,#23205f1f);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-ventana{--tw-shadow:0 35px 80px -35px var(--tw-shadow-color,#23205f3d);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-vidrio{--tw-shadow:0 16px 36px -20px var(--tw-shadow-color,#23205f2e);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(var(--blur-sm));-webkit-backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, )}.backdrop-blur-xl{--tw-backdrop-blur:blur(var(--blur-xl));-webkit-backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, )}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-all{transition-property:all;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-75{--tw-duration:75ms;transition-duration:75ms}.duration-200{--tw-duration:.2s;transition-duration:.2s}.ease-linear{--tw-ease:linear;transition-timing-function:linear}.selection\:bg-menta ::selection{background-color:var(--color-menta)}.selection\:bg-menta::selection{background-color:var(--color-menta)}.selection\:text-tinta ::selection{color:var(--color-tinta)}.selection\:text-tinta::selection{color:var(--color-tinta)}.placeholder\:text-grafito\/70::placeholder{color:#5a564fb3}@supports (color:color-mix(in lab, red, red)){.placeholder\:text-grafito\/70::placeholder{color:color-mix(in oklab, var(--color-grafito) 70%, transparent)}}@media (hover:hover){.hover\:bg-frecuencia:hover{background-color:var(--color-frecuencia)}.hover\:bg-papel:hover{background-color:var(--color-papel)}.hover\:bg-white:hover{background-color:var(--color-white)}.hover\:bg-white\/60:hover{background-color:#fff9}@supports (color:color-mix(in lab, red, red)){.hover\:bg-white\/60:hover{background-color:color-mix(in oklab, var(--color-white) 60%, transparent)}}.hover\:text-tinta:hover{color:var(--color-tinta)}.hover\:underline:hover{text-decoration-line:underline}}.focus\:border-frecuencia:focus{border-color:var(--color-frecuencia)}.focus\:ring-2:focus{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.focus\:ring-frecuencia\/30:focus{--tw-ring-color:#2d6be44d}@supports (color:color-mix(in lab, red, red)){.focus\:ring-frecuencia\/30:focus{--tw-ring-color:color-mix(in oklab, var(--color-frecuencia) 30%, transparent)}}.focus\:ring-frecuencia\/35:focus{--tw-ring-color:#2d6be459}@supports (color:color-mix(in lab, red, red)){.focus\:ring-frecuencia\/35:focus{--tw-ring-color:color-mix(in oklab, var(--color-frecuencia) 35%, transparent)}}.focus\:outline-none:focus{--tw-outline-style:none;outline-style:none}.focus-visible\:ring-2:focus-visible{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.focus-visible\:ring-frecuencia:focus-visible{--tw-ring-color:var(--color-frecuencia)}.focus-visible\:ring-offset-2:focus-visible{--tw-ring-offset-width:2px;--tw-ring-offset-shadow:var(--tw-ring-inset, ) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color)}.focus-visible\:outline-none:focus-visible{--tw-outline-style:none;outline-style:none}.active\:scale-95:active{--tw-scale-x:95%;--tw-scale-y:95%;--tw-scale-z:95%;scale:var(--tw-scale-x) var(--tw-scale-y)}.active\:scale-\[0\.99\]:active{scale:.99}.aria-busy\:opacity-75[aria-busy=true]{opacity:.75}@media (width>=40rem){.sm\:h-12{height:calc(var(--spacing) * 12)}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-7{padding:calc(var(--spacing) * 7)}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[15px\]{font-size:15px}.sm\:text-\[26px\]{font-size:26px}.sm\:text-\[38px\]{font-size:38px}.sm\:text-\[42px\]{font-size:42px}}@media (width>=64rem){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:h-9{height:calc(var(--spacing) * 9)}.lg\:max-w-5xl{max-width:var(--container-5xl)}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:gap-4{gap:calc(var(--spacing) * 4)}.lg\:gap-5{gap:calc(var(--spacing) * 5)}.lg\:gap-8{gap:calc(var(--spacing) * 8)}.lg\:gap-10{gap:calc(var(--spacing) * 10)}.lg\:p-4{padding:calc(var(--spacing) * 4)}.lg\:px-6{padding-inline:calc(var(--spacing) * 6)}.lg\:py-10{padding-block:calc(var(--spacing) * 10)}.lg\:pt-8{padding-top:calc(var(--spacing) * 8)}.lg\:pb-12{padding-bottom:calc(var(--spacing) * 12)}.lg\:text-\[15px\]{font-size:15px}.lg\:text-\[17px\]{font-size:17px}.lg\:text-\[32px\]{font-size:32px}.lg\:text-\[34px\]{font-size:34px}.lg\:text-\[52px\]{font-size:52px}}}.grid-bg{background-image:linear-gradient(#23205f09 1px,#0000 1px),linear-gradient(90deg,#23205f09 1px,#0000 1px);background-size:32px 32px}.pb-safe{padding-bottom:env(safe-area-inset-bottom,16px)}.pt-safe{padding-top:env(safe-area-inset-top,12px)}.scroll-reveal{opacity:0;will-change:opacity, transform;transition:opacity .28s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.16,1,.3,1);transform:translateY(8px)}.scroll-reveal.is-revealed{opacity:1;transform:translateY(0)}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-reveal{opacity:1!important;transition:none!important;transform:none!important}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-ordinal{syntax:"*";inherits:false}@property --tw-slashed-zero{syntax:"*";inherits:false}@property --tw-numeric-figure{syntax:"*";inherits:false}@property --tw-numeric-spacing{syntax:"*";inherits:false}@property --tw-numeric-fraction{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-scale-x{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-y{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-z{syntax:"*";inherits:false;initial-value:1}
-
-  </style>
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Frecuency",
-  "url": "https://frecuency.ai",
-  "logo": "https://frecuency.ai/favicon.svg",
-  "description": "El analista de datos externo para empresas pequeñas y medianas. Conectamos tus sistemas, ordenamos tus números y te los explicamos en español simple.",
-  "areaServed": "MX",
-  "inLanguage": "es-MX"
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frecuency · El analista de datos externo para tu PyME</title>
+<meta name="description" content="Frecuency es el analista de datos que tu PyME no tiene. Conectamos tus sistemas, ordenamos tus números y te los explicamos en español simple. Tu primer tablero en 2 semanas.">
+<meta name="theme-color" content="#FBF7F2">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Frecuency">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frecuency">
+<meta property="og:title" content="Frecuency · Tu data en tu idioma">
+<meta property="og:description" content="El analista de datos externo para empresas pequeñas y medianas de Latinoamérica.">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://frecuency.ai/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Frecuency · Tu data en tu idioma">
+<meta name="twitter:description" content="El analista de datos externo para empresas pequeñas y medianas de Latinoamérica.">
+<link rel="canonical" href="https://frecuency.ai/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-500-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fuentes propias (OFL 1.1, ver /fonts). Newsreader fija en 500 con tamaño óptico. */
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/newsreader-latin-500-opsz.woff2) format('woff2')}
+:root{
+  --papel:#FBF7F2; --blanco:#FFFFFF; --humo:#E9E2D8; --tinta:#23205F; --grafito:#5A564F;
+  --frecuencia:#2349C9; --frecuencia-hover:#1B3AA6; --estable:#177E63; --estable-texto:#11634E;
+  --pulso:#D73220; --pulso-texto:#A8261A; --ambar-texto:#8A5A0A; --estable-tinte:#DCEFE6;
+  --borde:rgba(35,32,95,.22); --borde-suave:rgba(35,32,95,.10); --borde-campo:rgba(35,32,95,.25);
+  --cuadricula:rgba(35,32,95,.10);
+  --titulo:'Newsreader',Georgia,serif; --texto:'Schibsted Grotesk',Arial,sans-serif;
+  --mx:80px; --sec:64px;
 }
-  </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Necesito saber de datos o tener equipo técnico?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Para nada. Justamente existimos para que no necesites contratar analistas costosos ni aprender herramientas complejas como SQL o Python. Nosotros nos encargamos de conectar tus fuentes, limpiar los datos y entregarte diagnósticos y resúmenes semanales en español simple y accionable."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué sistemas pueden conectar?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Los más comunes: punto de venta, CRM, ecommerce, hojas de cálculo y bases de datos. Si tu sistema puede exportar datos, casi seguro podemos trabajar con él. En el diagnóstico lo confirmamos sin costo."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿En cuánto tiempo veo resultados?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Tu primer tablero queda funcionando unas 2 semanas después de conectar tus sistemas. Desde ese momento empiezas a recibir reportes narrados con tus números reales."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué pasa si mis datos están desordenados?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Es lo normal, casi nadie los tiene perfectos. Ordenarlos es parte del arranque: limpiamos, cruzamos y modelamos tus números para que cuadren. Esa es justo la parte más valiosa de nuestro trabajo."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cómo cuidan mis datos?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Accedemos solo a lo necesario, de preferencia en modo de solo lectura, y no compartimos tu información con nadie."
-      }
-    }
-  ]
+@media (max-width:1024px){:root{--mx:40px;--sec:48px}}
+@media (max-width:640px){:root{--mx:20px;--sec:40px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:var(--frecuencia)}
+a:hover{color:var(--tinta)}
+:focus-visible{outline:2px solid var(--frecuencia);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--mx)}
+.sec{padding:var(--sec) 0}
+.grid{background-color:var(--papel);background-image:linear-gradient(var(--cuadricula) 1px,transparent 1px),linear-gradient(90deg,var(--cuadricula) 1px,transparent 1px);background-size:24px 24px}
+.blanco{background:var(--blanco)}
+.tinta{background:var(--tinta);color:var(--papel)}
+.h1{font-family:var(--titulo);font-weight:500;font-size:52px;line-height:1.05;letter-spacing:-.02em}
+.h2{font-family:var(--titulo);font-weight:500;font-size:34px;line-height:1.15;letter-spacing:-.015em}
+.dato{font-family:var(--titulo);font-weight:500;font-size:46px;line-height:1;letter-spacing:-.01em}
+.dot{color:var(--pulso)}
+.tinta .dot{color:#FF6A55}
+.lead{font-size:17px;line-height:1.6;color:var(--grafito);max-width:760px}
+.caps{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+.t18{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.body{color:var(--grafito);max-width:340px}
+.stack{display:flex;flex-direction:column}
+svg.i{flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter}
+/* botones */
+.btn{font-family:var(--texto);font-weight:700;border-radius:6px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms cubic-bezier(.4,0,.2,1)}
+.btn-lg{height:48px;padding:0 20px;font-size:16px}
+.btn-sm{height:36px;padding:0 12px;font-size:13px}
+.btn-p{background:var(--frecuencia);color:#fff}
+.btn-p:hover{background:var(--frecuencia-hover);color:#fff}
+.btn-s{background:var(--blanco);color:var(--tinta);border-color:var(--borde)}
+.btn-s:hover{background:var(--papel);color:var(--tinta)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn[aria-busy="true"]{opacity:1;cursor:default}
+.spin{display:inline-block;width:16px;height:16px;border-radius:99px;border:2px solid currentColor;border-right-color:transparent;animation:g 800ms linear infinite}
+.spin[hidden]{display:none}
+@keyframes g{to{transform:rotate(360deg)}}
+/* barra */
+.bar{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--borde-suave)}
+.bar .wrap{height:68px;display:flex;align-items:center;gap:40px}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--tinta);font-weight:700;font-size:18px;letter-spacing:-.03em;line-height:1}
+.logo:hover{color:var(--tinta)}
+.logo .dot{color:var(--pulso)}
+.nav{display:flex;gap:24px;margin-left:auto}
+.nav a{font-size:14px;color:var(--tinta);text-decoration:none}
+.nav a:hover{color:var(--frecuencia);text-decoration:underline;text-underline-offset:4px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--borde);border-radius:6px;background:var(--blanco);color:var(--tinta);cursor:pointer;align-items:center;justify-content:center}
+.menu{display:none}
+@media (max-width:960px){
+  .nav,.bar .btn-sm{display:none}
+  .burger{display:inline-flex}
+  .menu{position:fixed;inset:0;z-index:30;background:var(--papel);padding:0 var(--mx) 40px;flex-direction:column;gap:32px}
+  .menu.open{display:flex}
+  .menu .top{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--borde-suave)}
+  .menu nav{display:flex;flex-direction:column}
+  .menu nav a{font-family:var(--titulo);font-size:34px;line-height:1.15;color:var(--tinta);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--borde-suave)}
+  .menu .btn{width:100%}
 }
-  </script>
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero .txt{display:flex;flex-direction:column;gap:20px}
+.hero .lead{color:var(--tinta);max-width:560px}
+.hero .acc{display:flex;gap:12px;flex-wrap:wrap}
+.circ{position:relative;display:inline-block}
+.circ svg{position:absolute;left:-4px;top:-4px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible}
+.cifras{display:flex;gap:40px;padding-top:24px;border-top:1px solid var(--tinta);margin-top:48px}
+.cifras>div{display:flex;flex-direction:column;gap:4px}
+.cifras .caps{color:var(--grafito)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+/* tarjeta hero */
+.card{background:var(--blanco);border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+.tabs{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--papel);border-bottom:1px solid var(--borde-suave);flex-wrap:wrap}
+.tabs .l{display:flex;gap:4px;flex-wrap:wrap}
+.tab{height:36px;padding:0 12px;border-radius:6px;display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:500;color:var(--grafito);border:1px solid transparent}
+.tab.on{font-weight:700;color:var(--tinta);background:var(--blanco);border-color:var(--borde)}
+.pt{width:6px;height:6px;border-radius:99px;flex:none}
+.pt7{width:7px;height:7px;border-radius:99px;flex:none}
+.est{display:inline-flex;gap:4px;align-items:center}
+.cb{padding:16px;display:flex;flex-direction:column;gap:8px}
+.cb .fila{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sube{display:inline-flex;gap:4px;align-items:center;font-size:14px;font-weight:700;color:var(--estable-texto)}
+.graf{border:1px solid var(--borde-suave);border-radius:6px;padding:12px}
+.asoc{background:var(--papel);border:1px solid var(--borde-suave);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.asoc .pie{border-top:1px solid var(--borde-suave);padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.asoc .pie span:first-child{display:inline-flex;gap:8px;align-items:center}
+.asoc .pie a{font-weight:700;white-space:nowrap}
+/* problema / qué hacemos */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.sint{border-top:1px solid var(--tinta);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.sint .caps{color:var(--grafito)}
+@media (max-width:900px){.tres{grid-template-columns:1fr;gap:32px}}
+/* proceso */
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.paso{background:var(--blanco);border:1px solid var(--borde-suave);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.paso .top{display:flex;justify-content:space-between}
+.paso .caps:first-child{color:var(--frecuencia)}
+.paso .n{font-size:11px;font-weight:700;color:var(--grafito)}
+.paso .fill{flex:1}
+.paso .det{border-top:1px solid var(--borde-suave);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.paso .r{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--grafito)}
+.paso .r b{color:var(--estable-texto)}
+.paso .r b.w{color:var(--ambar-texto)}
+.paso .q{background:var(--papel);border-radius:6px;padding:8px 12px;font-size:14px;color:var(--tinta)}
+@media (max-width:900px){.pasos{grid-template-columns:1fr}}
+/* certeza */
+.cert{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cert>div{display:flex;flex-direction:column;gap:12px;padding-top:16px}
+.cert .caps{display:inline-flex;gap:4px;align-items:center}
+.cert .q{font-size:17px;line-height:1.5;font-weight:500}
+.cert p{color:#D9D4CC;max-width:440px}
+.tinta .lead{color:#D9D4CC}
+@media (max-width:640px){.cert{grid-template-columns:1fr;gap:32px}}
+/* precios + formulario */
+.pf{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.pf .izq{display:flex;flex-direction:column;gap:16px}
+.hoja{background:var(--blanco);border:1px solid var(--borde-suave);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.hoja .caps{color:var(--grafito)}
+.hoja small{font-family:var(--texto);font-size:14px;color:var(--grafito);letter-spacing:0}
+.hoja .sep{border-top:1px solid var(--borde-suave);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.hoja .li{display:flex;gap:8px;align-items:center}
+.hoja .li i{width:6px;height:6px;background:var(--frecuencia);flex:none}
+.ok{display:flex;gap:8px;align-items:flex-start;background:var(--estable-tinte);border-radius:8px;padding:12px;font-size:14px;line-height:1.45;font-weight:500;color:var(--tinta)}
+.ok svg{color:var(--estable-texto)}
+.form{background:var(--blanco);border:1px solid var(--borde-suave);border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campos .full{grid-column:1/-1}
+.campo{display:flex;flex-direction:column;gap:4px}
+.campo label,.campo .lbl{font-size:12px;font-weight:700;color:var(--tinta)}
+.campo input[type=text],.campo input[type=email]{height:44px;border:1px solid var(--borde-campo);border-radius:6px;background:var(--papel);padding:0 12px;font:400 14px var(--texto);color:var(--tinta);width:100%}
+.campo input::placeholder{color:var(--grafito)}
+.campo input:focus{outline:none;border-color:var(--frecuencia);box-shadow:0 0 0 3px rgba(35,73,201,.25)}
+.campo.err input{border-color:var(--pulso);box-shadow:inset 0 0 0 1px var(--pulso)}
+.msg{display:none;gap:4px;align-items:center;font-size:12px;color:var(--pulso-texto)}
+.campo.err .msg{display:flex}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chip span{height:36px;padding:0 12px;border:1px solid var(--borde);border-radius:6px;background:var(--papel);display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--tinta);transition:background-color 150ms}
+.chip input:checked+span{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.chip input:focus-visible+span{outline:2px solid var(--frecuencia);outline-offset:2px}
+.alerta{display:none;gap:8px;align-items:flex-start;background:#FBE3DF;border-radius:8px;padding:12px;font-size:14px;line-height:1.45;font-weight:500;color:var(--tinta)}
+.alerta svg{color:var(--pulso-texto)}
+.form.fallo .alerta{display:flex}
+.nota{font-size:12px;color:var(--grafito);text-align:center}
+.form .btn{width:100%}
+.listo{display:none;flex-direction:column;gap:16px}
+.form.enviado .listo{display:flex}
+.form.enviado .normal{display:none}
+.listo .ico{width:40px;height:40px;border-radius:99px;background:var(--estable-tinte);color:var(--estable-texto);display:flex;align-items:center;justify-content:center}
+@media (max-width:900px){.pf{grid-template-columns:1fr}}
+@media (max-width:640px){.form{padding:24px 20px}.campos{grid-template-columns:1fr}}
+/* preguntas */
+.faq{border-bottom:1px solid var(--borde-suave)}
+.faq details{border-top:1px solid var(--borde-suave)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:18px;font-weight:700;color:var(--tinta)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{color:var(--tinta);transition:transform 150ms}
+.faq details[open] summary svg{transform:rotate(180deg);color:var(--frecuencia)}
+.faq details p{color:var(--grafito);max-width:880px;padding:0 0 20px}
+/* pie */
+footer{background:var(--papel);border-top:1px solid var(--borde-suave);padding:40px 0}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer .c{display:flex;flex-direction:column;gap:8px}
+footer .c .caps{color:var(--grafito)}
+footer .c a:not(.btn){font-size:14px;color:var(--tinta);text-decoration:none}
+footer .c a:not(.btn):hover{color:var(--frecuencia);text-decoration:underline}
+footer .frase{font-size:14px;line-height:1.5;color:var(--grafito);max-width:320px}
+footer .base{border-top:1px solid var(--borde-suave);padding-top:16px;margin-top:24px;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--grafito)}
+footer .base a{color:var(--grafito);text-decoration:underline}
+@media (max-width:900px){footer .cols{grid-template-columns:1fr 1fr}footer .cols .c:first-child{grid-column:1/-1}}
+@media (max-width:640px){footer .cols{grid-template-columns:1fr}footer .c .btn{width:100%;height:48px;font-size:16px}footer .base{flex-direction:column-reverse}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--tinta);color:var(--papel);padding:8px 12px;border-radius:6px;z-index:40}
+.skip:focus{left:8px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Frecuency", "url": "https://frecuency.ai/", "logo": "https://frecuency.ai/favicon.svg", "description": "El analista de datos externo para empresas pequeñas y medianas de Latinoamérica.", "areaServed": "Latinoamérica"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Necesito saber de datos o tener equipo técnico?", "acceptedAnswer": {"@type": "Answer", "text": "Para nada. Existimos para que no tengas que contratar analistas ni aprender herramientas como SQL o Python. Nosotros conectamos tus fuentes, limpiamos tus datos y te entregamos un reporte cada semana, en español simple y con lo que puedes usar."}}, {"@type": "Question", "name": "¿Qué sistemas pueden conectar?", "acceptedAnswer": {"@type": "Answer", "text": "Los más comunes: punto de venta, CRM, tienda en línea, hojas de cálculo y bases de datos. Si tu sistema puede exportar datos, casi seguro podemos trabajar con él. En el diagnóstico lo confirmamos sin costo."}}, {"@type": "Question", "name": "¿En cuánto tiempo veo resultados?", "acceptedAnswer": {"@type": "Answer", "text": "Tu primer tablero queda funcionando unas 2 semanas después de conectar tus sistemas. Desde ese momento empiezas a recibir reportes con tus números reales, explicados en español simple."}}, {"@type": "Question", "name": "¿Qué pasa si mis datos están desordenados?", "acceptedAnswer": {"@type": "Answer", "text": "Es lo normal. Casi nadie los tiene perfectos. Ordenarlos es parte del arranque: limpiamos y cruzamos tus números para que cuadren. Es la parte más valiosa de nuestro trabajo."}}, {"@type": "Question", "name": "¿Cómo cuidan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "Accedemos solo a lo necesario, de preferencia en modo de solo lectura, y no compartimos tu información con nadie."}}]}]</script>
 </head>
-<body class="bg-papel text-tinta font-arimo antialiased selection:bg-menta selection:text-tinta">
-<div id="inicio" class="min-h-screen bg-papel text-tinta font-arimo relative overflow-x-hidden"><div aria-hidden="true" class="fixed inset-0 grid-bg pointer-events-none z-0"></div><div aria-hidden="true" id="progreso-lectura" class="fixed top-0 left-0 w-full h-[2px] bg-frecuencia-deep origin-left z-[100] pointer-events-none transition-transform duration-75 ease-linear" style="transform:scaleX(0)"></div><header class="sticky top-0 inset-x-0 z-50 px-4 pt-safe pb-2"><div id="nav-pildora" data-compact="py-1.5 bg-white/92 backdrop-blur-xl shadow-[0_18px_40px_-15px_rgba(35,32,95,0.22)]" data-relaxed="py-2 bg-white/80 backdrop-blur-xl shadow-vidrio" class="max-w-md lg:max-w-5xl mx-auto px-4 border border-borde-suave rounded-full flex items-center justify-between gap-4 lg:gap-8 transition-all duration-200 py-2 bg-white/80 backdrop-blur-xl shadow-vidrio"><a href="#inicio" aria-label="Frecuency, inicio" class="flex items-center gap-2.5 text-tinta no-underline whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia rounded-full pr-1"><span class="w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 shadow-sm bg-frecuencia" aria-hidden="true"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24"><path d="M4 18 C 8 18 8 6 12 6 C 16 6 16 12 20 12" stroke="#ffffff" stroke-linecap="round" stroke-width="2.4"></path><circle cx="20" cy="12" fill="#D73220" r="2.4"></circle></svg></span><span class="font-bold text-[19px] tracking-[-0.02em] text-tinta">frecuency<span class="text-pulso">.</span></span></a><nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 text-[14px] font-medium text-grafito"><a href="#problema" class="hover:text-tinta transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4">El problema</a><a href="#que-hacemos" class="hover:text-tinta transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4">Qué hacemos</a><a href="#como-funciona" class="hover:text-tinta transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4">Proceso</a><a href="#precios" class="hover:text-tinta transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4">Precios</a><a href="#preguntas" class="hover:text-tinta transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4">Preguntas</a></nav><a href="#diagnostico-form" class="h-10 lg:h-9 px-4 rounded-full bg-frecuencia-deep hover:bg-frecuencia text-white text-[13px] font-bold tracking-tight shadow-cta flex items-center justify-center active:scale-95 transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-frecuencia">Agendar</a></div></header><main class="relative z-10 w-full max-w-md lg:max-w-5xl mx-auto px-4 lg:px-6 pb-20 pt-2 lg:pt-8 flex flex-col"><section class="pt-4 pb-8 lg:pb-12 flex flex-col gap-6 lg:gap-8"><div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"><div class="lg:col-span-6 flex flex-col gap-4"><div class="flex flex-col gap-3"><h1 class="text-[36px] sm:text-[42px] lg:text-[52px] font-bold leading-[1.05] tracking-[-0.04em] text-tinta text-balance">Tu data en tu idioma<span class="text-pulso">.</span></h1><p class="text-[16px] lg:text-[17px] leading-[1.58] text-grafito max-w-xl">Frecuency es el analista de datos que tu PyME no tiene: conectamos tus sistemas, ordenamos tus números y te los explicamos en español simple. Tu primer tablero en 2 semanas.</p></div><div class="flex flex-col sm:flex-row gap-2.5 pt-1"><a href="#diagnostico-form" class="h-12 px-6 flex items-center justify-center gap-2 rounded-full bg-frecuencia-deep hover:bg-frecuencia text-white font-bold text-[15px] shadow-cta active:scale-[0.99] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-frecuencia"><span>Agendar diagnóstico</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="#como-funciona" class="h-12 sm:h-12 px-5 flex items-center justify-center gap-1.5 rounded-full bg-white border border-borde-suave text-tinta font-bold text-[14px] hover:bg-papel transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia"><span>Ver cómo funciona</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down w-4 h-4 text-grafito" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a></div></div><div class="lg:col-span-6"><div class="rounded-[24px] bg-white border border-borde-suave shadow-ventana overflow-hidden" data-pw-root="" data-tab-active="bg-white text-tinta border border-borde-suave shadow-sm font-bold" data-tab-idle="text-grafito hover:text-tinta hover:bg-white/60"><div class="px-4 py-2.5 bg-white border-b border-borde-suave flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-full bg-humo border border-borde-suave shrink-0"></span><span class="w-2.5 h-2.5 rounded-full bg-humo border border-borde-suave shrink-0"></span><span class="w-2.5 h-2.5 rounded-full bg-humo border border-borde-suave shrink-0"></span><span class="text-[11px] font-mono tracking-[0.08em] text-grafito ml-1 truncate">app.frecuency.ai</span></div><span class="text-[11px] font-mono font-bold text-estable whitespace-nowrap shrink-0">En vivo</span></div><div role="tablist" aria-label="Fuentes conectadas en el tablero" class="px-4 py-2 bg-papel/60 border-b border-borde-suave flex items-center gap-1.5 overflow-x-auto"><button type="button" role="tab" aria-selected="true" data-pw-tab="pos" class="min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-mono font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia bg-white text-tinta border border-borde-suave shadow-sm font-bold"><span class="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle" style="background-color:#177E63" aria-hidden="true"></span>Punto de venta</button><button type="button" role="tab" aria-selected="false" data-pw-tab="crm" class="min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-mono font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia text-grafito hover:text-tinta hover:bg-white/60"><span class="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle" style="background-color:#2D6BE4" aria-hidden="true"></span>CRM de clientes</button><button type="button" role="tab" aria-selected="false" data-pw-tab="gastos" class="min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-mono font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia text-grafito hover:text-tinta hover:bg-white/60"><span class="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle" style="background-color:#5A564F" aria-hidden="true"></span>Hoja de gastos</button></div><div class="p-4 flex flex-col gap-1"><div class="flex items-center justify-between gap-2"><span class="text-[12px] font-mono uppercase tracking-[0.10em] text-grafito" data-pw="metricTitle">Ventas de la semana</span><span class="text-[11px] font-mono font-bold text-estable whitespace-nowrap shrink-0" data-pw="rangeStatus">Dentro del rango</span></div><div class="flex items-baseline gap-2.5 pt-0.5"><span class="text-[34px] font-bold tracking-[-0.04em] text-tinta tabular-nums" data-pw="metricValue">$128,400</span><span class="text-[13px] text-estable font-bold" data-pw="deltaText">↑ Subió 12%</span></div><p class="text-[12px] text-grafito" data-pw="comparisonNote">Comparado con la semana pasada · Dentro del rango esperado</p></div><div class="px-4 pb-2"><div class="w-full h-32 bg-papel/70 rounded-xl border border-borde-suave p-2.5 relative flex flex-col justify-end"><svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 320 80" role="img" aria-label="Gráfica de señal para Ventas de la semana" data-pw="svg"><rect fill="#DCEFE6" fill-opacity="0.45" height="38" rx="4" width="320" x="0" y="22" data-pw="band"></rect><line opacity="0.4" stroke="#177E63" stroke-dasharray="2 3" stroke-width="0.8" x1="0" x2="320" y1="22" y2="22" data-pw="bandTop"></line><line opacity="0.4" stroke="#177E63" stroke-dasharray="2 3" stroke-width="0.8" x1="0" x2="320" y1="60" y2="60" data-pw="bandBottom"></line><path d="M 0,55 L 25,48 L 48,62 L 75,44 L 105,52" fill="none" opacity="0.5" stroke="#5A564F" stroke-dasharray="3 3" stroke-width="1.8" data-pw="noise"></path><path d="M 105,52 C 140,54 165,34 195,36 C 225,38 250,22 285,14" fill="none" stroke="#2D6BE4" stroke-linecap="round" stroke-width="2.6" data-pw="signal"></path><circle cx="285" cy="14" fill="#D73220" r="4.5" data-pw="peak"></circle><circle cx="285" cy="14" fill="#D73220" fill-opacity="0.22" r="8" data-pw="peakHalo"></circle></svg><div class="flex justify-between text-[10px] font-mono text-grafito pt-1"><span>Ruido inicial</span><span class="text-frecuencia font-bold">Señal limpia</span><span class="text-pulso font-bold">Pico semanal</span></div></div></div><div class="m-4 mt-2 p-3.5 rounded-xl bg-cielo/40 border border-frecuencia/15 flex flex-col gap-2"><div class="flex items-center gap-1.5 text-[11px] font-mono font-bold text-frecuencia uppercase tracking-[0.1em]"><span class="w-2 h-2 rounded-full shrink-0" style="background-color:#2D6BE4" aria-hidden="true" data-pw="insightDot"></span><span data-pw="insightBadge">Asociación observada</span></div><p class="text-[13px] leading-[1.5] text-tinta" data-pw="insightText">El martes vendiste $18,200, 22% menos que tu martes normal. Coincidió con que el punto de venta estuvo caído de 2 a 5 pm. No lo damos por causa hasta confirmarlo.</p><div class="pt-1 border-t border-frecuencia/15"><button type="button" aria-expanded="false" aria-controls="pw-respuesta" data-pw="toggle" class="w-full min-h-[40px] px-3 py-2 rounded-lg bg-white/85 hover:bg-white border border-borde-suave text-left text-[12px] font-medium text-tinta flex items-center justify-between gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia"><span class="flex items-center gap-2 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square w-3.5 h-3.5 text-frecuencia shrink-0" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg><span class="truncate" data-pw="question">¿Por qué cayeron las ventas el martes?</span></span><span class="text-[11px] font-mono text-frecuencia shrink-0" data-pw="toggleLabel">Ver respuesta</span></button><div id="pw-respuesta" hidden="" data-pw="answer" class="mt-2 p-2.5 rounded-lg bg-white text-[12px] leading-relaxed text-grafito border border-borde-suave">Entre las 14:00 y las 17:00 el POS no registró cobros (0 tickets vs. 19 promedio). El resto del día mantuvo el ticket promedio habitual de $415.</div></div></div></div></div></div><div id="metricas-clave" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-4 pt-3"><div data-counter="1000" data-format="+{n}" data-locale="true" class="p-3.5 lg:p-4 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-0.5"><span data-counter-value="" class="text-[28px] font-bold leading-tight tracking-[-0.03em] font-arimo tabular-nums text-tinta">+1,000</span><span class="text-[11px] font-mono tracking-[0.08em] uppercase text-grafito">Negocios analizados</span></div><div data-counter="30" data-format="+{n}%" class="p-3.5 lg:p-4 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-0.5"><span data-counter-value="" class="text-[28px] font-bold leading-tight tracking-[-0.03em] font-arimo tabular-nums text-frecuencia">+30%</span><span class="text-[11px] font-mono tracking-[0.08em] uppercase text-grafito">Mejores decisiones</span></div><div data-counter="2" data-format="{n} sem" class="p-3.5 lg:p-4 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-0.5"><span data-counter-value="" class="text-[28px] font-bold leading-tight tracking-[-0.03em] font-arimo tabular-nums text-tinta">2 sem</span><span class="text-[11px] font-mono tracking-[0.08em] uppercase text-grafito">Al primer tablero</span></div><div data-counter="24" data-format="{n}/7" class="p-3.5 lg:p-4 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-0.5"><span data-counter-value="" class="text-[28px] font-bold leading-tight tracking-[-0.03em] font-arimo tabular-nums text-estable">24/7</span><span class="text-[11px] font-mono tracking-[0.08em] uppercase text-grafito">Tus datos al día</span></div></div></section><section class="py-8 flex flex-col gap-4 text-center scroll-reveal"><span class="text-[11px] font-mono uppercase tracking-[0.16em] text-grafito">Confían en Frecuency</span><div class="grid grid-cols-3 lg:grid-cols-6 gap-2.5 w-full pt-1"><div class="h-11 rounded-xl bg-white border border-borde-suave flex items-center justify-center text-[12px] sm:text-[13px] font-bold text-grafito tracking-tight">Norte &amp; Co.</div><div class="h-11 rounded-xl bg-white border border-borde-suave flex items-center justify-center text-[12px] sm:text-[13px] font-bold text-grafito tracking-tight">Casa Mila</div><div class="h-11 rounded-xl bg-white border border-borde-suave flex items-center justify-center text-[12px] sm:text-[13px] font-bold text-grafito tracking-tight">VERDANA</div><div class="h-11 rounded-xl bg-white border border-borde-suave flex items-center justify-center text-[12px] sm:text-[13px] font-bold text-grafito tracking-tight">Grupo Sol</div><div class="h-11 rounded-xl bg-white border border-borde-suave flex items-center justify-center text-[12px] sm:text-[13px] font-bold text-grafito tracking-tight">Lumina</div><div class="h-11 rounded-xl bg-white border border-borde-suave flex items-center justify-center text-[12px] sm:text-[13px] font-bold text-grafito tracking-tight">MERCATO</div></div></section><section id="problema" class="py-8 lg:py-10 flex flex-col gap-5 scroll-reveal"><div class="flex flex-col gap-2 max-w-2xl"><h2 class="text-[26px] lg:text-[34px] font-bold leading-tight tracking-[-0.03em] text-tinta text-balance">Tienes los datos. Te falta quien te los explique.</h2><p class="text-[14px] lg:text-[15px] text-grafito leading-relaxed">Frecuency es el analista de datos externo para empresas que no tienen equipo de datos. Porque el problema casi nunca es la falta de información. Es esto:</p></div><div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 lg:gap-5"><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-2"><span class="text-[11px] font-mono text-grafito uppercase tracking-[0.12em]">01. Síntoma</span><h3 class="text-[18px] font-bold tracking-tight text-tinta">Información regada</h3><p class="text-[13.5px] text-grafito leading-relaxed">Tus ventas viven en el punto de venta, tus clientes en el CRM y tus gastos en Excel. Nada se habla entre sí.</p></article><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-2"><span class="text-[11px] font-mono text-grafito uppercase tracking-[0.12em]">02. Síntoma</span><h3 class="text-[18px] font-bold tracking-tight text-tinta">Nadie que la traduzca</h3><p class="text-[13.5px] text-grafito leading-relaxed">Los reportes existen, pero nadie te dice qué significan ni qué hacer con ellos. Los abres, los miras y los cierras.</p></article><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-2"><span class="text-[11px] font-mono text-grafito uppercase tracking-[0.12em]">03. Síntoma</span><h3 class="text-[18px] font-bold tracking-tight text-tinta">Decisiones a ciegas</h3><p class="text-[13.5px] text-grafito leading-relaxed">Sin números claros, decides por intuición. A veces sale bien. A veces cuesta caro y no sabes por qué.</p></article></div></section><section id="que-hacemos" class="py-8 lg:py-10 flex flex-col gap-5 scroll-reveal"><div class="flex flex-col gap-1.5 max-w-2xl"><h2 class="text-[26px] lg:text-[34px] font-bold leading-tight tracking-[-0.03em] text-tinta text-balance">Tu analista de datos externo: conecta, ordena, explica.</h2></div><div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 lg:gap-5"><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-2"><div class="w-9 h-9 rounded-lg bg-cielo flex items-center justify-center text-frecuencia mb-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2 lucide-link-2 w-5 h-5" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><line x1="8" x2="16" y1="12" y2="12"></line></svg></div><h3 class="text-[18px] font-bold text-tinta">Conectamos</h3><p class="text-[13.5px] text-grafito leading-relaxed">Tu punto de venta, tu CRM, tu ecommerce y tus hojas de cálculo, todos en un mismo lugar.</p></article><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-2"><div class="w-9 h-9 rounded-lg bg-lila flex items-center justify-center text-violeta mb-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers w-5 h-5" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg></div><h3 class="text-[18px] font-bold text-tinta">Ordenamos</h3><p class="text-[13.5px] text-grafito leading-relaxed">Limpiamos y modelamos tus números para que cuadren. Esta es la parte difícil, y la que más cuidamos.</p></article><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-2"><div class="w-9 h-9 rounded-lg bg-menta flex items-center justify-center text-estable mb-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square w-5 h-5" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg></div><h3 class="text-[18px] font-bold text-tinta">Explicamos</h3><p class="text-[13.5px] text-grafito leading-relaxed">Cada semana sabes qué pasó, si es normal y qué conviene mirar. En español simple, sin tecnicismos.</p></article></div></section><section id="como-funciona" class="py-8 lg:py-10 flex flex-col gap-5 scroll-reveal"><div class="flex flex-col gap-2 max-w-2xl"><h2 class="text-[26px] lg:text-[34px] font-bold leading-tight tracking-[-0.03em] text-tinta text-balance">De sistemas regados a números claros.</h2><p class="text-[14px] lg:text-[15px] text-grafito leading-relaxed">Sin plataformas complicadas ni equipo técnico. Nosotros hacemos la parte difícil; tú solo lees los números.</p></div><div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 lg:gap-5"><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col justify-between gap-4"><div class="flex flex-col gap-2"><div class="flex items-center justify-between"><span class="text-[11px] font-mono font-bold text-frecuencia uppercase tracking-[0.12em]">Paso 01</span><span class="text-[11px] font-mono font-bold text-grafito tabular-nums">01 / 03</span></div><h3 class="text-[18px] font-bold text-tinta">Diagnóstico</h3><p class="text-[13.5px] text-grafito leading-relaxed">Una llamada de 30 minutos. Revisamos qué sistemas usas y qué preguntas quieres responder. Sin costo y sin compromiso.</p></div><div class="pt-3 border-t border-borde-suave/60 flex flex-col gap-1.5 text-[11px] font-mono text-grafito"><div class="flex justify-between items-center gap-2"><span class="truncate">Negocio: Inmobiliaria Üma</span><span class="font-bold shrink-0 text-estable">Listo</span></div><div class="flex justify-between items-center gap-2"><span class="truncate">Tono: Cercano y claro</span><span class="font-bold shrink-0 text-estable">Listo</span></div></div></article><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col justify-between gap-4"><div class="flex flex-col gap-2"><div class="flex items-center justify-between"><span class="text-[11px] font-mono font-bold text-frecuencia uppercase tracking-[0.12em]">Paso 02</span><span class="text-[11px] font-mono font-bold text-grafito tabular-nums">02 / 03</span></div><h3 class="text-[18px] font-bold text-tinta">Conexión y modelado</h3><p class="text-[13.5px] text-grafito leading-relaxed">Conectamos tu punto de venta, tu e-commerce, tu CRM y tus hojas de cálculo. Limpiamos y cruzamos tus números para que por fin cuadren.</p></div><div class="pt-3 border-t border-borde-suave/60 flex flex-col gap-1.5 text-[11px] font-mono text-grafito"><div class="flex justify-between items-center gap-2"><span class="truncate">Clip Terminal POS</span><span class="font-bold shrink-0 text-estable">Conectado</span></div><div class="flex justify-between items-center gap-2"><span class="truncate">Shopify Store</span><span class="font-bold shrink-0 text-ambar">Modelando…</span></div></div></article><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col justify-between gap-4"><div class="flex flex-col gap-2"><div class="flex items-center justify-between"><span class="text-[11px] font-mono font-bold text-frecuencia uppercase tracking-[0.12em]">Paso 03</span><span class="text-[11px] font-mono font-bold text-grafito tabular-nums">03 / 03</span></div><h3 class="text-[18px] font-bold text-tinta">Análisis continuo</h3><p class="text-[13.5px] text-grafito leading-relaxed">Cada semana te contamos qué pasó y si es normal. Y cuando tengas una duda, le preguntas a tu tablero en español y te responde con tus datos.</p></div><div class="pt-3 border-t border-borde-suave/60 flex flex-col gap-1.5 text-[11px] font-mono text-grafito"><div class="bg-papel px-3 py-2 rounded-lg text-[12px] font-arimo text-tinta">“¿Por qué cayeron las ventas el martes?”</div><span class="text-[11px] text-estable font-mono pt-0.5">Reporte semanal directo</span></div></article></div></section><section class="py-8 lg:py-10 flex flex-col gap-5 scroll-reveal"><div class="flex flex-col gap-2 max-w-2xl"><h2 class="text-[26px] lg:text-[34px] font-bold leading-tight tracking-[-0.03em] text-tinta text-balance">Te decimos qué es seguro y qué no.</h2><p class="text-[14px] lg:text-[15px] text-grafito leading-relaxed">La confianza no viene de gráficas bonitas. Viene de números que están bien y de decirte la verdad sobre lo que sabemos.</p></div><div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 lg:gap-5"><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-2.5"><div class="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.10em] text-tinta"><span class="w-2 h-2 rounded-full shrink-0 bg-estable" aria-hidden="true"></span><span>Hecho comprobado</span></div><h3 class="text-[17px] font-bold text-tinta">Decimos lo que sabemos</h3><blockquote class="text-[13px] text-tinta italic bg-papel p-3 rounded-xl border border-borde-suave/80">“Tus ventas subieron 12% esta semana.”</blockquote><p class="text-[13px] text-grafito leading-relaxed">Cuando un número está comprobado, te lo decimos directo y sin adornos.</p></article><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-2.5"><div class="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.10em] text-tinta"><span class="w-2 h-2 rounded-full shrink-0 bg-frecuencia" aria-hidden="true"></span><span>Asociación</span></div><h3 class="text-[17px] font-bold text-tinta">No confundimos coincidencia con causa</h3><blockquote class="text-[13px] text-tinta italic bg-papel p-3 rounded-xl border border-borde-suave/80">“El alza coincidió con la quincena.”</blockquote><p class="text-[13px] text-grafito leading-relaxed">Decimos “coincidió con”. Nunca decimos “porque” sin evidencia.</p></article><article class="p-5 rounded-card bg-white border border-borde-suave shadow-sm flex flex-col gap-2.5"><div class="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.10em] text-tinta"><span class="w-2 h-2 rounded-full shrink-0 bg-ambar" aria-hidden="true"></span><span>Hipótesis</span></div><h3 class="text-[17px] font-bold text-tinta">Cuando no sabemos, te lo decimos</h3><blockquote class="text-[13px] text-tinta italic bg-papel p-3 rounded-xl border border-borde-suave/80">“Podría deberse a la promoción. Aún no lo podemos comprobar.”</blockquote><p class="text-[13px] text-grafito leading-relaxed">Nunca vestimos una suposición de certeza. Preferimos un “no sabemos todavía” honesto.</p></article></div></section><section id="precios" class="py-8 lg:py-10 scroll-reveal"><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start"><div class="lg:col-span-5 flex flex-col gap-4"><div class="flex flex-col gap-2"><h2 class="text-[26px] lg:text-[32px] font-bold leading-tight tracking-[-0.03em] text-tinta text-balance">Cuesta menos que el analista de datos que no tienes.</h2><p class="text-[14px] text-grafito leading-relaxed">Cada negocio es distinto. El precio depende de cuántas fuentes conectamos y de qué tan ordenados están tus datos. En el diagnóstico te damos un precio cerrado, sin sorpresas.</p></div><div class="p-5 rounded-card bg-white border border-borde-suave shadow-tarjeta flex flex-col gap-4"><div class="flex flex-col gap-1 pb-3.5 border-b border-borde-suave"><span class="text-[11px] font-mono uppercase tracking-[0.10em] text-grafito">El analista tradicional</span><span class="text-[26px] font-bold text-tinta tracking-tight tabular-nums">$30,000+ <span class="text-[14px] font-normal text-grafito">al mes</span></span><p class="text-[12.5px] text-grafito">Súmale reclutamiento, prestaciones y meses de entrenarlo.</p></div><div class="flex flex-col gap-2"><span class="text-[14px] font-bold text-tinta">Tu precio depende de tu negocio:</span><ul class="flex flex-col gap-2 text-[13.5px] text-grafito"><li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-frecuencia shrink-0" aria-hidden="true"></span>Cuántas fuentes conectamos</li><li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-frecuencia shrink-0" aria-hidden="true"></span>Qué tan ordenados están tus datos hoy</li><li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-frecuencia shrink-0" aria-hidden="true"></span>Con qué frecuencia quieres tus reportes</li></ul></div><div class="p-3 bg-menta/55 rounded-xl text-[12.5px] text-tinta font-medium flex items-center gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check w-4 h-4 text-estable shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>En el diagnóstico sales con un precio claro. Sin costo y sin compromiso.</span></div><a href="#diagnostico-form" class="lg:hidden h-11 w-full rounded-full bg-frecuencia-deep hover:bg-frecuencia text-white font-bold text-[14px] shadow-cta flex items-center justify-center transition-colors">Agendar diagnóstico</a></div></div><div id="diagnostico-form" class="lg:col-span-7 scroll-mt-24"><div class="p-5 sm:p-7 rounded-[24px] bg-white border border-borde-suave shadow-tarjeta flex flex-col gap-5"><div class="flex flex-col gap-1.5"><h2 class="text-[22px] sm:text-[26px] font-bold tracking-tight text-tinta text-balance">Deja de decidir a ciegas<span class="text-pulso">.</span></h2><p class="text-[14px] text-grafito leading-relaxed">El diagnóstico es una llamada de 30 minutos. Revisamos tus sistemas, escuchamos tus preguntas y te decimos con honestidad si te podemos ayudar. Sin costo y sin compromiso.</p></div><div id="diag-ok" role="status" tabindex="-1" hidden="" class="p-6 rounded-2xl bg-menta/50 border border-estable/25 flex flex-col gap-3 text-center items-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check w-9 h-9 text-estable" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><h3 class="text-[18px] font-bold text-tinta">Diagnóstico agendado</h3><p class="text-[14px] text-grafito leading-relaxed max-w-md">Gracias, <strong class="text-tinta" data-ok="name"></strong>. Te escribimos a <strong class="text-tinta" data-ok="email"></strong> en menos de un día hábil para ponerle fecha y hora a la llamada de <strong class="text-tinta" data-ok="company"></strong>.</p><button type="button" id="diag-reset" class="mt-1 min-h-[40px] px-4 py-2 rounded-full bg-white border border-borde-suave text-[13px] font-bold text-tinta hover:bg-papel transition-colors cursor-pointer">Enviar otra solicitud</button></div><form id="diag-form" noValidate="" class="flex flex-col gap-3.5"><div id="diag-error" role="alert" hidden="" class="p-3 rounded-xl bg-durazno/70 border border-pulso/30 text-[13px] text-tinta font-medium"></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"><div class="flex flex-col gap-1"><label for="diag-name" class="text-[12px] font-bold text-tinta">Tu nombre</label><input id="diag-name" type="text" autoComplete="name" required="" placeholder="Escribe tu nombre, para saber con quién hablaremos" class="h-11 px-3.5 rounded-xl bg-papel border border-tinta/25 text-tinta text-[14px] placeholder:text-grafito/70 focus:outline-none focus:ring-2 focus:ring-frecuencia/35 focus:border-frecuencia" name="nombre"/></div><div class="flex flex-col gap-1"><label for="diag-email" class="text-[12px] font-bold text-tinta">Tu correo</label><input id="diag-email" type="email" autoComplete="email" required="" placeholder="Escribe tu correo, ahí te confirmamos la fecha" class="h-11 px-3.5 rounded-xl bg-papel border border-tinta/25 text-tinta text-[14px] placeholder:text-grafito/70 focus:outline-none focus:ring-2 focus:ring-frecuencia/35 focus:border-frecuencia" name="correo"/></div></div><div class="flex flex-col gap-1"><label for="diag-company" class="text-[12px] font-bold text-tinta">Nombre de tu empresa</label><input id="diag-company" type="text" autoComplete="organization" required="" placeholder="Cuéntanos cómo se llama tu empresa" class="h-11 px-3.5 rounded-xl bg-papel border border-tinta/25 text-tinta text-[14px] placeholder:text-grafito/70 focus:outline-none focus:ring-2 focus:ring-frecuencia/35 focus:border-frecuencia" name="empresa"/></div><div class="flex flex-col gap-1.5"><label for="diag-systems" class="text-[12px] font-bold text-tinta">Qué sistemas usas</label><div class="flex flex-wrap gap-1.5 pb-1" data-chip-on="bg-cielo border-frecuencia/40 text-tinta font-bold" data-chip-off="bg-papel border-borde-suave text-grafito hover:text-tinta"><button type="button" aria-pressed="false" data-sistema="Excel / Sheets" class="min-h-[34px] px-3 py-1 rounded-lg text-[12px] font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-papel border-borde-suave text-grafito hover:text-tinta">Excel / Sheets</button><button type="button" aria-pressed="false" data-sistema="Shopify" class="min-h-[34px] px-3 py-1 rounded-lg text-[12px] font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-papel border-borde-suave text-grafito hover:text-tinta">Shopify</button><button type="button" aria-pressed="false" data-sistema="Punto de venta" class="min-h-[34px] px-3 py-1 rounded-lg text-[12px] font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-papel border-borde-suave text-grafito hover:text-tinta">Punto de venta</button><button type="button" aria-pressed="false" data-sistema="HubSpot / CRM" class="min-h-[34px] px-3 py-1 rounded-lg text-[12px] font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-papel border-borde-suave text-grafito hover:text-tinta">HubSpot / CRM</button></div><input id="diag-systems" type="text" placeholder="Dinos qué sistemas usas, aunque solo sea Excel" class="h-11 px-3.5 rounded-xl bg-papel border border-tinta/25 text-tinta text-[14px] placeholder:text-grafito/70 focus:outline-none focus:ring-2 focus:ring-frecuencia/35 focus:border-frecuencia" name="sistemas"/></div><button type="submit" id="diag-submit" class="h-12 w-full mt-1 rounded-full bg-frecuencia-deep hover:bg-frecuencia text-white font-bold text-[15px] shadow-cta active:scale-[0.99] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-frecuencia aria-busy:opacity-75">Agendar diagnóstico</button><p class="text-center text-[11px] text-grafito pt-0.5">Al enviar aceptas nuestro <a href="/aviso-de-privacidad" class="underline hover:text-tinta">aviso de privacidad</a>. Solo usamos tus datos para contactarte.</p></form></div></div></div></section><section id="preguntas" class="py-8 lg:py-10 flex flex-col gap-5 scroll-reveal"><div class="flex flex-col gap-1.5 max-w-2xl"><h2 class="text-[26px] lg:text-[34px] font-bold leading-tight tracking-[-0.03em] text-tinta text-balance">Lo que nos preguntan antes de empezar.</h2></div><div class="flex flex-col gap-2.5" data-faq-root="" data-item-open="border-frecuencia/35" data-item-closed="border-borde-suave" data-chevron-open="rotate-180 text-frecuencia" data-chevron-closed="text-grafito"><div data-faq-item="" class="rounded-card bg-white border transition-colors shadow-sm border-frecuencia/35"><button type="button" aria-expanded="true" aria-controls="faq-tecnico" data-faq-button="" class="w-full min-h-[52px] p-4 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia rounded-card"><span class="text-[14px] sm:text-[15px] font-bold text-tinta">¿Necesito saber de datos o tener equipo técnico?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-5 h-5 shrink-0 transition-transform duration-200 rotate-180 text-frecuencia" data-faq-chevron="" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div id="faq-tecnico" class="px-4 pb-4 pt-3 border-t border-borde-suave/70 text-[14px] text-grafito leading-relaxed">Para nada. Justamente existimos para que no necesites contratar analistas costosos ni aprender herramientas complejas como SQL o Python. Nosotros nos encargamos de conectar tus fuentes, limpiar los datos y entregarte diagnósticos y resúmenes semanales en español simple y accionable.</div></div><div data-faq-item="" class="rounded-card bg-white border transition-colors shadow-sm border-borde-suave"><button type="button" aria-expanded="false" aria-controls="faq-sistemas" data-faq-button="" class="w-full min-h-[52px] p-4 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia rounded-card"><span class="text-[14px] sm:text-[15px] font-bold text-tinta">¿Qué sistemas pueden conectar?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-5 h-5 shrink-0 transition-transform duration-200 text-grafito" data-faq-chevron="" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div id="faq-sistemas" hidden="" class="px-4 pb-4 pt-3 border-t border-borde-suave/70 text-[14px] text-grafito leading-relaxed">Los más comunes: punto de venta, CRM, ecommerce, hojas de cálculo y bases de datos. Si tu sistema puede exportar datos, casi seguro podemos trabajar con él. En el diagnóstico lo confirmamos sin costo.</div></div><div data-faq-item="" class="rounded-card bg-white border transition-colors shadow-sm border-borde-suave"><button type="button" aria-expanded="false" aria-controls="faq-tiempo" data-faq-button="" class="w-full min-h-[52px] p-4 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia rounded-card"><span class="text-[14px] sm:text-[15px] font-bold text-tinta">¿En cuánto tiempo veo resultados?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-5 h-5 shrink-0 transition-transform duration-200 text-grafito" data-faq-chevron="" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div id="faq-tiempo" hidden="" class="px-4 pb-4 pt-3 border-t border-borde-suave/70 text-[14px] text-grafito leading-relaxed">Tu primer tablero queda funcionando unas 2 semanas después de conectar tus sistemas. Desde ese momento empiezas a recibir reportes narrados con tus números reales.</div></div><div data-faq-item="" class="rounded-card bg-white border transition-colors shadow-sm border-borde-suave"><button type="button" aria-expanded="false" aria-controls="faq-desordenados" data-faq-button="" class="w-full min-h-[52px] p-4 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia rounded-card"><span class="text-[14px] sm:text-[15px] font-bold text-tinta">¿Qué pasa si mis datos están desordenados?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-5 h-5 shrink-0 transition-transform duration-200 text-grafito" data-faq-chevron="" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div id="faq-desordenados" hidden="" class="px-4 pb-4 pt-3 border-t border-borde-suave/70 text-[14px] text-grafito leading-relaxed">Es lo normal, casi nadie los tiene perfectos. Ordenarlos es parte del arranque: limpiamos, cruzamos y modelamos tus números para que cuadren. Esa es justo la parte más valiosa de nuestro trabajo.</div></div><div data-faq-item="" class="rounded-card bg-white border transition-colors shadow-sm border-borde-suave"><button type="button" aria-expanded="false" aria-controls="faq-seguridad" data-faq-button="" class="w-full min-h-[52px] p-4 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frecuencia rounded-card"><span class="text-[14px] sm:text-[15px] font-bold text-tinta">¿Cómo cuidan mis datos?</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-5 h-5 shrink-0 transition-transform duration-200 text-grafito" data-faq-chevron="" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div id="faq-seguridad" hidden="" class="px-4 pb-4 pt-3 border-t border-borde-suave/70 text-[14px] text-grafito leading-relaxed">Accedemos solo a lo necesario, de preferencia en modo de solo lectura, y no compartimos tu información con nadie.</div></div></div></section></main><footer class="w-full bg-white border-t border-borde-suave px-4 lg:px-6 py-8 pb-safe relative z-10"><div class="max-w-md lg:max-w-5xl mx-auto flex flex-col gap-4"><div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><div class="flex items-center gap-2 text-tinta font-bold text-[18px]"><span class="w-6 h-6 rounded-[8px] flex items-center justify-center shrink-0 shadow-sm bg-frecuencia" aria-hidden="true"><svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"><path d="M4 18 C 8 18 8 6 12 6 C 16 6 16 12 20 12" stroke="#ffffff" stroke-linecap="round" stroke-width="2.4"></path><circle cx="20" cy="12" fill="#D73220" r="2.4"></circle></svg></span><span>frecuency<span class="text-pulso">.</span></span></div><p class="text-[13px] text-grafito leading-relaxed">El analista de datos externo para empresas pequeñas y medianas de LatAm.</p></div><div class="flex items-center justify-between text-[11px] font-mono text-grafito pt-3 border-t border-borde-suave"><span>© 2026 Frecuency</span><a href="/aviso-de-privacidad" class="hover:text-tinta underline min-h-[36px] flex items-center">Aviso de privacidad</a></div></div></footer><script>
-(function () {
-  'use strict';
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="onda" viewBox="0 0 24 24" overflow="visible"><path d="M5 13A6 6 0 0 1 11 19" stroke="#2349C9" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M5 8A11 11 0 0 1 16 19" stroke="#2349C9" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M5 3A16 16 0 0 1 21 19" stroke="#2349C9" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="5" cy="19" r="2.8" fill="#D73220"/></symbol>
+</svg>
+<a class="skip" href="#contenido">Ir al contenido</a>
 
-  var reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
-  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
-  function cambiarClases(el, quitar, poner) {
-    quitar.split(' ').forEach(function (c) { if (c) el.classList.remove(c); });
-    poner.split(' ').forEach(function (c) { if (c) el.classList.add(c); });
-  }
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="frecuency, inicio"><svg width="23" height="23" aria-hidden="true"><use href="#onda"/></svg><span>frecuency<span class="dot">.</span></span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#problema">El problema</a><a href="#que-hacemos">Qué hacemos</a><a href="#proceso">Proceso</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-sm btn-p" href="#agendar">Agendar diagnóstico</a>
+    <button class="burger" id="abrir" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="top">
+    <a class="logo" href="#inicio" data-cerrar><svg width="23" height="23" aria-hidden="true"><use href="#onda"/></svg><span>frecuency<span class="dot">.</span></span></a>
+    <button class="burger" id="cerrar" style="display:inline-flex;margin:0" aria-label="Cerrar menú"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <nav aria-label="Menú">
+    <a href="#problema" data-cerrar>El problema</a><a href="#que-hacemos" data-cerrar>Qué hacemos</a><a href="#proceso" data-cerrar>Proceso</a><a href="#precios" data-cerrar>Precios</a><a href="#preguntas" data-cerrar>Preguntas</a>
+  </nav>
+  <a class="btn btn-lg btn-p" href="#agendar" data-cerrar>Agendar diagnóstico</a>
+</div>
 
-  /* ---------- Analítica ----------
-     TODO(analitica): conectar GA4 o Plausible. Eventos: "cta_agendar" y
-     "diagnostico_enviado". */
-  function marcarEvento(nombre) {
-    if (window.dataLayer) { window.dataLayer.push({ event: nombre }); }
+<main id="contenido">
+<section class="sec grid" id="inicio">
+  <div class="wrap">
+    <div class="hero">
+      <div class="txt">
+        <h1 class="h1">Tu data en tu <span class="circ">idioma<svg viewBox="0 0 170 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30 C 2 12, 40 2, 90 4 C 140 6, 168 16, 164 32 C 160 50, 100 58, 52 54 C 18 51, 2 44, 10 26" stroke="#D73220" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span class="dot">.</span></h1>
+        <p class="lead">Frecuency es el analista de datos que tu PyME no tiene. Conectamos tus sistemas, ordenamos tus números y te los explicamos en español simple. Tu primer tablero en 2 semanas.</p>
+        <div class="acc">
+          <a class="btn btn-lg btn-p" href="#agendar">Agendar diagnóstico<svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-lg btn-s" href="#proceso">Ver cómo funciona<svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </div>
+      </div>
+      <div class="card" role="img" aria-label="Ejemplo de tablero: ventas de la semana $128,400, subió 12%, fuera del rango esperado. El martes vendiste $18,200, 22% menos que tu martes normal.">
+        <div class="tabs"><div class="l">
+          <span class="tab on"><i class="pt" style="background:#177E63"></i>Punto de venta</span>
+          <span class="tab"><i class="pt" style="background:#2349C9"></i>CRM de clientes</span>
+          <span class="tab"><i class="pt" style="background:#5A564F"></i>Hoja de gastos</span></div>
+          <span class="est caps" style="color:#11634E"><i class="pt7" style="background:#177E63"></i>En vivo</span></div>
+        <div class="cb">
+          <div class="fila"><span class="caps" style="color:var(--grafito)">Ventas de la semana</span><span class="est caps" style="color:var(--pulso-texto)"><i class="pt7" style="background:#D73220"></i>Fuera del rango</span></div>
+          <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="dato">$128,400</span><span class="sube"><svg class="i" width="14" height="14" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Subió 12%</span></div>
+          <span style="font-size:13px;color:var(--grafito)">Comparado con la semana pasada · Arriba del rango esperado</span>
+          <div class="graf"><svg viewBox="0 0 640 150" width="100%" aria-hidden="true" font-family="'Schibsted Grotesk',Arial,sans-serif"><rect x="0" y="40" width="640" height="62" fill="#DCEFE6" opacity=".8"/><line x1="0" x2="640" y1="40" y2="40" stroke="#177E63" stroke-dasharray="3 4"/><line x1="0" x2="640" y1="102" y2="102" stroke="#177E63" stroke-dasharray="3 4"/><path d="M0 100 L30 92 L60 86 L80 96 L100 108 L130 92 L155 80 L185 88 L210 90" stroke="#5A564F" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M210 90 C 300 90, 340 66, 420 66 S 540 52, 600 26" stroke="#2349C9" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="600" cy="26" r="14" fill="#D73220" opacity=".18"/><circle cx="600" cy="26" r="5.5" fill="#D73220"/><text x="0" y="140" font-size="11" fill="#5A564F">Ruido inicial</text><text x="300" y="140" font-size="11" font-weight="700" fill="#2349C9" text-anchor="middle">Señal limpia</text><text x="640" y="140" font-size="11" font-weight="700" fill="#A8261A" text-anchor="end">Pico semanal</text></svg></div>
+          <div class="asoc">
+            <span class="est caps" style="color:var(--frecuencia)"><i class="pt7" style="background:#2349C9"></i>Asociación</span>
+            <span style="font-size:14px;line-height:1.5">El martes vendiste $18,200, 22% menos que tu martes normal. Coincidió con que el punto de venta estuvo caído de 2 a 5 pm. No lo damos por causa hasta confirmarlo.</span>
+            <div class="pie"><span><svg class="i" width="16" height="16" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>¿Por qué cayeron las ventas el martes?</span><a href="#agendar">Ver respuesta</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cifras">
+      <div><span class="dato">2 sem</span><span class="caps">Al primer tablero</span></div>
+      <div><span class="dato">24/7</span><span class="caps">Tus datos al día</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec blanco" id="problema">
+  <div class="wrap stack" style="gap:20px">
+    <h2 class="h2">Tienes los datos. Te falta quien te los explique<span class="dot">.</span></h2>
+    <p class="lead">Frecuency es el analista de datos externo para empresas sin equipo de datos. Casi nunca falta información. El problema es este:</p>
+    <div class="tres" style="margin-top:20px">
+      <div class="sint"><span class="caps">01. Síntoma</span><span class="t18">Información regada</span><p class="body">Tus ventas viven en el punto de venta, tus clientes en el CRM y tus gastos en Excel. Nada se habla entre sí.</p></div>
+      <div class="sint"><span class="caps">02. Síntoma</span><span class="t18">Nadie que la traduzca</span><p class="body">Los reportes existen, pero nadie te dice qué significan ni qué hacer con ellos. Los abres, los miras y los cierras.</p></div>
+      <div class="sint"><span class="caps">03. Síntoma</span><span class="t18">Decisiones a ciegas</span><p class="body">Sin números claros, decides por intuición. A veces sale bien. A veces cuesta caro y no sabes por qué.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grid" id="que-hacemos">
+  <div class="wrap stack" style="gap:32px">
+    <h2 class="h2">Tu analista de datos externo: conecta, ordena, explica<span class="dot">.</span></h2>
+    <div class="tres">
+      <div class="stack" style="gap:12px"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H4v10h5M15 7h5v10h-5M8 12h8"/></svg><span class="t18">Conectamos</span><p class="body">Tu punto de venta, tu CRM, tu tienda en línea y tus hojas de cálculo, en un mismo lugar.</p></div>
+      <div class="stack" style="gap:12px"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zM4 10h16v4H4zM4 16h16v4H4z"/></svg><span class="t18">Ordenamos</span><p class="body">Limpiamos y ordenamos tus números para que cuadren. Es la parte difícil, y la que más cuidamos.</p></div>
+      <div class="stack" style="gap:12px"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span class="t18">Explicamos</span><p class="body">Cada semana sabes qué pasó, si es normal y qué conviene mirar. En español simple, sin tecnicismos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proceso">
+  <div class="wrap stack" style="gap:20px">
+    <h2 class="h2">De sistemas regados a números claros<span class="dot">.</span></h2>
+    <p class="lead">Sin plataformas complicadas ni equipo técnico. Nosotros hacemos la parte difícil. Tú solo lees los números.</p>
+    <div class="pasos" style="margin-top:16px">
+      <div class="paso"><div class="top"><span class="caps">Paso 01</span><span class="n">01 / 03</span></div><span class="t18">Diagnóstico</span><p class="body">Una llamada de 30 minutos. Revisamos qué sistemas usas y qué preguntas quieres responder. Sin costo y sin compromiso.</p><div class="fill"></div><div class="det"><div class="r"><span>Tono: Cercano y claro</span><b>Listo</b></div></div></div>
+      <div class="paso"><div class="top"><span class="caps">Paso 02</span><span class="n">02 / 03</span></div><span class="t18">Conexión y orden</span><p class="body">Conectamos tu punto de venta, tu tienda en línea, tu CRM y tus hojas de cálculo. Limpiamos y cruzamos tus números para que por fin cuadren.</p><div class="fill"></div><div class="det"><div class="r"><span>Clip Terminal POS</span><b>Conectado</b></div><div class="r"><span>Shopify Store</span><b class="w">Ordenando…</b></div></div></div>
+      <div class="paso"><div class="top"><span class="caps">Paso 03</span><span class="n">03 / 03</span></div><span class="t18">Análisis continuo</span><p class="body">Cada semana te contamos qué pasó y si es normal. Si tienes una duda, la preguntas en el chat, en español, y te contestamos con tus datos.</p><div class="fill"></div><div class="det"><div class="q">“¿Por qué cayeron las ventas el martes?”</div><div class="r"><b>Reporte semanal directo</b></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tinta" id="certeza">
+  <div class="wrap stack" style="gap:24px">
+    <h2 class="h2" style="color:var(--papel)">Te decimos qué es seguro y qué no<span class="dot">.</span></h2>
+    <p class="lead">La confianza no viene de gráficas bonitas. Viene de números que están bien y de decirte la verdad sobre lo que sabemos.</p>
+    <div class="cert">
+      <div style="border-top:2px solid #3FBF93"><span class="caps"><i class="pt7" style="background:#3FBF93"></i>Hecho comprobado</span><span class="t18">Decimos lo que sabemos</span><span class="q">“Tus ventas subieron 12% esta semana.”</span><p>Cuando un número está comprobado, te lo decimos directo y sin adornos.</p></div>
+      <div style="border-top:2px solid #7FA6F5"><span class="caps"><i class="pt7" style="background:#7FA6F5"></i>Asociación</span><span class="t18">No confundimos coincidencia con causa</span><span class="q">“El alza coincidió con la quincena.”</span><p>Decimos “coincidió con”. Nunca decimos “porque” sin evidencia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grid" id="precios">
+  <div class="wrap">
+    <div class="pf">
+      <div class="izq">
+        <h2 class="h2">Cuesta menos que el analista de datos que no tienes<span class="dot">.</span></h2>
+        <p class="body" style="max-width:460px">Cada negocio es distinto. El precio depende de cuántas fuentes conectamos y de qué tan ordenados están tus datos. En el diagnóstico te damos un precio cerrado, sin sorpresas.</p>
+        <div class="hoja">
+          <span class="caps">El analista tradicional</span>
+          <span class="dato">$30,000+<small> al mes</small></span>
+          <p style="font-size:14px;color:var(--grafito)">Súmale reclutamiento, prestaciones y meses de entrenarlo.</p>
+          <div class="sep"><b>Tu precio depende de tu negocio:</b>
+            <span class="li"><i></i>Cuántas fuentes conectamos</span>
+            <span class="li"><i></i>Qué tan ordenados están tus datos hoy</span>
+            <span class="li"><i></i>Con qué frecuencia quieres tus reportes</span></div>
+          <div class="ok"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg><span>En el diagnóstico sales con un precio claro. Sin costo y sin compromiso.</span></div>
+        </div>
+      </div>
+
+      <div id="agendar" class="form" data-form>
+        <div class="normal stack" style="gap:16px">
+          <h2 class="h2">Deja de decidir a ciegas<span class="dot">.</span></h2>
+          <p class="body" style="max-width:520px">El diagnóstico es una llamada de 30 minutos. Revisamos tus sistemas, escuchamos tus preguntas y te decimos con honestidad si te podemos ayudar. Sin costo y sin compromiso.</p>
+          <div class="alerta" role="alert"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v5M12 17.5v.5"/></svg><span>No pudimos enviar tus datos. Lo que escribiste sigue aquí. Inténtalo de nuevo.</span></div>
+          <form id="f" novalidate class="stack" style="gap:16px">
+            <div class="campos">
+              <div class="campo" data-c="nombre"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Escribe tu nombre" aria-describedby="e-nombre"><span class="msg" id="e-nombre"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v5"/></svg><span></span></span></div>
+              <div class="campo" data-c="correo"><label for="correo">Tu correo</label><input id="correo" name="correo" type="email" autocomplete="email" placeholder="Escribe tu correo" aria-describedby="e-correo"><span class="msg" id="e-correo"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v5"/></svg><span></span></span></div>
+              <div class="campo full"><label for="empresa">Nombre de tu empresa</label><input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Cuéntanos cómo se llama tu empresa"></div>
+            </div>
+            <fieldset style="border:0;padding:0;margin:0" class="campo"><legend class="lbl" style="padding:0;margin-bottom:8px;font-size:12px;font-weight:700">Qué sistemas usas</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="sistemas" value="Excel / Sheets"><span>Excel / Sheets</span></label>
+                <label class="chip"><input type="checkbox" name="sistemas" value="Shopify"><span>Shopify</span></label>
+                <label class="chip"><input type="checkbox" name="sistemas" value="Punto de venta"><span>Punto de venta</span></label>
+                <label class="chip"><input type="checkbox" name="sistemas" value="HubSpot / CRM"><span>HubSpot / CRM</span></label>
+              </div>
+              <input id="otros" name="otros" type="text" placeholder="Dinos qué sistemas usas, aunque solo sea Excel" aria-label="Otros sistemas" style="margin-top:8px;text-overflow:ellipsis;height:44px;border:1px solid var(--borde-campo);border-radius:6px;background:var(--papel);padding:0 12px;font:400 14px var(--texto);color:var(--tinta);width:100%">
+            </fieldset>
+            <button class="btn btn-lg btn-p" type="submit" id="enviar"><span class="spin" hidden></span><span id="enviar-t">Agendar diagnóstico</span></button>
+            <span class="nota">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>. Solo usamos tus datos para contactarte.</span>
+          </form>
+        </div>
+        <div class="listo" role="status" aria-live="polite" tabindex="-1" id="listo">
+          <span class="ico"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <h2 class="h2" style="font-size:34px">Recibimos tus datos<span class="dot">.</span></h2>
+          <p class="body" style="max-width:520px">Te escribimos a <b id="mail" style="color:var(--tinta)"></b> para agendar tu llamada de 30 minutos.</p>
+          <p style="font-size:13px;color:var(--grafito)">Si no te llega, revisa tu carpeta de correo no deseado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec blanco" id="preguntas">
+  <div class="wrap stack" style="gap:20px">
+    <h2 class="h2">Lo que nos preguntan antes de empezar<span class="dot">.</span></h2>
+    <div class="faq" id="faq">
+      <details open><summary>¿Necesito saber de datos o tener equipo técnico?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Para nada. Existimos para que no tengas que contratar analistas ni aprender herramientas como SQL o Python. Nosotros conectamos tus fuentes, limpiamos tus datos y te entregamos un reporte cada semana, en español simple y con lo que puedes usar.</p></details>
+      <details><summary>¿Qué sistemas pueden conectar?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Los más comunes: punto de venta, CRM, tienda en línea, hojas de cálculo y bases de datos. Si tu sistema puede exportar datos, casi seguro podemos trabajar con él. En el diagnóstico lo confirmamos sin costo.</p></details>
+      <details><summary>¿En cuánto tiempo veo resultados?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Tu primer tablero queda funcionando unas 2 semanas después de conectar tus sistemas. Desde ese momento empiezas a recibir reportes con tus números reales, explicados en español simple.</p></details>
+      <details><summary>¿Qué pasa si mis datos están desordenados?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Es lo normal. Casi nadie los tiene perfectos. Ordenarlos es parte del arranque: limpiamos y cruzamos tus números para que cuadren. Es la parte más valiosa de nuestro trabajo.</p></details>
+      <details><summary>¿Cómo cuidan mis datos?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Accedemos solo a lo necesario, de preferencia en modo de solo lectura, y no compartimos tu información con nadie.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="c" style="gap:12px"><a class="logo" href="#inicio"><svg width="23" height="23" aria-hidden="true"><use href="#onda"/></svg><span>frecuency<span class="dot">.</span></span></a><span class="frase">El analista de datos externo para empresas pequeñas y medianas de Latinoamérica.</span></div>
+      <div class="c"><span class="caps">El sitio</span><a href="#problema">El problema</a><a href="#que-hacemos">Qué hacemos</a><a href="#proceso">Proceso</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></div>
+      <div class="c" style="gap:12px;align-items:flex-start"><span class="caps">Empieza</span><a class="btn btn-sm btn-p" href="#agendar">Agendar diagnóstico</a></div>
+    </div>
+    <div class="base"><span>© 2026 Frecuency</span><a href="/aviso-de-privacidad">Aviso de privacidad</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // menú móvil
+  var m=document.getElementById('menu'),a=document.getElementById('abrir');
+  function abre(v){m.classList.toggle('open',v);a.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':''}
+  a.addEventListener('click',function(){abre(true)});
+  document.getElementById('cerrar').addEventListener('click',function(){abre(false)});
+  m.querySelectorAll('[data-cerrar]').forEach(function(x){x.addEventListener('click',function(){abre(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')abre(false)});
+  window.addEventListener('resize',function(){if(innerWidth>960)abre(false)});
+  // preguntas: una abierta a la vez
+  var ds=document.querySelectorAll('#faq details');
+  ds.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ds.forEach(function(o){if(o!==d)o.open=false})})});
+  // formulario
+  var box=document.querySelector('[data-form]'),f=document.getElementById('f'),btn=document.getElementById('enviar'),sp=btn.querySelector('.spin'),bt=document.getElementById('enviar-t');
+  var campos={nombre:document.getElementById('nombre'),correo:document.getElementById('correo')};
+  function msg(k,t){var c=document.querySelector('[data-c="'+k+'"]');c.classList.toggle('err',!!t);c.querySelector('.msg span').textContent=t||'';campos[k].setAttribute('aria-invalid',!!t)}
+  function val(k){
+    var v=campos[k].value.trim();
+    if(k==='nombre'){msg(k,v?'':'Escribe tu nombre');return !!v}
+    if(!v){msg(k,'Escribe tu correo');return false}
+    if(!/^[^\s@]+@[^\s@]+$/.test(v)){msg(k,'Escribe tu correo');return false}
+    if(!/\.[^\s@.]{2,}$/.test(v)){msg(k,'A tu correo le falta el dominio, por ejemplo .com');return false}
+    msg(k,'');return true;
   }
-  $$('a[href="#diagnostico-form"]').forEach(function (a) {
-    a.addEventListener('click', function () { marcarEvento('cta_agendar'); });
+  Object.keys(campos).forEach(function(k){campos[k].addEventListener('blur',function(){val(k)});campos[k].addEventListener('input',function(){if(document.querySelector('[data-c="'+k+'"]').classList.contains('err'))val(k)})});
+  /* Envío a /api/diagnostico (functions/api/diagnostico.js), que manda el
+     evento "diagnostico_solicitado" a Loops. */
+  function enviarDatos(d){
+    var sistemas=d.getAll('sistemas');
+    var otros=(d.get('otros')||'').trim();
+    if(otros)sistemas.push(otros);
+    return fetch('/api/diagnostico',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({nombre:(d.get('nombre')||'').trim(),correo:(d.get('correo')||'').trim(),empresa:(d.get('empresa')||'').trim(),sistemas:sistemas.join(', ')})
+    }).then(function(r){if(!r.ok)throw new Error('envio')});
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(btn.getAttribute('aria-busy')==='true')return;
+    var a=val('nombre'),b=val('correo');
+    if(!a||!b){(a?campos.correo:campos.nombre).focus();return}
+    box.classList.remove('fallo');
+    btn.setAttribute('aria-busy','true');sp.hidden=false;bt.textContent='Enviando';
+    [].forEach.call(f.elements,function(x){if(x!==btn)x.readOnly=true});
+    var d=new FormData(f);
+    enviarDatos(d).then(function(){
+      document.getElementById('mail').textContent=campos.correo.value.trim();
+      box.classList.add('enviado');document.getElementById('listo').focus();
+    }).catch(function(){
+      box.classList.add('fallo');
+    }).then(function(){
+      btn.removeAttribute('aria-busy');sp.hidden=true;bt.textContent='Agendar diagnóstico';
+      [].forEach.call(f.elements,function(x){x.readOnly=false});
+    });
   });
-
-  /* ---------- Entradas suaves al hacer scroll ---------- */
-  var revelables = $$('.scroll-reveal');
-  if (reducirMovimiento || !('IntersectionObserver' in window)) {
-    revelables.forEach(function (el) { el.classList.add('is-revealed'); });
-  } else {
-    var obsRevelar = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-revealed'); obsRevelar.unobserve(e.target); }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
-    revelables.forEach(function (el) { obsRevelar.observe(el); });
-  }
-
-  /* ---------- Barra de progreso de lectura y barra de navegación compacta ---------- */
-  var barra = $('#progreso-lectura');
-  var pildora = $('#nav-pildora');
-  var compacta = null;
-  var pendiente = false;
-  function alHacerScroll() {
-    pendiente = false;
-    var total = document.documentElement.scrollHeight - window.innerHeight;
-    var actual = window.pageYOffset || document.documentElement.scrollTop;
-    var progreso = total > 0 ? Math.min(Math.max(actual / total, 0), 1) : 0;
-    if (barra) { barra.style.transform = 'scaleX(' + progreso + ')'; }
-    var debeCompactar = actual > 24;
-    if (pildora && debeCompactar !== compacta) {
-      compacta = debeCompactar;
-      if (compacta) { cambiarClases(pildora, pildora.dataset.relaxed, pildora.dataset.compact); }
-      else { cambiarClases(pildora, pildora.dataset.compact, pildora.dataset.relaxed); }
-    }
-  }
-  window.addEventListener('scroll', function () {
-    if (!pendiente) { pendiente = true; window.requestAnimationFrame(alHacerScroll); }
-  }, { passive: true });
-  alHacerScroll();
-
-  /* ---------- Cifras clave: cuentan hacia arriba al entrar en pantalla ---------- */
-  var cifras = $('#metricas-clave');
-  function formatear(valor, formato, local) {
-    var n = Math.round(valor);
-    var texto = local ? n.toLocaleString('en-US') : String(n);
-    return formato.replace('{n}', texto);
-  }
-  if (cifras && !reducirMovimiento && 'IntersectionObserver' in window) {
-    var obsCifras = new IntersectionObserver(function (entradas) {
-      if (!entradas[0].isIntersecting) { return; }
-      obsCifras.disconnect();
-      var celdas = $$('[data-counter]', cifras);
-      var inicio = null;
-      function paso(t) {
-        if (inicio === null) { inicio = t; }
-        var p = Math.min((t - inicio) / 950, 1);
-        var suave = 1 - Math.pow(1 - p, 3);
-        celdas.forEach(function (c) {
-          var meta = parseFloat(c.dataset.counter);
-          $('[data-counter-value]', c).textContent = formatear(p < 1 ? suave * meta : meta, c.dataset.format, c.dataset.locale === 'true');
-        });
-        if (p < 1) { window.requestAnimationFrame(paso); }
-      }
-      window.requestAnimationFrame(paso);
-    }, { threshold: 0.25 });
-    obsCifras.observe(cifras);
-  }
-
-  /* ---------- Ventana de producto: cambiar de fuente y ver la respuesta ---------- */
-  var FUENTES = [{"id":"pos","metricTitle":"Ventas de la semana","metricValue":"$128,400","deltaText":"↑ Subió 12%","rangeStatus":"Dentro del rango","comparisonNote":"Comparado con la semana pasada · Dentro del rango esperado","noisePath":"M 0,55 L 25,48 L 48,62 L 75,44 L 105,52","signalPath":"M 105,52 C 140,54 165,34 195,36 C 225,38 250,22 285,14","peakX":285,"peakY":14,"bandY":22,"bandHeight":38,"insightBadge":"Asociación observada","insightColor":"#2D6BE4","insightText":"El martes vendiste $18,200, 22% menos que tu martes normal. Coincidió con que el punto de venta estuvo caído de 2 a 5 pm. No lo damos por causa hasta confirmarlo.","sampleQuestion":"¿Por qué cayeron las ventas el martes?","sampleAnswer":"Entre las 14:00 y las 17:00 el POS no registró cobros (0 tickets vs. 19 promedio). El resto del día mantuvo el ticket promedio habitual de $415."},{"id":"crm","metricTitle":"Clientes que recompran","metricValue":"342","deltaText":"↑ Subió 18%","rangeStatus":"Por encima del promedio","comparisonNote":"Comparado con el mes pasado · Cohorte de 60 días","noisePath":"M 0,58 L 28,54 L 54,59 L 82,49 L 105,50","signalPath":"M 105,50 C 138,48 168,40 198,32 C 232,25 260,20 285,16","peakX":285,"peakY":16,"bandY":24,"bandHeight":34,"insightBadge":"Hecho comprobado","insightColor":"#177E63","insightText":"64% de tus ventas de esta semana vinieron de clientes que ya habían comprado antes. Tu frecuencia de recompra pasó de 41 a 33 días.","sampleQuestion":"¿Qué clientes compraron más este mes?","sampleAnswer":"El segmento mayorista de 3 a 5 pedidos mensuales aportó el 46% del ingreso neto, con cero devoluciones registradas en el periodo."},{"id":"gastos","metricTitle":"Margen operativo","metricValue":"28.4%","deltaText":"↑ +2.1 pts","rangeStatus":"Estable y sano","comparisonNote":"Después de costos de envío e insumos · Corte semanal","noisePath":"M 0,50 L 30,60 L 58,47 L 80,55 L 105,49","signalPath":"M 105,49 C 142,46 170,39 202,34 C 236,28 262,24 285,20","peakX":285,"peakY":20,"bandY":20,"bandHeight":40,"insightBadge":"Hipótesis","insightColor":"#DFA032","insightText":"El gasto en envíos bajó 9% frente a abril. Podría deberse al cambio de paquetería en zona centro; aún necesitamos dos semanas más para confirmarlo.","sampleQuestion":"¿Dónde se fue más gasto que lo planeado?","sampleAnswer":"Empaques y reposición urgente sumaron $6,400 extra por pedidos fraccionados en sucursal norte. Representa 1.8% del costo total."}];
-  var ventana = $('[data-pw-root]');
-  if (ventana) {
-    var campo = function (k) { return $('[data-pw="' + k + '"]', ventana); };
-    var pestanas = $$('[data-pw-tab]', ventana);
-    var alternar = campo('toggle');
-    var respuesta = campo('answer');
-    var etiqueta = campo('toggleLabel');
-
-    function mostrarRespuesta(visible) {
-      respuesta.hidden = !visible;
-      alternar.setAttribute('aria-expanded', String(visible));
-      etiqueta.textContent = visible ? 'Ocultar' : 'Ver respuesta';
-    }
-
-    function elegirFuente(id) {
-      var f = FUENTES.filter(function (x) { return x.id === id; })[0];
-      if (!f) { return; }
-      pestanas.forEach(function (b) {
-        var activa = b.dataset.pwTab === id;
-        b.setAttribute('aria-selected', String(activa));
-        if (activa) { cambiarClases(b, ventana.dataset.tabIdle, ventana.dataset.tabActive); }
-        else { cambiarClases(b, ventana.dataset.tabActive, ventana.dataset.tabIdle); }
-      });
-      ['metricTitle', 'rangeStatus', 'metricValue', 'deltaText', 'comparisonNote', 'insightBadge', 'insightText'].forEach(function (k) {
-        campo(k).textContent = f[k];
-      });
-      campo('question').textContent = f.sampleQuestion;
-      respuesta.textContent = f.sampleAnswer;
-      campo('insightDot').style.backgroundColor = f.insightColor;
-      campo('svg').setAttribute('aria-label', 'Gráfica de señal para ' + f.metricTitle);
-      campo('band').setAttribute('y', f.bandY);
-      campo('band').setAttribute('height', f.bandHeight);
-      campo('bandTop').setAttribute('y1', f.bandY);
-      campo('bandTop').setAttribute('y2', f.bandY);
-      campo('bandBottom').setAttribute('y1', f.bandY + f.bandHeight);
-      campo('bandBottom').setAttribute('y2', f.bandY + f.bandHeight);
-      campo('noise').setAttribute('d', f.noisePath);
-      campo('signal').setAttribute('d', f.signalPath);
-      ['peak', 'peakHalo'].forEach(function (k) {
-        campo(k).setAttribute('cx', f.peakX);
-        campo(k).setAttribute('cy', f.peakY);
-      });
-      mostrarRespuesta(false);
-    }
-
-    pestanas.forEach(function (b) {
-      b.addEventListener('click', function () { elegirFuente(b.dataset.pwTab); });
-    });
-    alternar.addEventListener('click', function () { mostrarRespuesta(respuesta.hidden); });
-  }
-
-  /* ---------- Preguntas frecuentes: una abierta a la vez ---------- */
-  var faq = $('[data-faq-root]');
-  if (faq) {
-    var items = $$('[data-faq-item]', faq);
-    function ponerEstado(item, abierta) {
-      var boton = $('[data-faq-button]', item);
-      var chevron = $('[data-faq-chevron]', item);
-      var panel = document.getElementById(boton.getAttribute('aria-controls'));
-      boton.setAttribute('aria-expanded', String(abierta));
-      panel.hidden = !abierta;
-      if (abierta) {
-        cambiarClases(item, faq.dataset.itemClosed, faq.dataset.itemOpen);
-        cambiarClases(chevron, faq.dataset.chevronClosed, faq.dataset.chevronOpen);
-      } else {
-        cambiarClases(item, faq.dataset.itemOpen, faq.dataset.itemClosed);
-        cambiarClases(chevron, faq.dataset.chevronOpen, faq.dataset.chevronClosed);
-      }
-    }
-    items.forEach(function (item) {
-      $('[data-faq-button]', item).addEventListener('click', function () {
-        var abrir = this.getAttribute('aria-expanded') !== 'true';
-        items.forEach(function (otro) { ponerEstado(otro, otro === item && abrir); });
-      });
-    });
-  }
-
-  /* ---------- Aviso de privacidad ---------- */
-  var aviso = $('#aviso-privacidad');
-  var focoPrevio = null;
-  function abrirAviso() {
-    focoPrevio = document.activeElement;
-    aviso.hidden = false;
-    var cerrar = $('[data-close-privacy]', aviso);
-    if (cerrar) { cerrar.focus(); }
-  }
-  function cerrarAviso() {
-    aviso.hidden = true;
-    if (focoPrevio && focoPrevio.focus) { focoPrevio.focus(); }
-  }
-  if (aviso) {
-    $$('[data-open-privacy]').forEach(function (b) { b.addEventListener('click', abrirAviso); });
-    $$('[data-close-privacy]', aviso).forEach(function (b) { b.addEventListener('click', cerrarAviso); });
-    aviso.addEventListener('click', function (e) { if (e.target === aviso) { cerrarAviso(); } });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !aviso.hidden) { cerrarAviso(); } });
-  }
-
-  /* ---------- Formulario de diagnóstico ----------
-     Envía a /api/diagnostico (función de Cloudflare Pages en
-     functions/api/diagnostico.js), que dispara el evento
-     "diagnostico_solicitado" en Loops. */
-  var form = $('#diag-form');
-  if (form) {
-    var ok = $('#diag-ok');
-    var error = $('#diag-error');
-    var enviar = $('#diag-submit');
-    var sistemas = $('#diag-systems');
-    var contChips = $('[data-chip-on]', form);
-    var chips = $$('[data-sistema]', form);
-    var TEXTO_ENVIAR = enviar.textContent.trim();
-
-    function listaSistemas() {
-      return sistemas.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-    }
-    function pintarChips() {
-      var lista = listaSistemas();
-      chips.forEach(function (c) {
-        var activo = lista.indexOf(c.dataset.sistema) !== -1;
-        c.setAttribute('aria-pressed', String(activo));
-        if (activo) { cambiarClases(c, contChips.dataset.chipOff, contChips.dataset.chipOn); }
-        else { cambiarClases(c, contChips.dataset.chipOn, contChips.dataset.chipOff); }
-      });
-    }
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        var lista = listaSistemas();
-        var i = lista.indexOf(c.dataset.sistema);
-        if (i === -1) { lista.push(c.dataset.sistema); } else { lista.splice(i, 1); }
-        sistemas.value = lista.join(', ');
-        pintarChips();
-      });
-    });
-    sistemas.addEventListener('input', pintarChips);
-
-    function mostrarError(texto) {
-      error.textContent = texto;
-      error.hidden = false;
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var nombre = $('#diag-name').value.trim();
-      var correo = $('#diag-email').value.trim();
-      var empresa = $('#diag-company').value.trim();
-      if (!nombre || !correo || !empresa) {
-        mostrarError('Por favor completa tu nombre, correo y el nombre de tu empresa.');
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
-        mostrarError('Revisa el formato de tu correo para poder enviarte la invitación.');
-        return;
-      }
-      error.hidden = true;
-      enviar.setAttribute('aria-busy', 'true');
-      enviar.textContent = 'Agendando…';
-
-      fetch('/api/diagnostico', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nombre: nombre, correo: correo, empresa: empresa, sistemas: sistemas.value.trim() })
-      })
-        .then(function (r) { if (!r.ok) { throw new Error('envio'); } return r.json(); })
-        .then(function () {
-          $('[data-ok="name"]', ok).textContent = nombre;
-          $('[data-ok="email"]', ok).textContent = correo;
-          $('[data-ok="company"]', ok).textContent = empresa;
-          marcarEvento('diagnostico_enviado');
-          form.hidden = true;
-          ok.hidden = false;
-          ok.focus();
-        })
-        .catch(function () {
-          mostrarError('No pudimos agendar tu diagnóstico. Revisa tu conexión e intenta de nuevo.');
-        })
-        .then(function () {
-          enviar.removeAttribute('aria-busy');
-          enviar.textContent = TEXTO_ENVIAR;
-        });
-    });
-
-    $('#diag-reset').addEventListener('click', function () {
-      form.reset();
-      pintarChips();
-      error.hidden = true;
-      ok.hidden = true;
-      form.hidden = false;
-      $('#diag-name').focus();
-    });
-  }
 })();
-
 </script>
 </body>
 </html>
