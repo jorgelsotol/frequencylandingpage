@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Logo de Frecuency: la onda que sube con el punto de Pulso, sobre Azul Frecuencia -->
-  <rect width="64" height="64" rx="18" fill="#2D6BE4"/>
-  <path d="M15 46 C 25 46 25 18 35 18 C 45 18 45 32 51 32" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="51" cy="32" r="6" fill="#D73220"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path d="M5 13 A 6 6 0 0 1 11 19" stroke="#2349C9" stroke-width="2.2" stroke-linecap="round" fill="none"></path><path d="M5 8 A 11 11 0 0 1 16 19" stroke="#2349C9" stroke-width="2.2" stroke-linecap="round" fill="none"></path><circle cx="5" cy="19" r="2.8" fill="#D73220"></circle></svg>
