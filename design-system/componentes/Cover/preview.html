@@ -1,0 +1,52 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Frecuency</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--papel); color:var(--tinta); font-family:var(--font-texto); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden;
+    background-image:linear-gradient(var(--cuadricula-alta) 1px, transparent 1px), linear-gradient(90deg, var(--cuadricula-alta) 1px, transparent 1px);
+    background-size:24px 24px; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .deep { fill:var(--tinta); }
+  .brand { fill:var(--frecuencia); }
+  .tint { fill:var(--menta); }
+  .signal { fill:var(--pulso); }
+  .arc { fill:none; stroke:var(--tinta-linea); stroke-width:6; stroke-linecap:round; }
+  .blk { rx:var(--r-md); }
+  .words { position:absolute; left:var(--s-48); bottom:var(--s-40); max-width:440px; }
+  .name { margin:0; font-family:var(--font-titulo); font-size:88px; line-height:.95; font-weight:500; letter-spacing:-0.02em; color:var(--tinta); }
+  .name i { font-style:normal; color:var(--pulso); }
+  .tag { margin:var(--s-12) 0 0 4px; font-size:14px; line-height:20px; color:var(--grafito); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      tinta 264×312 bleeding off top and right (the ink the brand sits on) · frecuencia 144×120 (the one accent) · menta 144×72 (the expected-range band) · pulso 24×24 dot once (only ever a signal)
+  arrangement one tall ink slab with satellites on its left, bottoms on one line s-40 above the edge, s-24 gutters, all on the 24 px grid
+  pattern     literal motif, from the logo "ondas de frecuencia": three quarter-circle arcs grow up and right from the pulso dot, radii 48 / 96 / 144 (multiples of s-48) in tinta-linea over the slab
+  scales      sides in 24 px multiples; gutters s-24; corners r-md; arc stroke 6 at the logo's 2.2/24 ratio scaled up
+-->
+<rect class="deep blk" x="240" y="-24" width="264" height="272" rx="8"/>
+<rect class="brand blk" x="72" y="104" width="144" height="144" rx="8"/>
+<rect class="tint blk" x="72" y="32" width="144" height="48" rx="8"/>
+<path class="arc" d="M288 152 A 48 48 0 0 1 336 200"/>
+<path class="arc" d="M288 104 A 96 96 0 0 1 384 200"/>
+<path class="arc" d="M288 56 A 144 144 0 0 1 432 200"/>
+<circle class="signal" cx="288" cy="200" r="12"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Frecuency</h1>
+<p class="tag">El analista de datos que tu PyME no tiene.</p>
+</div>
+</div>
+</body>
+</html>
