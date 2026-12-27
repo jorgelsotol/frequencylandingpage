@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio | Frecuency para médicos</title>
+<meta name="description" content="Construimos una marca profesional, visible y vigente para médicos especialistas, con tu voz real y sin salir a cámara.">
+<meta name="theme-color" content="#FBF7F2">
+<!-- Quitar noindex y agregar /medicos a sitemap.xml cuando estén la liga de WhatsApp, los textos legales y los artes. -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frecuency">
+<meta property="og:title" content="Frecuency para médicos">
+<meta property="og:description" content="Construimos una marca profesional, visible y vigente para médicos especialistas, con tu voz real y sin salir a cámara.">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://frecuency.ai/medicos">
+<link rel="canonical" href="https://frecuency.ai/medicos">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Newsreader;font-weight:500;font-display:swap;src:url(/fonts/newsreader-latin-500.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
+/* tokens del sistema de diseño de Frecuency, v3.1 */
+:root{
+--tinta:#23205F;--grafito:#5A564F;--papel:#FBF7F2;--blanco:#FFFFFF;--humo:#E9E2D8;--frecuencia:#2349C9;--frecuencia-hover:#1B3AA6;--estable:#177E63;--pulso:#D73220;--ambar:#DFA032;--estable-texto:#11634E;--menta:#DCEFE6;
+--borde:rgba(35,32,95,.22);--borde-suave:rgba(35,32,95,.10);--cuadricula-baja:rgba(35,32,95,.05);--tinta-linea:#7FA6F5;--tinta-suave:#B9B4D9;
+--texto-principal:var(--tinta);--texto-secundario:var(--grafito);--fondo-pagina:var(--papel);--fondo-tarjeta:var(--blanco);--accion-primaria:var(--frecuencia);--accion-primaria-hover:var(--frecuencia-hover);
+--font-titulo:Newsreader,Georgia,serif;--font-texto:"Schibsted Grotesk",Arial,sans-serif;
+--text-display:52px;--text-dato:46px;--text-titulo-1:34px;--text-titulo-2:18px;--text-cuerpo-l:17px;--text-cuerpo:17px;--text-cuerpo-s:14px;--text-detalle:13px;--text-etiqueta:13px;--text-etiqueta-caps:13px;
+--s-4:4px;--s-8:8px;--s-12:12px;--s-16:16px;--s-20:20px;--s-24:24px;--s-32:32px;--s-40:40px;--s-48:48px;--s-64:64px;
+--margen:20px;--seccion:40px;--contenido:1120px;--texto-max:672px;
+--r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-full:999px;--sombra-corta:0 1px 3px rgba(35,32,95,.10);--sombra-ventana:0 35px 80px -35px rgba(35,32,95,.24);
+--d-instantaneo:100ms;--d-rapido:150ms;--d-medio:200ms;--d-lento:300ms;--d-marca:600ms;--e-estandar:cubic-bezier(.4,0,.2,1);--e-entrada:cubic-bezier(0,0,.2,1);--e-salida:cubic-bezier(.4,0,1,1)}
+@media (min-width:640px){:root{--margen:40px;--seccion:48px}}
+@media (min-width:1024px){:root{--margen:80px;--seccion:64px}}
+
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding:112px 0 128px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 var(--text-cuerpo)/1.5 var(--font-texto);color:var(--texto-principal);background:var(--fondo-pagina)}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+h1,h2{font:500 var(--text-titulo-1)/1.15 var(--font-titulo);letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:var(--text-titulo-2);font-weight:700;line-height:1.4;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--frecuencia);outline-offset:2px}[tabindex="-1"]:focus{outline:none}
+.wrap{width:100%;max-width:calc(var(--contenido) + 2*var(--margen));margin-inline:auto;padding-inline:var(--margen)}
+.sec{margin-top:var(--seccion)}
+.grid24{background-color:var(--papel);background-image:linear-gradient(var(--cuadricula-baja) 1px,transparent 1px),linear-gradient(90deg,var(--cuadricula-baja) 1px,transparent 1px);background-size:24px 24px}
+.entrada{font-size:var(--text-cuerpo-l);max-width:var(--texto-max);margin-top:var(--s-12);color:var(--texto-secundario)}
+.s{font-size:var(--text-cuerpo-s)}.g{color:var(--texto-secundario)}
+.caps{font-size:var(--text-etiqueta-caps);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.etiqueta{font-size:var(--text-etiqueta-caps);font-weight:700;letter-spacing:.06em;line-height:1.5;text-transform:uppercase;background:var(--blanco);border:1px solid var(--borde);border-radius:var(--r-xs);padding:1px 6px;white-space:nowrap}
+.hoja{background:var(--fondo-tarjeta);border:1px solid var(--borde);border-radius:var(--r-md);padding:var(--s-20)}
+.dot{flex:none;width:7px;height:7px;border-radius:var(--r-full);display:inline-block}
+.ic{flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
+.link{border:0;background:none;padding:0;min-height:44px;color:var(--frecuencia);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:var(--text-cuerpo-s)}
+.view{display:none}.view.on{display:block}
+
+/* botón */
+.btn{font-weight:700;border-radius:var(--r-sm);border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:var(--s-8);cursor:pointer;white-space:nowrap;transition:background-color var(--d-rapido) var(--e-estandar),transform var(--d-instantaneo) var(--e-estandar)}
+.btn:active{transform:scale(.98)}
+.lg{min-height:48px;padding:0 var(--s-24);font-size:var(--text-cuerpo)}.md{min-height:44px;padding:0 18px;font-size:var(--text-cuerpo-s)}.sm{min-height:36px;padding:0 14px;font-size:var(--text-detalle)}
+.pri{background:var(--accion-primaria);color:var(--blanco)}.secu{background:var(--blanco);border-color:var(--borde)}
+@media (hover:hover){.pri:hover{background:var(--accion-primaria-hover)}.secu:hover{background:var(--papel)}}
+.cta{display:flex;flex-direction:column;align-items:stretch;gap:var(--s-8)}
+.cta p{font-size:var(--text-cuerpo-s);color:var(--texto-secundario)}
+.sec .cta,.pg .cta{margin-top:var(--s-24)}
+
+/* navegación */
+.top{position:sticky;top:0;z-index:100;background:var(--papel);border-bottom:1px solid var(--borde-suave)}
+.top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:var(--s-24)}
+.logo{border:0;background:none;padding:0;min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:18px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.logo i{font-style:normal;color:var(--pulso)}
+.logo g{stroke:var(--frecuencia);stroke-width:2.2;stroke-linecap:round;fill:none}.logo circle{fill:var(--pulso)}
+.links{display:none}
+.mbtn{width:44px;height:44px;padding:0}
+.panel{position:absolute;inset:60px 0 auto;background:var(--blanco);border-bottom:1px solid var(--borde);box-shadow:var(--sombra-corta);padding:var(--s-8) var(--margen) var(--s-20);opacity:0;visibility:hidden;transition:opacity var(--d-rapido) var(--e-salida),visibility var(--d-rapido)}
+.panel.open{opacity:1;visibility:visible;transition:opacity var(--d-medio) var(--e-entrada)}
+.panel>button{display:block;width:100%;min-height:52px;border:0;border-bottom:1px solid var(--borde-suave);background:none;text-align:left;cursor:pointer}
+.panel .cta{margin-top:var(--s-16)}
+
+/* portada */
+.hero{padding-block:var(--s-20) var(--s-40);border-bottom:1px solid var(--borde-suave)}
+.hero .wrap{display:grid;gap:var(--s-32)}
+.hero .cta{margin-top:var(--s-20)}
+.hechos{display:grid;gap:var(--s-8);margin-top:var(--s-20);font-size:var(--text-cuerpo-s);font-weight:500}
+.hechos li{display:flex;gap:var(--s-8);align-items:flex-start}.hechos .ic{color:var(--estable);margin-top:2px}
+.compara{display:grid;gap:var(--s-16);width:100%}
+.compara figcaption{font-weight:700;margin-bottom:var(--s-8)}
+.cir{position:relative;white-space:nowrap;display:inline-block}
+.cir svg{position:absolute;left:-9%;top:-12%;width:118%;height:126%;fill:none;stroke:var(--pulso);stroke-width:2.5;stroke-linecap:round;overflow:visible;pointer-events:none}
+.pto{color:var(--pulso);margin-left:.2em}
+
+/* contenedor de arte: acepta <img> o <video> y no cambia de tamaño */
+.arte{position:relative;overflow:hidden;background:var(--blanco);border:1px solid var(--borde);border-radius:var(--r-md)}
+.arte>img,.arte>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.arte>.etiqueta{position:absolute;left:var(--s-12);top:var(--s-12);z-index:1}
+.a9x16{aspect-ratio:9/16}.a4x3{aspect-ratio:4/3}.a16x9{aspect-ratio:16/9}
+figure{margin:0}
+
+
+.dos{display:grid;gap:var(--s-32)}
+.revs{display:grid;gap:var(--s-16);margin-top:var(--s-24)}
+.revs p{margin-top:var(--s-8);color:var(--texto-secundario)}
+.nota{max-width:var(--texto-max);margin-top:var(--s-24)}
+
+/* tabla comparativa */
+.comp{width:100%;border-collapse:collapse;margin-top:var(--s-24);background:var(--blanco);border:1px solid var(--borde);border-radius:var(--r-md);border-spacing:0;display:block;overflow:hidden}
+.comp thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.comp tbody,.comp tr,.comp th,.comp td{display:block;text-align:left}
+.comp tr{padding:var(--s-16) var(--s-20)}.comp tr+tr{border-top:1px solid var(--borde-suave)}
+.comp th{font-size:var(--text-titulo-2);line-height:1.4}
+.comp td{margin-top:var(--s-12)}.comp td::before{content:attr(data-c);display:block;font-size:var(--text-detalle);font-weight:700;color:var(--texto-secundario)}
+.comp td:nth-child(2){color:var(--texto-secundario)}.comp td:nth-child(3){font-weight:500}.comp td:nth-child(3)::before{color:var(--frecuencia)}
+
+/* cómo funciona */
+.senal{display:block;width:100%;height:64px;margin-top:var(--s-16);fill:none;stroke:var(--frecuencia);stroke-width:2;stroke-linejoin:round}
+.senal.pre{clip-path:inset(0 100% 0 0)}.senal.go{clip-path:inset(0);transition:clip-path var(--d-marca) var(--e-estandar)}
+.filas{display:grid;gap:var(--s-40);margin-top:var(--s-24)}
+.fila{display:grid;gap:var(--s-20)}
+.fila .n{font-size:var(--text-cuerpo-s);color:var(--texto-secundario)}.fila .n b{color:var(--frecuencia)}
+.fila h3{margin-top:var(--s-4)}.fila p{margin-top:var(--s-8);color:var(--texto-secundario);max-width:30em}
+
+/* muestras */
+.gal{display:flex;gap:var(--s-16);margin:var(--s-24) calc(-1*var(--margen)) 0;padding:2px var(--margen);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--margen);scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal li{flex:none;width:min(64vw,248px);scroll-snap-align:start}
+.gal h3{margin-top:var(--s-12)}.gal li>p{color:var(--texto-secundario);margin-top:var(--s-4)}
+
+/* precios */
+.op{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;cursor:pointer;font-weight:500}
+.op input{appearance:none;width:20px;height:20px;margin:0;border:1px solid var(--grafito);border-radius:var(--r-full);background:var(--blanco);cursor:pointer;transition:border-width var(--d-rapido) var(--e-estandar)}
+.op input:checked{border:6px solid var(--frecuencia)}
+.cifra{font:500 var(--text-dato)/1 var(--font-titulo);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pago{border:0;margin:var(--s-16) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--s-24)}
+.pago legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.linea{font-size:var(--text-cuerpo-s);color:var(--texto-secundario);margin-top:var(--s-4)}
+.planes{display:grid;gap:var(--s-12);margin-top:var(--s-12);align-items:start}
+.plan{padding:var(--s-16);display:grid;gap:var(--s-8)}
+.plan.dest{border:2px solid var(--tinta);padding:15px}
+.plan header{display:flex;justify-content:space-between;align-items:center;gap:var(--s-8);flex-wrap:wrap}
+.plan header span{display:flex;align-items:center;gap:var(--s-8)}
+.rec{font-size:var(--text-etiqueta-caps);font-weight:700;letter-spacing:.01em;text-transform:uppercase;color:var(--papel);background:var(--tinta);border-radius:var(--r-xs);padding:2px 6px}
+.monto{font:500 var(--text-titulo-1)/1.15 var(--font-titulo);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.plan ul{list-style:disc;padding:var(--s-8) 0 0 18px;border-top:1px solid var(--borde-suave);display:grid;gap:var(--s-4)}
+.aviso{background:var(--menta);border-radius:var(--r-md);padding:var(--s-12) var(--s-16);display:flex;gap:var(--s-12);margin-top:var(--s-16)}.aviso .ic{margin-top:3px;color:var(--estable-texto)}
+.esp{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-8);margin-top:var(--s-32)}
+.esp h3{margin-right:var(--s-8)}
+.esp li{border:1px solid var(--borde);border-radius:var(--r-xs);background:var(--blanco);padding:4px 10px;font-size:var(--text-cuerpo-s);line-height:1.5}
+.esp ul{display:flex;flex-wrap:wrap;gap:var(--s-8)}
+
+/* banda de tinta */
+.banda{background:var(--tinta);color:var(--papel);padding-block:var(--seccion);margin-top:var(--seccion)}
+.banda ul{display:grid;gap:var(--s-24);margin-top:var(--s-24)}
+.banda li{border-top:1px solid rgba(251,247,242,.22);padding-top:var(--s-16)}
+.banda li p{color:var(--tinta-suave)}.banda li p{margin-top:var(--s-4)}
+
+/* acordeón */
+.faq{display:grid;gap:var(--s-12);margin-top:var(--s-24)}
+.faq details{padding:0;interpolate-size:allow-keywords}
+.faq details[open]{border-color:rgba(35,73,201,.35)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s-12);min-height:58px;padding:var(--s-12) var(--s-16);font-size:var(--text-titulo-2);font-weight:700;line-height:1.4;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq details[open] .ic{transform:scaleY(-1)}
+.faq details p{padding:0 var(--s-16) var(--s-16);color:var(--texto-secundario);max-width:var(--texto-max)}
+.faq details::details-content{block-size:0;overflow:clip;transition:block-size var(--d-medio) var(--e-estandar),content-visibility var(--d-medio) allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+
+.cierre{margin-top:var(--seccion);padding-block:var(--seccion);border-top:1px solid var(--borde-suave)}
+.cierre .cta{margin-top:var(--s-24)}
+
+/* asistente y legal */
+.volver{display:inline-flex;align-items:center;gap:var(--s-8);font-size:var(--text-cuerpo);margin-bottom:var(--s-16)}
+.pg{padding-block:var(--s-32) var(--seccion)}
+.chat{display:grid;gap:var(--s-12);align-self:start}
+.chat .m{max-width:84%;border:1px solid var(--borde-suave);border-radius:var(--r-md);padding:10px 12px;background:var(--papel)}
+.chat .m.yo{justify-self:end;background:var(--humo)}
+.legal h2{margin-top:var(--s-32)}
+
+/* pie */
+.pie{border-top:1px solid var(--borde-suave);padding-block:var(--s-40) 128px}
+.pie .cols{display:grid;gap:var(--s-24)}
+.pie nav{display:grid;justify-items:start}.pie nav button{border:0;background:none;padding:0;min-height:44px;cursor:pointer}
+.pie .fin{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--borde-suave);margin-top:var(--s-24);padding-top:var(--s-8);font-size:var(--text-detalle);color:var(--texto-secundario)}
+.pie .fin .link{color:inherit;font-size:inherit}
+
+.fija{position:fixed;inset:auto 0 0;z-index:100;background:var(--blanco);border-top:1px solid var(--borde);padding:var(--s-12) var(--s-16) calc(var(--s-12) + env(safe-area-inset-bottom));transition:transform var(--d-medio) var(--e-entrada),visibility var(--d-medio)}
+.fija .cta{gap:6px}.fija.off{transform:translateY(105%);visibility:hidden;transition-timing-function:var(--e-salida)}
+
+/* ventana con QR */
+dialog{border:0;border-radius:var(--r-lg);background:var(--blanco);color:inherit;box-shadow:var(--sombra-ventana);width:min(560px,calc(100vw - 40px));padding:var(--s-24)}
+dialog::backdrop{background:rgba(35,32,95,.4)}
+dialog header{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-12)}
+dialog .x{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;margin:-8px -12px 0 0}
+.qr{display:flex;gap:var(--s-20);align-items:center;margin-block:var(--s-16)}
+.qr>div:first-child{position:relative;flex:none;width:160px;height:160px}.qr>div:first-child svg{width:100%;height:100%;fill:var(--tinta)}
+.qr .etiqueta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.qr>div+div{display:grid;gap:10px;justify-items:start}
+.msj{background:var(--papel);border:1px solid var(--borde-suave);border-radius:var(--r-sm);padding:var(--s-12);font-size:var(--text-cuerpo-s)}.msj .caps{display:block;color:var(--texto-secundario)}
+.toast{position:fixed;left:50%;bottom:128px;z-index:500;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);background:var(--tinta);color:var(--papel);border-radius:var(--r-md);padding:12px 16px;font-size:var(--text-cuerpo-s);border:1px solid var(--tinta-suave);opacity:0;visibility:hidden;transition:opacity var(--d-medio),visibility var(--d-medio)}
+.toast.on{opacity:1;visibility:visible}
+
+@media (min-width:640px){
+h1{font-size:var(--text-display);line-height:1.05;letter-spacing:-.02em}
+.revs:not(.tres3){grid-template-columns:1fr 1fr}
+.cta{align-items:flex-start}.panel .cta,.fija .cta{align-items:stretch}
+.hechos{display:flex;flex-wrap:wrap;gap:var(--s-8) var(--s-20)}
+.fila{grid-template-columns:1fr 1fr;gap:var(--s-32);align-items:center}
+.fila:nth-child(even) .arte{order:-1}
+.banda ul{grid-template-columns:1fr 1fr;column-gap:var(--s-40)}
+.comp{display:table;border-collapse:separate}
+.comp thead{position:static;clip-path:none;width:auto;height:auto;display:table-header-group}
+.comp tbody{display:table-row-group}.comp tr{display:table-row}
+.comp th,.comp td{display:table-cell;padding:var(--s-16) var(--s-20);margin:0;vertical-align:top}
+.comp td::before{content:none}
+.comp thead th{font-size:var(--text-titulo-2)}.comp thead th:nth-child(2){color:var(--texto-secundario)}.comp thead th:nth-child(3){color:var(--frecuencia)}
+.comp tbody th,.comp tbody td{border-top:1px solid var(--borde-suave)}
+.comp th:first-child{width:22%}.comp th:nth-child(2){width:36%}
+.pie .cols{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1024px){
+.top .wrap{height:92px}.mbtn,.panel{display:none}
+.links{display:flex;align-items:center;gap:var(--s-24)}
+.links>.nl{border:0;background:none;padding:0;min-height:44px;cursor:pointer;white-space:nowrap}.links>.nl:hover{color:var(--frecuencia)}
+.links .cta{align-items:flex-end;gap:2px}.links .cta p{font-size:var(--text-detalle);white-space:nowrap}
+.hero{padding-block:var(--s-48)}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:var(--s-64);align-items:center}
+.dos{grid-template-columns:1fr 1fr;gap:var(--s-64);align-items:center}.dos.t{align-items:start}
+.planes{grid-template-columns:repeat(3,1fr);align-items:stretch;gap:var(--s-16)}.plan{align-content:start}
+.fila{gap:var(--s-64)}
+.gal{overflow:visible;margin-inline:0;padding-inline:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-24)}.gal li{width:auto}
+.preg{display:grid;grid-template-columns:1fr 1.6fr;column-gap:var(--s-64);align-items:start}.preg .faq{margin-top:0}
+.pg{padding-top:var(--s-48)}
+.pie{padding-bottom:var(--s-40)}.pie .cols{grid-template-columns:1.2fr .8fr 1.4fr}
+.fija{display:none}.toast{bottom:40px}
+}
+/* en celular y tableta, la barra fija cubre las preguntas: así se ve un solo botón a la vez */
+@media (max-width:1023px){.preg .cta{display:none}}
+@media (min-width:1024px){.tres3{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:639px){.plan header{gap:var(--s-4)}.plan header span{gap:6px}.rec{letter-spacing:0;padding-inline:4px!important}}
+/* celulares angostos: el botón principal cabe en un renglón sin ensanchar la portada */
+@media (max-width:359px){.lg{padding-inline:var(--s-4)}}
+@media (min-width:1200px){.revs:not(.tres3){grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1024px) and (max-width:1199px){.plan header{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:no-preference){
+.pre-c{opacity:0;transform:translateY(12px)}.in-c{transition:opacity var(--d-lento) var(--e-entrada),transform var(--d-lento) var(--e-entrada)}
+.view.cambio-v{animation:ver var(--d-lento) var(--e-entrada)}dialog[open]{animation:ver var(--d-lento) var(--e-entrada)}
+}
+@keyframes ver{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,.faq details::details-content{transition-duration:0s!important}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-msj" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="i-ab" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 10v7M12 7v1.5"/></symbol>
+<symbol id="i-atras" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <button class="logo" data-go="inicio" aria-label="Frecuency, ir a Inicio"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M5 13A6 6 0 0 1 11 19"/><path d="M5 8A11 11 0 0 1 16 19"/><path d="M5 3A16 16 0 0 1 21 19"/></g><circle cx="5" cy="19" r="2.8"/></svg><span>frecuency<i>.</i></span></button>
+    <nav class="links" aria-label="Secciones">
+      <button class="nl" data-go="inicio" data-to="como">Cómo funciona</button><button class="nl" data-go="inicio" data-to="precios">Precios</button><button class="nl" data-go="inicio" data-to="preguntas">Preguntas</button>
+      <div class="cta" data-cta="md"></div>
+    </nav>
+    <button class="btn secu mbtn" id="mbtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="panel"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="panel" id="panel">
+    <button data-go="inicio" data-to="como">Cómo funciona</button><button data-go="inicio" data-to="precios">Precios</button><button data-go="inicio" data-to="preguntas">Preguntas</button>
+    <div class="cta" data-cta></div>
+  </div>
+</header>
+
+<main>
+<div class="view on" id="v-inicio">
+  <!-- CÓMO PONER UN ARTE: dentro de cada <div class="arte"> agrega un <img alt="..."> o un <video>. Llena el espacio y no mueve el diseño. -->
+
+  <!-- 1. Portada -->
+  <section class="hero grid24"><div class="wrap">
+    <div>
+      <h1 tabindex="-1">Antes de llamarte, tu próximo paciente te busca en <span class="cir">Google<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M150 9C96-3 21 6 8 36c-10 27 52 41 104 38 49-3 86-20 81-43C188 9 132 2 72 11"/></svg></span><span class="pto">.</span></h1>
+      <p class="entrada">Construimos una marca profesional, visible y vigente para médicos especialistas, con tu voz real y sin salir a cámara.</p>
+      <div class="cta" data-cta></div>
+      <ul class="hechos" data-lista="Diagnóstico de 30 minutos sin costo|Sin cuota de configuración inicial|Nada se publica sin tu visto bueno"></ul>
+    </div>
+    <div class="hoja compara">
+      <figure><figcaption>Lo que hoy encuentra un paciente</figcaption><div class="arte a16x9"><!-- ARTE: resultado de búsqueda del médico hoy, proporción 16:9 --><span class="etiqueta">Ejemplo</span></div></figure>
+      <figure><figcaption>Con tu información vigente y marca profesional</figcaption><div class="arte a16x9"><!-- ARTE: resultado de búsqueda con su información vigente y marca profesional, proporción 16:9 --><span class="etiqueta">Ejemplo</span></div></figure>
+    </div>
+  </div></section>
+
+  <!-- 3. El problema y la ventaja -->
+  <section class="sec wrap">
+    <div class="dos">
+      <div>
+        <h2>Tu prestigio médico merece una marca visible y vigente</h2>
+        <p class="entrada">Cuando tu información en internet está desactualizada o poco clara y no has trabajado tu marca profesional, pierdes pacientes frente a otros médicos que sí se ven confiables en línea. En Frecuency construimos y mantenemos tu marca profesional para que te encuentren con claridad y te elijan con confianza.</p>
+      </div>
+      <div class="arte a4x3"><!-- ARTE: marca profesional del médico, proporción 4:3 --><span class="etiqueta">Ejemplo</span></div>
+    </div>
+    <ul class="revs tres3">
+      <li class="hoja"><h3>Información clara y vigente</h3><p>Tus datos, especialidad y forma de contacto siempre al día donde te buscan.</p></li>
+      <li class="hoja"><h3>Marca profesional y confiable</h3><p>Presencia consistente que refleja tu trayectoria sin mezclar tus redes personales.</p></li>
+      <li class="hoja"><h3>Competitivo frente a otros médicos</h3><p>Dejas de perder pacientes por invisibilidad o perfiles abandonados.</p></li>
+    </ul>
+  </section>
+
+  <!-- 4. Qué revisamos -->
+  <section class="sec wrap">
+    <h2>Esto revisamos en tu diagnóstico gratis</h2>
+    <ul class="revs">
+      <li class="hoja"><h3>Google y el mapa</h3><p>Si aparecen tu nombre, tu especialidad, tu dirección y tu teléfono actuales.</p></li>
+      <li class="hoja"><h3>Doctoralia y Top Doctors</h3><p>Si tu perfil existe y si tus datos están vigentes.</p></li>
+      <li class="hoja"><h3>Redes sociales</h3><p>Si tienes un perfil profesional o si mezclas lo personal con lo profesional.</p></li>
+      <li class="hoja"><h3>Facilidad para agendar</h3><p>Si un paciente puede pedir cita con datos correctos.</p></li>
+    </ul>
+    <p class="nota">Es una llamada de 30 minutos por WhatsApp. Te mostramos lo que aparece hoy cuando alguien te busca.</p>
+    <div class="cta" data-cta></div>
+  </section>
+
+  <!-- 5. Lo que cambia para ti -->
+  <section class="sec wrap">
+    <h2 id="tCambia">Lo que cambia para ti</h2>
+    <table class="comp" role="table" aria-labelledby="tCambia">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Tema</th><th role="columnheader" scope="col">Hoy</th><th role="columnheader" scope="col">Con Frecuency</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Datos en Google</th><td role="cell" data-c="Hoy">Desactualizados o poco claros</td><td role="cell" data-c="Con Frecuency">Información vigente cuando alguien te busca</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Marca profesional</th><td role="cell" data-c="Hoy">Sin trabajar y poco competitiva</td><td role="cell" data-c="Con Frecuency">Marca profesional, confiable y consistente</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Redes</th><td role="cell" data-c="Hoy">Mezclan lo personal con lo profesional</td><td role="cell" data-c="Con Frecuency">Una cuenta profesional nueva, que siempre es tuya</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Perfiles</th><td role="cell" data-c="Hoy">Abandonados o incompletos</td><td role="cell" data-c="Con Frecuency">Al día, y tu visto bueno escrito en cada pieza</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6. Cómo funciona -->
+  <section class="sec wrap" id="como">
+    <h2>Cómo funciona</h2>
+    <svg class="senal" id="senal" viewBox="0 0 971 64" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 34l14-16 12 30 13-38 12 46 14-34 13 22 12-30 14 40 13-26 14 14 13-30 14 36 13-20 14 12 16-24 18 28 18-16 20 10 22-18 24 16 28-12 30 10 34-10 40 8 46-8h60c40 0 60-14 100-14s60 14 100 14 60-14 100-14 60 14 100 14h30"/></svg>
+    <ol class="filas">
+      <li class="fila"><div><span class="n"><b>Paso 1</b> de 3</span><h3>Ordenamos tu presencia profesional</h3><p>Separamos tu vida personal de tu presencia profesional. Abres una cuenta profesional nueva con nuestro acompañamiento, y esa cuenta siempre es tuya.</p></div><div class="arte a4x3"><!-- ARTE: paso 1, la cuenta personal y la cuenta profesional, separadas, proporción 4:3 --><span class="etiqueta">Ejemplo</span></div></li>
+      <li class="fila"><div><span class="n"><b>Paso 2</b> de 3</span><h3>Nos explicas cada 2 semanas</h3><p>Hacemos una videollamada de 15 minutos, o nos mandas notas de voz por WhatsApp. Explicas lo que ya les dices a tus pacientes todos los días.</p></div><div class="arte a4x3"><!-- ARTE: paso 2, una videollamada de 15 minutos o notas de voz por WhatsApp, proporción 4:3 --><span class="etiqueta">Ejemplo</span></div></li>
+      <li class="fila"><div><span class="n"><b>Paso 3</b> de 3</span><h3>Tú apruebas cada pieza</h3><p>Nada sale sin tu visto bueno escrito. Si algo no te convence, pides cambios.</p></div><div class="arte a4x3"><!-- ARTE: paso 3, una pieza con el visto bueno escrito del médico, proporción 4:3 --><span class="etiqueta">Ejemplo</span></div></li>
+    </ol>
+  </section>
+
+  <!-- 7. Tu voz real -->
+  <section class="sec wrap">
+    <h2>Tu voz real, sin salir a cámara</h2>
+    <p class="entrada">Cuatro formatos de pieza.</p>
+    <!-- Al poner las piezas finales: cada una lleva las credenciales del médico y, si usa IA, la etiqueta Creado con IA. -->
+    <ul class="gal" tabindex="0" aria-label="Formatos de pieza">
+      <li><div class="arte a9x16"><!-- ARTE: pieza Pizarrón blanco, proporción 9:16 --><span class="etiqueta">Ejemplo</span></div><h3>Pizarrón blanco</h3><p>Explicas un tema con un esquema simple mientras se escucha tu voz.</p></li>
+      <li><div class="arte a9x16"><!-- ARTE: pieza Pantalla dividida, proporción 9:16 --><span class="etiqueta">Ejemplo</span></div><h3>Pantalla dividida</h3><p>De un lado va el tema y del otro el texto o gráfico que lo aclara.</p></li>
+      <li><div class="arte a9x16"><!-- ARTE: pieza Desmentir mitos, proporción 9:16 --><span class="etiqueta">Ejemplo</span></div><h3>Desmentir mitos</h3><p>Corriges una idea que circula en redes, en lenguaje claro.</p></li>
+      <li><div class="arte a9x16"><!-- ARTE: pieza Visual sin cámara, proporción 9:16 --><span class="etiqueta">Ejemplo</span></div><h3>Visual sin cámara</h3><p>Diagramas o gráficos explican el tema sin mostrar a nadie.</p></li>
+    </ul>
+  </section>
+
+  <!-- 8. Visto bueno -->
+  <section class="banda"><div class="wrap">
+    <h2>Nada se publica sin tu visto bueno escrito</h2>
+    <ul>
+      <li><h3>Tú decides</h3><p>Revisas cada pieza antes de publicarla. La apruebas por escrito o pides cambios.</p></li>
+      <li><h3>Tus credenciales van en cada pieza</h3><p>La institución de tu título, tu cédula profesional y tu certificado de especialidad vigente.</p></li>
+      <li><h3>El uso de IA se dice</h3><p>Si una pieza usa inteligencia artificial (IA), lleva la etiqueta Creado con IA.</p></li>
+      <li><h3>COFEPRIS, con apoyo informativo</h3><p>Tú tramitas tu aviso o permiso de publicidad ante la Comisión Federal para la Protección contra Riesgos Sanitarios (COFEPRIS), si aplica. Te damos solo apoyo informativo, sin opinión legal.</p></li>
+    </ul>
+  </div></section>
+
+  <!-- 9. Paquetes y precios -->
+  <section class="sec wrap" id="precios">
+    <h2>Paquetes y precios</h2>
+    <fieldset class="pago"><legend>Forma de pago</legend>
+      <label class="op"><input type="radio" name="pago" value="m" checked>Pago mensual</label>
+      <label class="op"><input type="radio" name="pago" value="a">Pago anual, 20% de descuento</label></fieldset>
+    <p class="linea" id="linea" aria-live="polite">Precios mensuales con IVA.</p>
+    <div class="planes">
+      <div class="hoja plan"><header><h3>Presencia</h3><span class="monto" data-m="$5,000" data-a="$48,000">$5,000</span></header><p class="g eq" data-eq="$4,000" hidden></p>
+        <ul><li>Perfiles al día</li><li>Presencia constante en Facebook e Instagram</li></ul></div>
+      <div class="hoja plan dest"><header><span><h3>Consulta</h3><b class="rec">Recomendado</b></span><span class="monto" data-m="$7,500" data-a="$72,000">$7,500</span></header><p class="g eq" data-eq="$6,000" hidden></p>
+        <ul><li>Todo lo de Presencia</li><li>Sitio web</li><li>Posicionamiento orgánico en Google</li><li>Agenda por WhatsApp, sujeta a las condiciones del aviso</li></ul></div>
+      <div class="hoja plan"><header><h3>Referente</h3><span class="monto" data-m="$10,000" data-a="$96,000">$10,000</span></header><p class="g eq" data-eq="$8,000" hidden></p>
+        <ul><li>Todo lo de Consulta</li><li>Mayor volumen de contenido</li><li>Posicionamiento más avanzado en Google</li></ul></div>
+    </div>
+    <p class="nota" style="margin-top:16px">Sin cuota de configuración inicial. Cobro desde el primer mes, con 20% de descuento al pagar 12 meses adelantados.</p>
+    <div class="aviso"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg><span>La agenda y el asistente de pacientes por WhatsApp van incluidos en Consulta y Referente. Se activan con cada médico después de la validación con médicos, la revisión legal de datos de pacientes y tu aceptación por separado. Sin fecha comprometida. El precio del paquete no cambia por la agenda.</span></div>
+    <div class="cta" data-cta></div>
+    <!-- 10. Especialidades -->
+    <div class="esp"><h3>Especialidades</h3><ul><li>Ginecología</li><li>Pediatría</li><li>Cardiología</li><li>Otorrinolaringología</li><li>Oftalmología</li><li>Otra especialidad</li></ul></div>
+  </section>
+
+  <!-- 11. Preguntas -->
+  <section class="sec wrap preg" id="preguntas">
+    <div><h2>Preguntas</h2><div class="cta" data-cta></div></div>
+    <div class="faq" id="faq"></div>
+  </section>
+
+  <!-- 12. Cierre -->
+  <section class="cierre grid24"><div class="wrap">
+    <h2>El siguiente paso es agendar por WhatsApp tu diagnóstico de presencia digital gratis</h2>
+    <p class="entrada">Ahí apartamos una llamada de 30 minutos para revisar tu caso.</p>
+    <div class="cta" data-cta></div>
+    <ul class="hechos" data-lista="Diagnóstico de 30 minutos sin costo|Sin cuota de configuración inicial|Visto bueno escrito en cada pieza"></ul>
+  </div></section>
+</div>
+
+<div class="view" id="v-asistente"><div class="wrap pg dos t">
+  <div>
+    <button class="link volver" data-go="inicio"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-atras"/></svg>Volver al inicio</button>
+    <h1 tabindex="-1">Asistente de pacientes</h1>
+    <p class="entrada">Citas, confirmaciones y recordatorios para tus pacientes, sin información clínica.</p>
+    <p class="s g" style="margin-top:24px">Precio mensual con IVA, sin contratar un paquete.</p>
+    <p class="cifra" style="margin-top:4px">$2,000</p>
+    <p style="margin-top:24px"><b>Va incluido en Consulta y Referente, no en Presencia.</b> El precio del paquete no cambia por este servicio. Mientras no esté activo, pagas el precio completo de tu paquete, sin crédito ni compensación.</p>
+    <p style="margin-top:12px">Se activa con cada médico, después de validarlo con médicos y revisarlo en lo legal. Sin fecha comprometida. No se cobra ni se registra antes de activarlo.</p>
+    <div class="cta" data-cta></div>
+  </div>
+  <div>
+    <div class="hoja chat"><span class="etiqueta" style="justify-self:start">Ejemplo</span>
+      <p class="m">[El paciente pide una cita]</p><p class="m yo">[Se presenta como asistente y ofrece horarios]</p><p class="m">[El paciente elige un horario]</p><p class="m yo">[Confirmación de la cita]</p><p class="m yo">[Recordatorio antes de la cita]</p></div>
+    <!-- Pendiente de definición: textos del chat. -->
+    <!-- Pendiente de definición: canal al lanzar, WhatsApp o avisos web y enlaces de calendario. -->
+  </div>
+</div></div>
+
+<div class="view" id="v-legal"><div class="wrap pg legal">
+  <h1 tabindex="-1">Legal</h1>
+  <h2>Aviso de privacidad</h2><!-- Pendiente de definición: revisión del abogado, incluidos los datos que compartes por WhatsApp. -->
+  <h2>Términos</h2><!-- Pendiente de definición: revisión del abogado. -->
+  <h2>Consentimiento de uso de voz</h2><!-- Pendiente de definición: revisión del abogado. -->
+  <h2>Consentimiento de uso de imagen</h2><!-- Pendiente de definición: revisión del abogado. -->
+</div></div>
+</main>
+
+<footer class="pie"><div class="wrap">
+  <div class="cols">
+    <div><button class="logo" data-go="inicio" id="logoPie" aria-label="Frecuency, ir a Inicio"></button><!-- Pendiente de definición: frase del pie. --></div>
+    <nav aria-label="Secciones en el pie"><button data-go="inicio" data-to="como">Cómo funciona</button><button data-go="inicio" data-to="precios">Precios</button><button data-go="inicio" data-to="preguntas">Preguntas</button></nav>
+    <div class="cta" data-cta id="ctaPie"></div>
+  </div>
+  <div class="fin"><span>2026 Frecuency</span><button class="link" data-go="legal">Aviso de privacidad</button></div>
+</div></footer>
+
+<div class="fija off" id="fija"><div class="cta" data-cta></div></div>
+
+<dialog id="qr" aria-labelledby="qrT">
+  <header><h2 id="qrT">Agenda por WhatsApp</h2><button class="x" id="qrX" aria-label="Cerrar"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg></button></header>
+  <div class="qr"><div><svg id="qrS" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="Código QR de ejemplo"></svg><span class="etiqueta">Ejemplo</span></div>
+  <div><span>Escanea el código con la cámara de tu teléfono. Se abre WhatsApp con el mensaje listo.</span><span class="s g">¿Usas WhatsApp en esta computadora?</span><button class="btn md secu" id="waWeb">Abrir WhatsApp Web</button></div></div>
+  <div class="msj"><span class="caps">Mensaje</span>Hola, vengo del sitio de Frecuency. Quiero agendar mi diagnóstico de presencia digital gratis.</div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* LIGA DE WHATSAPP: pégala completa entre las comillas, con el mensaje ya incluido.
+   Con la liga puesta, el botón abre WhatsApp en el teléfono, y en computadora se genera el QR y funciona "Abrir WhatsApp Web".
+   Mientras esté vacía, el sitio muestra un QR de ejemplo y un aviso. */
+var WHATSAPP_URL = '';
+/* qrcode-generator, de Kazuhiko Arase, licencia MIT */
+var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=(function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u})(r),B(0,0),B(r-7,0),B(0,r-7),E(),T(),m(a,f),n>=7&&N(a),h==null&&(h=nr(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=k.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},T=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=k.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=k.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=k.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=k.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var C=!1;d<a.length&&(C=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(C=!C),t[u][p-b]=C,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,C=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,C),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=k.getErrorCorrectPolynomial(C),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},nr=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),k.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=$(a);break;case"Alphanumeric":e=W(a);break;case"Byte":e=V(a);break;case"Kanji":e=q(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),k.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,C,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(C=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+C+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return er(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ar=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,C,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)C="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(C=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?C+=" ":C+="\u2588",I+=a<1&&d+1>=o?R[C]:A[C];I+=`
+`}return e%2&&a>0?I.substring(0,I.length-e-1)+Array(e+1).join("\u2580"):I.substring(0,I.length-1)};return v.createASCII=function(a,f){if(a=a||1,a<2)return ar(f);a-=1,f=typeof f>"u"?a*2:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f,d,c,p,b,C=Array(a+1).join("\u2588\u2588"),A=Array(a+1).join("  "),R="",I="";for(d=0;d<e;d+=1){for(p=Math.floor((d-u)/a),I="",c=0;c<e;c+=1)b=1,u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/a))&&(b=0),I+=b?C:A;for(p=0;p<a;p+=1)R+=I+`
+`}return R.substring(0,R.length-1)},v.renderTo2dContext=function(a,f){f=f||2;for(var e=v.getModuleCount(),u=0;u<e;u++)for(var o=0;o<e;o++)a.fillStyle=v.isDark(u,o)?"black":"white",a.fillRect(o*f,u*f,f,f)},v};P.stringToBytesFuncs={default:function(x){for(var w=[],g=0;g<x.length;g+=1){var l=x.charCodeAt(g);w.push(l&255)}return w}},P.stringToBytes=P.stringToBytesFuncs.default,P.createStringToBytes=function(x,w){var g=(function(){for(var n=rr(x),s=function(){var T=n.read();if(T==-1)throw"eof";return T},t=0,r={};;){var h=n.read();if(h==-1)break;var i=s(),v=s(),_=s(),B=String.fromCharCode(h<<8|i),y=v<<8|_;r[B]=y,t+=1}if(t!=w)throw t+" != "+w;return r})(),l=63;return function(n){for(var s=[],t=0;t<n.length;t+=1){var r=n.charCodeAt(t);if(r<128)s.push(r);else{var h=g[n.charAt(t)];typeof h=="number"?(h&255)==h?s.push(h):(s.push(h>>>8),s.push(h&255)):s.push(l)}}return s}};var D={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},O={L:1,M:0,Q:3,H:2},L={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},k=(function(){var x=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],w=1335,g=7973,l=21522,n={},s=function(t){for(var r=0;t!=0;)r+=1,t>>>=1;return r};return n.getBCHTypeInfo=function(t){for(var r=t<<10;s(r)-s(w)>=0;)r^=w<<s(r)-s(w);return(t<<10|r)^l},n.getBCHTypeNumber=function(t){for(var r=t<<12;s(r)-s(g)>=0;)r^=g<<s(r)-s(g);return t<<12|r},n.getPatternPosition=function(t){return x[t-1]},n.getMaskFunction=function(t){switch(t){case L.PATTERN000:return function(r,h){return(r+h)%2==0};case L.PATTERN001:return function(r,h){return r%2==0};case L.PATTERN010:return function(r,h){return h%3==0};case L.PATTERN011:return function(r,h){return(r+h)%3==0};case L.PATTERN100:return function(r,h){return(Math.floor(r/2)+Math.floor(h/3))%2==0};case L.PATTERN101:return function(r,h){return r*h%2+r*h%3==0};case L.PATTERN110:return function(r,h){return(r*h%2+r*h%3)%2==0};case L.PATTERN111:return function(r,h){return(r*h%3+(r+h)%2)%2==0};default:throw"bad maskPattern:"+t}},n.getErrorCorrectPolynomial=function(t){for(var r=K([1],0),h=0;h<t;h+=1)r=r.multiply(K([1,M.gexp(h)],0));return r},n.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case D.MODE_NUMBER:return 10;case D.MODE_ALPHA_NUM:return 9;case D.MODE_8BIT_BYTE:return 8;case D.MODE_KANJI:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case D.MODE_NUMBER:return 12;case D.MODE_ALPHA_NUM:return 11;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 10;default:throw"mode:"+t}else if(r<41)switch(t){case D.MODE_NUMBER:return 14;case D.MODE_ALPHA_NUM:return 13;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 12;default:throw"mode:"+t}else throw"type:"+r},n.getLostPoint=function(t){for(var r=t.getModuleCount(),h=0,i=0;i<r;i+=1)for(var v=0;v<r;v+=1){for(var _=0,B=t.isDark(i,v),y=-1;y<=1;y+=1)if(!(i+y<0||r<=i+y))for(var T=-1;T<=1;T+=1)v+T<0||r<=v+T||y==0&&T==0||B==t.isDark(i+y,v+T)&&(_+=1);_>5&&(h+=3+_-5)}for(var i=0;i<r-1;i+=1)for(var v=0;v<r-1;v+=1){var E=0;t.isDark(i,v)&&(E+=1),t.isDark(i+1,v)&&(E+=1),t.isDark(i,v+1)&&(E+=1),t.isDark(i+1,v+1)&&(E+=1),(E==0||E==4)&&(h+=3)}for(var i=0;i<r;i+=1)for(var v=0;v<r-6;v+=1)t.isDark(i,v)&&!t.isDark(i,v+1)&&t.isDark(i,v+2)&&t.isDark(i,v+3)&&t.isDark(i,v+4)&&!t.isDark(i,v+5)&&t.isDark(i,v+6)&&(h+=40);for(var v=0;v<r;v+=1)for(var i=0;i<r-6;i+=1)t.isDark(i,v)&&!t.isDark(i+1,v)&&t.isDark(i+2,v)&&t.isDark(i+3,v)&&t.isDark(i+4,v)&&!t.isDark(i+5,v)&&t.isDark(i+6,v)&&(h+=40);for(var N=0,v=0;v<r;v+=1)for(var i=0;i<r;i+=1)t.isDark(i,v)&&(N+=1);var m=Math.abs(100*N/r/r-50)/5;return h+=m*10,h},n})(),M=(function(){for(var x=new Array(256),w=new Array(256),g=0;g<8;g+=1)x[g]=1<<g;for(var g=8;g<256;g+=1)x[g]=x[g-4]^x[g-5]^x[g-6]^x[g-8];for(var g=0;g<255;g+=1)w[x[g]]=g;var l={};return l.glog=function(n){if(n<1)throw"glog("+n+")";return w[n]},l.gexp=function(n){for(;n<0;)n+=255;for(;n>=256;)n-=255;return x[n]},l})();function K(x,w){if(typeof x.length>"u")throw x.length+"/"+w;var g=(function(){for(var n=0;n<x.length&&x[n]==0;)n+=1;for(var s=new Array(x.length-n+w),t=0;t<x.length-n;t+=1)s[t]=x[t+n];return s})(),l={};return l.getAt=function(n){return g[n]},l.getLength=function(){return g.length},l.multiply=function(n){for(var s=new Array(l.getLength()+n.getLength()-1),t=0;t<l.getLength();t+=1)for(var r=0;r<n.getLength();r+=1)s[t+r]^=M.gexp(M.glog(l.getAt(t))+M.glog(n.getAt(r)));return K(s,0)},l.mod=function(n){if(l.getLength()-n.getLength()<0)return l;for(var s=M.glog(l.getAt(0))-M.glog(n.getAt(0)),t=new Array(l.getLength()),r=0;r<l.getLength();r+=1)t[r]=l.getAt(r);for(var r=0;r<n.getLength();r+=1)t[r]^=M.gexp(M.glog(n.getAt(r))+s);return K(t,0).mod(n)},l}var Y=(function(){var x=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],w=function(n,s){var t={};return t.totalCount=n,t.dataCount=s,t},g={},l=function(n,s){switch(s){case O.L:return x[(n-1)*4+0];case O.M:return x[(n-1)*4+1];case O.Q:return x[(n-1)*4+2];case O.H:return x[(n-1)*4+3];default:return}};return g.getRSBlocks=function(n,s){var t=l(n,s);if(typeof t>"u")throw"bad rs block @ typeNumber:"+n+"/errorCorrectionLevel:"+s;for(var r=t.length/3,h=[],i=0;i<r;i+=1)for(var v=t[i*3+0],_=t[i*3+1],B=t[i*3+2],y=0;y<v;y+=1)h.push(w(_,B));return h},g})(),G=function(){var x=[],w=0,g={};return g.getBuffer=function(){return x},g.getAt=function(l){var n=Math.floor(l/8);return(x[n]>>>7-l%8&1)==1},g.put=function(l,n){for(var s=0;s<n;s+=1)g.putBit((l>>>n-s-1&1)==1)},g.getLengthInBits=function(){return w},g.putBit=function(l){var n=Math.floor(w/8);x.length<=n&&x.push(0),l&&(x[n]|=128>>>w%8),w+=1},g},$=function(x){var w=D.MODE_NUMBER,g=x,l={};l.getMode=function(){return w},l.getLength=function(t){return g.length},l.write=function(t){for(var r=g,h=0;h+2<r.length;)t.put(n(r.substring(h,h+3)),10),h+=3;h<r.length&&(r.length-h==1?t.put(n(r.substring(h,h+1)),4):r.length-h==2&&t.put(n(r.substring(h,h+2)),7))};var n=function(t){for(var r=0,h=0;h<t.length;h+=1)r=r*10+s(t.charAt(h));return r},s=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-48;throw"illegal char :"+t};return l},W=function(x){var w=D.MODE_ALPHA_NUM,g=x,l={};l.getMode=function(){return w},l.getLength=function(s){return g.length},l.write=function(s){for(var t=g,r=0;r+1<t.length;)s.put(n(t.charAt(r))*45+n(t.charAt(r+1)),11),r+=2;r<t.length&&s.put(n(t.charAt(r)),6)};var n=function(s){if("0"<=s&&s<="9")return s.charCodeAt(0)-48;if("A"<=s&&s<="Z")return s.charCodeAt(0)-65+10;switch(s){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+s}};return l},V=function(x){var w=D.MODE_8BIT_BYTE,g=x,l=P.stringToBytes(x),n={};return n.getMode=function(){return w},n.getLength=function(s){return l.length},n.write=function(s){for(var t=0;t<l.length;t+=1)s.put(l[t],8)},n},q=function(x){var w=D.MODE_KANJI,g=x,l=P.stringToBytesFuncs.SJIS;if(!l)throw"sjis not supported.";(function(t,r){var h=l(t);if(h.length!=2||(h[0]<<8|h[1])!=r)throw"sjis not supported."})("\u53CB",38726);var n=l(x),s={};return s.getMode=function(){return w},s.getLength=function(t){return~~(n.length/2)},s.write=function(t){for(var r=n,h=0;h+1<r.length;){var i=(255&r[h])<<8|255&r[h+1];if(33088<=i&&i<=40956)i-=33088;else if(57408<=i&&i<=60351)i-=49472;else throw"illegal char at "+(h+1)+"/"+i;i=(i>>>8&255)*192+(i&255),t.put(i,13),h+=2}if(h<r.length)throw"illegal char at "+(h+1)},s},j=function(){var x=[],w={};return w.writeByte=function(g){x.push(g&255)},w.writeShort=function(g){w.writeByte(g),w.writeByte(g>>>8)},w.writeBytes=function(g,l,n){l=l||0,n=n||g.length;for(var s=0;s<n;s+=1)w.writeByte(g[s+l])},w.writeString=function(g){for(var l=0;l<g.length;l+=1)w.writeByte(g.charCodeAt(l))},w.toByteArray=function(){return x},w.toString=function(){var g="";g+="[";for(var l=0;l<x.length;l+=1)l>0&&(g+=","),g+=x[l];return g+="]",g},w},z=function(){var x=0,w=0,g=0,l="",n={},s=function(r){l+=String.fromCharCode(t(r&63))},t=function(r){if(!(r<0)){if(r<26)return 65+r;if(r<52)return 97+(r-26);if(r<62)return 48+(r-52);if(r==62)return 43;if(r==63)return 47}throw"n:"+r};return n.writeByte=function(r){for(x=x<<8|r&255,w+=8,g+=1;w>=6;)s(x>>>w-6),w-=6},n.flush=function(){if(w>0&&(s(x<<6-w),x=0,w=0),g%3!=0)for(var r=3-g%3,h=0;h<r;h+=1)l+="="},n.toString=function(){return l},n},rr=function(x){var w=x,g=0,l=0,n=0,s={};s.read=function(){for(;n<8;){if(g>=w.length){if(n==0)return-1;throw"unexpected end of file./"+n}var r=w.charAt(g);if(g+=1,r=="=")return n=0,-1;if(r.match(/^\s$/))continue;l=l<<6|t(r.charCodeAt(0)),n+=6}var h=l>>>n-8&255;return n-=8,h};var t=function(r){if(65<=r&&r<=90)return r-65;if(97<=r&&r<=122)return r-97+26;if(48<=r&&r<=57)return r-48+52;if(r==43)return 62;if(r==47)return 63;throw"c:"+r};return s},tr=function(x,w){var g=x,l=w,n=new Array(x*w),s={};s.setPixel=function(i,v,_){n[v*g+i]=_},s.write=function(i){i.writeString("GIF87a"),i.writeShort(g),i.writeShort(l),i.writeByte(128),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(255),i.writeByte(255),i.writeByte(255),i.writeString(","),i.writeShort(0),i.writeShort(0),i.writeShort(g),i.writeShort(l),i.writeByte(0);var v=2,_=r(v);i.writeByte(v);for(var B=0;_.length-B>255;)i.writeByte(255),i.writeBytes(_,B,255),B+=255;i.writeByte(_.length-B),i.writeBytes(_,B,_.length-B),i.writeByte(0),i.writeString(";")};var t=function(i){var v=i,_=0,B=0,y={};return y.write=function(T,E){if(T>>>E)throw"length over";for(;_+E>=8;)v.writeByte(255&(T<<_|B)),E-=8-_,T>>>=8-_,B=0,_=0;B=T<<_|B,_=_+E},y.flush=function(){_>0&&v.writeByte(B)},y},r=function(i){for(var v=1<<i,_=(1<<i)+1,B=i+1,y=h(),T=0;T<v;T+=1)y.add(String.fromCharCode(T));y.add(String.fromCharCode(v)),y.add(String.fromCharCode(_));var E=j(),N=t(E);N.write(v,B);var m=0,U=String.fromCharCode(n[m]);for(m+=1;m<n.length;){var H=String.fromCharCode(n[m]);m+=1,y.contains(U+H)?U=U+H:(N.write(y.indexOf(U),B),y.size()<4095&&(y.size()==1<<B&&(B+=1),y.add(U+H)),U=H)}return N.write(y.indexOf(U),B),N.write(_,B),N.flush(),E.toByteArray()},h=function(){var i={},v=0,_={};return _.add=function(B){if(_.contains(B))throw"dup key:"+B;i[B]=v,v+=1},_.size=function(){return v},_.indexOf=function(B){return i[B]},_.contains=function(B){return typeof i[B]<"u"},_};return s},er=function(x,w,g){for(var l=tr(x,w),n=0;n<w;n+=1)for(var s=0;s<x;s+=1)l.setPixel(s,n,g(s,n));var t=j();l.write(t);for(var r=z(),h=t.toByteArray(),i=0;i<h.length;i+=1)r.writeByte(h[i]);return r.flush(),"data:image/gif;base64,"+r};return P})();(function(){qrcode.stringToBytesFuncs["UTF-8"]=function(P){function D(O){for(var L=[],k=0;k<O.length;k++){var M=O.charCodeAt(k);M<128?L.push(M):M<2048?L.push(192|M>>6,128|M&63):M<55296||M>=57344?L.push(224|M>>12,128|M>>6&63,128|M&63):(k++,M=65536+((M&1023)<<10|O.charCodeAt(k)&1023),L.push(240|M>>18,128|M>>12&63,128|M>>6&63,128|M&63))}return L}return D(P)}})(),(function(P){typeof define=="function"&&define.amd?define([],P):typeof exports=="object"&&(module.exports=P())})(function(){return qrcode});
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var ic=function(n,z){return '<svg class="ic" width="'+z+'" height="'+z+'" aria-hidden="true"><use href="#'+n+'"/></svg>'};
+$$('[data-cta]').forEach(function(c){c.innerHTML='<button class="btn '+(c.dataset.cta||'lg')+' pri" data-wa>'+ic('i-msj',20)+'Agenda tu diagnóstico gratis</button><p>Revisamos tu presencia digital, no es un diagnóstico médico.</p>'});
+var lista=function(a,z){return a.map(function(t){return '<li>'+ic('i-ok',z)+'<span>'+t+'</span></li>'}).join('')};
+$$('[data-lista]').forEach(function(u){u.innerHTML=lista(u.dataset.lista.split('|'),16)});
+$('#logoPie').innerHTML=$('.logo').innerHTML;
+$('#faq').innerHTML=[
+['No tengo tiempo','Son 15 minutos cada 2 semanas en videollamada, o notas de voz por WhatsApp. Si lo autorizas, nosotros proponemos los temas. Tú das el visto bueno.'],
+['No quiero bailar ni perder seriedad','No sales a cámara. El contenido usa tu voz real. Es educativo y sobrio. Lleva tus credenciales médicas vigentes. No se publica sin tu visto bueno.'],
+['Ya tengo pacientes por recomendación','Quien te recomienda igual te busca en Google antes de agendar. Si tus datos están viejos, llega a la dirección equivocada.'],
+['¿Qué pasa con mi cuenta y mis datos?','La cuenta profesional es tuya y tu perfil personal queda aparte. Antes de empezar recibes el aviso de privacidad. También firmas un consentimiento escrito para usar tu voz, revisado por un abogado. Si terminas el servicio, borramos tus archivos de nuestros sistemas.'],
+['¿Me garantizan salir primero en Google?','No. No vendemos esa promesa. Aseguramos que quien te busque encuentre tus datos de contacto vigentes y una presencia profesional.']
+].map(function(q,i){return '<details class="hoja"'+(i?'':' open')+'><summary>'+q[0]+ic('i-ab',20)+'</summary><p>'+q[1]+'</p></details>'}).join('');
+
+/* botón principal: ventana con QR en escritorio, WhatsApp directo en el teléfono. Aquí se simula. */
+var dlg=$('#qr'),toast=$('#toast'),tt,origen;
+function avisa(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},5000)}
+document.addEventListener('click',function(e){
+  var w=e.target.closest('[data-wa]'),g=e.target.closest('[data-go]');
+  if(w){menu(false);if(matchMedia('(min-width:1024px)').matches){origen=w;dlg.showModal()}else if(WHATSAPP_URL)location.href=WHATSAPP_URL;else avisa('Maqueta: aquí se abre WhatsApp con el mensaje listo.')}
+  if(g)go(g.dataset.go,g.dataset.to);
+});
+$('#qrX').onclick=function(){dlg.close()};
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',function(){if(origen)origen.focus()});
+$('#waWeb').onclick=function(){dlg.close();if(WHATSAPP_URL){window.open(WHATSAPP_URL,'_blank','noopener');return}avisa('Maqueta: aquí se abre WhatsApp Web en otra pestaña.')};
+if(WHATSAPP_URL){var q=qrcode(0,'M');q.addData(WHATSAPP_URL);q.make();var nq=q.getModuleCount(),dq='';for(var y=0;y<nq;y++)for(var x=0;x<nq;x++)if(q.isDark(y,x))dq+='M'+x+' '+y+'h1v1h-1z';
+  $('#qrS').setAttribute('viewBox','-2 -2 '+(nq+4)+' '+(nq+4));$('#qrS').setAttribute('aria-label','Código QR para abrir WhatsApp');$('#qrS').innerHTML='<path d="'+dq+'"/>';$('.qr .etiqueta').hidden=true}
+else (function(){var d='',s=7,ojo=function(x,y){return x<8&&y<8||x>12&&y<8||x<8&&y>12};
+for(var y=0;y<21;y++)for(var x=0;x<21;x++){s=(s*73+41)%997;if(!ojo(x,y)&&s%2)d+='M'+x+' '+y+'h1v1h-1z'}
+[[0,0],[14,0],[0,14]].forEach(function(o){d+='M'+o[0]+' '+o[1]+'h7v7h-7zM'+(o[0]+1)+' '+(o[1]+1)+'v5h5v-5zM'+(o[0]+2)+' '+(o[1]+2)+'h3v3h-3z'});
+$('#qrS').innerHTML='<path fill-rule="evenodd" d="'+d+'"/>'})();
+
+/* menú móvil */
+var mb=$('#mbtn'),panel=$('#panel');
+function menu(o){panel.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mb.innerHTML=ic(o?'i-x':'i-menu',20);barra()}
+mb.onclick=function(){menu(!panel.classList.contains('open'))};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){menu(false);mb.focus()}});
+
+/* vistas */
+var T={inicio:'Inicio',asistente:'Asistente de pacientes',legal:'Legal'},vista='inicio';
+function go(v,to,atras){
+  var igual=v===vista;vista=v;
+  $$('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v);x.classList.toggle('cambio-v',!igual&&x.id==='v-'+v)});
+  document.title=T[v]+' | Frecuency para médicos';
+  $('#ctaPie').hidden=v==='inicio';
+  if(!atras&&!igual)try{history.pushState({v:v},'',v==='inicio'?location.pathname+location.search:'#'+v)}catch(e){}
+  menu(false);
+  var h=to?$('#'+to+' h2'):$('#v-'+v+' h1');h.tabIndex=-1;
+  if(to)$('#'+to).scrollIntoView();else scrollTo({top:0,behavior:'instant'});
+  h.focus({preventScroll:true});mira();
+}
+addEventListener('popstate',function(){go(deLiga(),null,true)});
+function deLiga(){var h=location.hash.slice(1);return T[h]?h:'inicio'}
+
+/* barra fija: aparece al pasar la primera pantalla y se esconde si hay otro botón a la vista */
+var io,vis=new Set();
+function barra(){$('#fija').classList.toggle('off',vis.size>0||panel.classList.contains('open'))}
+function mira(){if(io)io.disconnect();vis.clear();io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.isIntersecting?'add':'delete'](e.target)});barra()});
+  $$('#v-'+vista+' .btn[data-wa],#ctaPie:not([hidden]) .btn').forEach(function(b){io.observe(b)})}
+
+/* forma de pago */
+$('.pago').addEventListener('change',function(e){var a=e.target.value==='a';
+  $$('.monto').forEach(function(m){m.textContent=a?m.dataset.a:m.dataset.m});
+  $$('.eq').forEach(function(q){q.hidden=!a;q.textContent='Equivale a '+q.dataset.eq+' al mes.'});
+  $('#linea').textContent=a?'Precios anuales con IVA. Pagas 12 meses por adelantado.':'Precios mensuales con IVA.'});
+
+/* movimiento: tarjetas una vez, y la línea de Cómo funciona como único gesto */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  var cards=$$('.revs .hoja,.plan').filter(function(c){return c.getBoundingClientRect().top>innerHeight}),sen=$('#senal'),lin=$('#como .filas');
+  cards.forEach(function(c){c.classList.add('pre-c')});if(sen.getBoundingClientRect().top>innerHeight)sen.classList.add('pre');
+  var mo=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;mo.unobserve(e.target);
+    if(e.target===lin){sen.classList.add('go');return}
+    var i=[].indexOf.call(e.target.parentNode.children,e.target);e.target.style.transitionDelay=innerWidth>=1024?i*60+'ms':'0ms';e.target.classList.add('in-c');e.target.offsetWidth;e.target.classList.remove('pre-c')})},{threshold:.05});
+  cards.concat(lin).forEach(function(c){mo.observe(c)});
+}
+$('#ctaPie').hidden=true;mira();if(deLiga()!=='inicio')go(deLiga(),null,true);
+})();
+</script>
+</body>
+</html>
