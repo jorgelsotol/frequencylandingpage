@@ -43,5 +43,6 @@ Aplica a copy del sitio y a respuestas al usuario. Detalle en `design-system/sec
 - Hosting: Cloudflare Pages, sin paso de build. Publica la raíz del repo tal cual, por eso `functions/design-system/` y `functions/CLAUDE.md.js` responden 404 para no exponer estos archivos.
 - Formulario: `functions/api/diagnostico.js` manda el evento `diagnostico_solicitado` a Loops. Necesita el secreto `LOOPS_API_KEY` en Cloudflare (Production).
 - La portada, `index.html`, es el sitio para médicos. El sitio para PyMEs está en `pymes.html`, con `noindex` y sin enlaces. `_redirects` manda `/medicos` a la portada.
+- `pitch.html` es la página de venta para médicos, en `/pitch`, con `noindex` y sin enlaces.
 - `404.html` hace que las rutas inexistentes den 404 real. `aviso-de-privacidad.html` se sirve en `/aviso-de-privacidad`. `sitemap.xml` y `robots.txt` usan https://frecuency.ai.
 - Prueba local: `npx wrangler pages dev .`
