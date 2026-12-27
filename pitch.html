@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Frecuency para médicos especialistas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ponemos al día tus datos y tu presencia profesional. Así, quien te busca sabe dónde encontrarte hoy.">
+<meta name="theme-color" content="#FBF7F2">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://frecuency.ai/pitch">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-500-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Sistema de diseño Frecuency v3.1, siempre en claro */
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Newsreader;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/newsreader-latin-500-opsz.woff2) format("woff2")}
+:root{color-scheme:light;--papel:#FBF7F2;--blanco:#FFFFFF;--humo:#E9E2D8;--tinta:#23205F;--grafito:#5A564F;--frecuencia:#2349C9;--frecuencia-hover:#1B3AA6;--pulso:#D73220;--cielo:#DEEBFC;--menta:#DCEFE6;--ambar:#DFA032;--ambar-tinte:#FBEBCB;--tinta-suave:#B9B4D9;--linea:rgba(35,32,95,.22);--linea-osc:rgba(185,180,217,.4);--enc:117px;--titulo:"Newsreader",Georgia,serif;--texto:"Schibsted Grotesk",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--enc)}
+body{margin:0;color:var(--tinta);font:400 18px/1.5 var(--texto);overflow-x:clip;background:linear-gradient(rgba(35,32,95,.10) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(35,32,95,.10) 1px,transparent 1px) 0 0/24px 24px,var(--papel)}
+.w{max-width:1280px;margin:0 auto;padding-inline:20px;width:100%}
+section{padding-block:32px}
+h1,h2{font:500 34px/1.15 var(--titulo);letter-spacing:-.015em;margin:0;text-wrap:balance}
+h3{font-size:18px;line-height:1.4;letter-spacing:-.01em;margin:0}p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+.lead{max-width:672px}.nota{font-size:16px;color:var(--grafito)}
+.head{display:grid;gap:12px;margin-bottom:32px}
+.hoja{background:var(--blanco);border:1px solid var(--linea);border-radius:8px}
+.tag{display:inline-block;font-size:14px;line-height:1.5;font-weight:700;border-radius:4px;padding:4px 8px;background:var(--cielo)}.tag.e::before{content:"";display:inline-block;width:8px;height:8px;border-radius:999px;background:var(--ambar);margin-right:8px;vertical-align:1px}.tag.a{background:var(--ambar-tinte)}.tag.m{background:var(--menta)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 24px;border-radius:6px;background:var(--frecuencia);color:#fff;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;transition:background .15s cubic-bezier(.4,0,.2,1),transform .1s cubic-bezier(.4,0,.2,1)}
+.btn svg{width:20px;height:20px;flex:none}
+@media(hover:hover){.btn:hover{background:var(--frecuencia-hover)}}
+.btn:active{background:var(--frecuencia-hover);transform:scale(.98)}
+.cta{display:grid;gap:12px}@media(max-width:639px){.cta .btn{padding-inline:8px;font-size:16px}}
+:focus-visible{outline:2px solid var(--frecuencia);outline-offset:2px}
+.osc{background:var(--tinta);color:var(--papel)}
+@media(min-width:640px){.cta{justify-items:start}.w{padding-inline:40px}h1{font-size:52px;line-height:1.05;letter-spacing:-.02em}}
+@media(min-width:1024px){:root{--enc:93px}.w{padding-inline:80px}
+section{padding-block:48px;min-height:min(calc(100vh - var(--enc)),760px);display:flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:100;background:var(--papel);border-bottom:1px solid var(--linea)}
+header .w{display:grid;grid-template-columns:max-content max-content;justify-content:space-between;align-items:center;gap:4px 8px;padding-block:8px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.logo svg{width:22px;height:22px;flex:none}.logo i{font-style:normal;color:var(--pulso)}
+header .btn{padding:4px 12px;font-size:16px;letter-spacing:-.01em;white-space:nowrap}header .btn svg{width:16px;height:16px}
+header .nota{grid-column:1/-1;width:0;min-width:100%}
+@media(max-width:429px){header .btn{font-size:14px;padding-inline:8px;gap:4px}.logo{gap:4px;font-size:17px}}@media(max-width:379px){header .btn svg{display:none}}@media(max-width:359px){header .w{grid-template-columns:max-content minmax(0,1fr)}header .btn{white-space:normal;text-wrap:balance}}
+@media(min-width:640px){.logo{font-size:22px;gap:8px}.logo svg{width:28px;height:28px}header .btn{font-size:18px;padding-inline:20px}header .nota{text-align:right}}
+@media(min-width:1024px){header .logo{grid-row:1/3}header .nota{grid-column:2;width:auto;min-width:0}header .btn{justify-self:end}}
+</style>
+<header><div class="w">
+  <a class="logo" href="#apertura" aria-label="Frecuency, ir al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="#2349C9" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 14a6 6 0 0 1 6 6M4 9a11 11 0 0 1 11 11M4 4a16 16 0 0 1 16 16"/><circle cx="4" cy="20" r="2.4" fill="#D73220" stroke="none"/></svg><span>frecuency<i>.</i></span></a>
+  <a class="btn" data-cta href="#cierre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>Agenda tu diagnóstico gratis</a>
+  <p class="nota">Revisamos tu presencia digital, no es un diagnóstico médico.</p>
+</div></header>
+
+<main>
+<!-- 1. Apertura -->
+<style>
+.ap{display:grid;gap:32px;align-items:center}.ap .t{display:grid;gap:24px}.ap h1 i{font-style:normal;color:var(--pulso);margin-left:.16em}.cir{position:relative;white-space:nowrap}.cir svg{position:absolute;left:-7%;top:-6%;width:114%;height:122%;overflow:visible;pointer-events:none}
+.bus{padding:20px;display:grid;gap:16px}.bus .sup{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.barra{display:flex;align-items:center;gap:12px;border:1px solid var(--linea);border-radius:6px;padding:12px 16px;background:var(--papel)}.barra svg{width:24px;flex:none}
+.bus dl div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}.bus dt{grid-column:1;font-size:16px;color:var(--grafito)}.bus dd{grid-column:1}.bus dd.e{grid-column:2;grid-row:1/3}
+@media(min-width:1024px){.ap{grid-template-columns:1.1fr 1fr;gap:48px}.bus{padding:24px}}
+</style>
+<section id="apertura"><div class="w ap">
+  <div class="t">
+    <h1>Antes de llamarte, tu paciente te busca en <span class="cir">Google<svg viewBox="0 0 200 80" preserveAspectRatio="none" fill="none" stroke="#D73220" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M128 7C70-2 8 12 5 40c-3 27 50 36 100 34 52-2 92-14 91-38C195 13 142 3 84 10"/></svg></span><i>.</i></h1>
+    <p class="lead">Ponemos al día tus datos y tu presencia profesional. Así, quien te busca sabe dónde encontrarte hoy.</p>
+    <div class="cta"><a class="btn" data-cta href="#cierre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>Agenda tu diagnóstico gratis</a><p class="nota">Revisamos tu presencia digital, no es un diagnóstico médico.</p></div>
+  </div>
+  <div class="hoja bus">
+    <div class="sup"><p class="nota">Búsqueda en Google</p><span class="tag">Ejemplo</span></div>
+    <div class="barra"><svg viewBox="0 0 24 24" fill="none" stroke="#23205F" stroke-width="1.5" aria-hidden="true"><path d="M4 4h11v11H4zM15 15l6 6"/></svg><span>Tu nombre y tu especialidad</span></div>
+    <dl>
+      <div><dt>Dirección</dt><dd>Dirección desactualizada</dd><dd class="e"><span class="tag a e">Dato viejo</span></dd></div>
+      <div><dt>Teléfono</dt><dd>El que ya no usas</dd><dd class="e"><span class="tag a e">Dato viejo</span></dd></div>
+      <div><dt>Especialidad</dt><dd>No aparece</dd><dd class="e"><span class="tag a e">Falta</span></dd></div>
+    </dl>
+    <p>Tu paciente no sabe si los datos son correctos.</p>
+  </div>
+</div></section>
+
+<!-- 2. El problema y nuestra ventaja -->
+<style>
+.ve{display:grid;gap:20px}.ve li{padding:24px;color:var(--tinta);display:grid;grid-template-columns:auto;gap:12px;align-content:start}.ve svg{width:24px;height:24px}
+#ventaja .head{gap:16px}
+@media(min-width:1024px){.ve{grid-template-columns:repeat(3,1fr);gap:24px}.ve li{padding:24px}}
+</style>
+<section id="ventaja"><div class="w">
+  <div class="head"><h2>Tu prestigio médico merece una marca visible y vigente</h2>
+    <p class="lead">Si tu información en internet es vieja o poco clara, puedes perder pacientes frente a otros médicos más visibles.</p>
+    <p class="lead">En Frecuency construimos y mantenemos tu marca profesional, para que te encuentren con claridad y te conozcan con confianza.</p></div>
+  <ul class="ve">
+    <li class="hoja"><svg viewBox="0 0 24 24" fill="none" stroke="#2349C9" stroke-width="1.5" aria-hidden="true"><path d="M3 4h18v16H3zM7 9h10M7 13h6M14 16l2 2 4-4"/></svg><h3>Información clara y vigente</h3><p>Tus datos, tu especialidad y tu contacto siempre al día donde te buscan.</p></li>
+    <li class="hoja"><svg viewBox="0 0 24 24" fill="none" stroke="#2349C9" stroke-width="1.5" aria-hidden="true"><path d="M4 3h16v11l-8 8-8-8zM8 10l3 3 5-5"/></svg><h3>Marca profesional y confiable</h3><p>Una presencia constante que refleja tu trayectoria, sin mezclar tus redes personales.</p></li>
+    <li class="hoja"><svg viewBox="0 0 24 24" fill="none" stroke="#2349C9" stroke-width="1.5" aria-hidden="true"><path d="M3 21h18M5 21v-6h4v6M10 21V10h4v11M15 21V4h4v17"/></svg><h3>Competitivo frente a otros médicos</h3><p>Un perfil abandonado te resta visibilidad frente a otros médicos. Mantenemos el tuyo al día.</p></li>
+  </ul>
+</div></section>
+
+<!-- 3. Revisión de 4 puntos, solo lectura -->
+<style>
+table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden}th,td{text-align:left;padding:16px 20px;vertical-align:middle;font-weight:400}
+thead th{font-weight:700}tbody th{font-weight:700}tbody th,tbody td{border-top:1px solid var(--linea)}
+.an{background:var(--ambar-tinte)}.de{background:var(--menta)}td b{display:none}
+@media(min-width:640px){th:first-child{width:27%}.an{width:33%}}
+@media(max-width:639px){table,tbody,tr,th,td{display:block}thead{display:none}tbody th{padding:16px 16px 12px}tbody tr:first-child th{border-top:0}tbody td{border:0;padding:12px 16px}td b{display:block}}
+</style>
+<section id="revision"><div class="w">
+  <div class="head"><h2>Así cambia lo que encuentra tu paciente</h2><p class="lead">Son los 4 puntos que revisamos contigo en la llamada.</p></div>
+  <table class="hoja"><thead><tr><th scope="col">Qué revisamos</th><th scope="col" class="an">Antes</th><th scope="col" class="de">Después</th></tr></thead><tbody>
+    <tr><th scope="row">Google y mapa</th><td class="an"><b>Antes</b>Información desactualizada o ausente.</td><td class="de"><b>Después</b>Nombre, especialidad, dirección y teléfono vigentes.</td></tr>
+    <tr><th scope="row">Doctoralia y Top Doctors</th><td class="an"><b>Antes</b>Perfil desactualizado o ausente.</td><td class="de"><b>Después</b>Perfiles completos y al día.</td></tr>
+    <tr><th scope="row">Redes sociales</th><td class="an"><b>Antes</b>Cuenta personal mezclada con la profesional.</td><td class="de"><b>Después</b>Cuenta profesional nueva, aparte y bajo tu control.</td></tr>
+    <tr><th scope="row">Paso a cita</th><td class="an"><b>Antes</b>Datos rotos o confusos.</td><td class="de"><b>Después</b>Ruta clara para agendar con datos correctos.</td></tr>
+  </tbody></table>
+</div></section>
+
+<!-- 4. Vida profesional -->
+<style>
+.ctas2{display:grid;gap:0;margin-bottom:32px}.cu{padding:24px;display:grid;grid-template-columns:64px 1fr;gap:4px 20px;align-items:start}.cu svg{width:64px;grid-row:1/4}
+.cu.p{border:2px solid var(--frecuencia)}.cu .tag{justify-self:start;margin-top:8px}
+.sepa{display:grid;place-items:center;padding:12px 0;font-weight:700;font-size:16px;color:var(--grafito)}
+.tres{display:grid;gap:20px}.tres li{border-top:2px solid var(--tinta);padding-top:16px;display:grid;gap:4px;align-content:start}
+@media(min-width:1024px){.ctas2{grid-template-columns:1fr 150px 1fr}.sepa{padding:0;background:linear-gradient(var(--papel),var(--papel)) center/100% 40px no-repeat,repeating-linear-gradient(var(--tinta) 0 8px,transparent 8px 16px) center/2px 100% no-repeat}.tres{grid-template-columns:repeat(3,1fr);gap:32px}}
+</style>
+<section id="vida"><div class="w">
+  <div class="head"><h2>Tu vida personal queda aparte de tu consulta</h2><p class="lead">Separamos las dos cuentas. La profesional es para tus pacientes.</p></div>
+  <div class="ctas2">
+    <div class="hoja cu"><svg viewBox="0 0 64 64" fill="none" stroke="#5A564F" stroke-width="1.5" aria-hidden="true"><path d="M2 2h60v60H2zM27 14h10l4 4v10l-4 4H27l-4-4V18zM14 52v-6l6-6h24l6 6v6"/></svg><h3>Tu cuenta personal</h3><p>Tu familia, tus amigos y tus gustos.</p><span class="tag">Queda aparte</span></div>
+    <p class="sepa">Separadas</p>
+    <div class="hoja cu p"><svg viewBox="0 0 64 64" fill="none" stroke="#23205F" stroke-width="1.5" aria-hidden="true"><path d="M2 2h60v60H2zM20 14h8l4 4v8l-4 4h-8l-4-4v-8zM9 50v-5l6-6h18l6 6v5M44 20h12M50 14v12M44 38h12M44 46h12"/></svg><h3>Tu cuenta profesional nueva</h3><p>La abres con nuestro acompañamiento. Lleva tus credenciales y tu contenido.</p><span class="tag">Siempre es tuya</span></div>
+  </div>
+  <ul class="tres">
+    <li><h3>No sales a cámara</h3><p>El contenido usa tu voz real. Es educativo y sobrio.</p></li>
+    <li><h3>No aprendes herramientas nuevas</h3><p>Hablas por videollamada o por notas de voz.</p></li>
+    <li><h3>Ordenamos tus perfiles y tu sitio</h3><p>El sitio web depende del paquete que elijas.</p></li>
+  </ul>
+</div></section>
+
+<!-- 5. Cómo funciona -->
+<style>
+.sen{display:block;width:100%;height:40px;margin:-8px 0 24px}.sen path{stroke-dasharray:1}.sen.pre path{stroke-dashoffset:1}.sen.va path{animation:sen .6s cubic-bezier(.4,0,.2,1) both}@keyframes sen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.pa{display:grid;gap:48px}.pa li{position:relative;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pa .n{font:500 46px/1 var(--titulo);letter-spacing:-.02em;color:var(--frecuencia)}.pa .tu{margin-top:auto;padding-top:16px;border-top:1px solid var(--linea);display:grid;gap:8px;justify-items:start}
+.pa li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-31px;width:14px;height:14px;margin-left:-7px;border:solid var(--frecuencia);border-width:0 3px 3px 0;transform:rotate(45deg)}
+@media(min-width:1024px){.pa{grid-template-columns:repeat(3,1fr);gap:48px}.pa li:not(:last-child)::after{left:auto;right:-30px;bottom:auto;top:50%;margin:-7px 0 0;transform:rotate(-45deg)}}
+</style>
+<section id="como"><div class="w">
+  <div class="head"><h2>Nosotros preparamos el contenido. Tú lo apruebas.</h2><p class="lead">Explicas lo que ya les dices a tus pacientes todos los días.</p></div>
+  <svg class="sen" viewBox="0 0 1120 40" preserveAspectRatio="none" fill="none" stroke="#2349C9" stroke-width="2" aria-hidden="true"><path pathLength="1" d="M0 30C70 30 90 10 160 10s90 20 160 20 90-24 160-24 90 24 160 24 90-20 160-20 90 14 160 14 90-18 160-18"/></svg>
+  <ol class="pa">
+    <li class="hoja"><span class="n" aria-hidden="true">1</span><h3>Ordenamos tu presencia</h3><p>Ponemos al día tus perfiles y separamos lo personal de lo profesional.</p><div class="tu"><span class="tag">Tu parte</span><p>Abres tu cuenta profesional nueva con nuestro acompañamiento.</p></div></li>
+    <li class="hoja"><span class="n" aria-hidden="true">2</span><h3>Tomamos tus explicaciones</h3><p>Con ellas preparamos tus piezas. Si lo autorizas, también proponemos los temas.</p><div class="tu"><span class="tag">Tu parte</span><p>15 minutos cada 2 semanas en videollamada, o notas de voz por WhatsApp.</p></div></li>
+    <li class="hoja"><span class="n" aria-hidden="true">3</span><h3>Publicamos lo que apruebas</h3><p>Nada se publica sin tu visto bueno escrito.</p><div class="tu"><span class="tag">Tu parte</span><p>Revisas cada pieza y la apruebas por escrito.</p></div></li>
+  </ol>
+</div></section>
+
+<!-- 6. Muestras. Para poner el arte final: cambia el contenido de .arte por <img src="..." alt="..."> -->
+<style>
+.car{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;margin-inline:-20px;scroll-padding-inline:20px}
+.car figure{flex:0 0 264px;scroll-snap-align:start;display:grid;gap:12px;align-content:start}.car figcaption{font-weight:700}
+.pz{position:relative;aspect-ratio:9/16;overflow:hidden;display:flex;flex-direction:column}
+.pz .ts{display:flex;flex-wrap:wrap;gap:4px;padding:12px 12px 0;position:relative;z-index:1}
+.arte{flex:1;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:14px;line-height:1.5}.arte h3{line-height:1.25}.arte svg{display:block;width:100%;height:auto}
+.arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arte .cr{border-top:1px solid currentColor;padding-top:8px}
+.arte .mi{border:1px solid var(--linea);border-radius:6px;padding:8px 12px}.arte .mi b{display:block}.arte .mi.v{background:var(--menta);border-color:transparent}
+.arte .big{font:500 46px/1 var(--titulo)}.pz.dv{background:linear-gradient(var(--tinta) 47%,var(--blanco) 47%) border-box}.dv .arte h3{color:var(--papel);height:30%;display:flex;align-items:center}
+#muestras .nota{margin-top:8px}#muestras .head{margin-bottom:16px}
+@media(min-width:1200px){.car{margin:0;padding:4px 0;justify-content:space-between;overflow:visible;gap:24px}.car figure{flex:0 0 240px}}
+</style>
+<section id="muestras"><div class="w">
+  <div class="head"><h2>Tu voz explica. No sales a cámara.</h2><p class="lead">Son 4 formatos educativos, en lenguaje claro.</p></div>
+  <div class="car" id="car" tabindex="0" role="region" aria-label="Muestras de contenido">
+    <figure><div class="hoja pz"><div class="ts"><span class="tag">Ejemplo</span><span class="tag">Creado con IA (inteligencia artificial)</span></div><div class="arte"><h3>¿Qué es la presión arterial?</h3>
+      <svg viewBox="0 0 230 134" fill="none" stroke="#23205F" stroke-width="2" stroke-linecap="round" role="img" aria-label="Esquema de una arteria: la sangre empuja sus paredes"><path d="M6 32c60-7 150 7 218 0M6 100c60 7 150-7 218 0"/><path d="M12 66h196M198 58l10 8-10 8" stroke="#2349C9" stroke-width="3"/><path d="M60 57V41M54 47l6-7 6 7M115 57V41M109 47l6-7 6 7M170 57V41M164 47l6-7 6 7M60 75v16M54 85l6 7 6-7M115 75v16M109 85l6 7 6-7M170 75v16M164 85l6 7 6-7"/><g stroke="none" font-size="17" font-family="Schibsted Grotesk,Arial"><text x="6" y="18" fill="#23205F">Pared de la arteria</text><text x="6" y="127" fill="#2349C9">Sangre</text></g></svg>
+      <p>La fuerza con que la sangre empuja tus arterias.</p><p class="cr">Aquí van tu institución, tu cédula y tu certificado.</p></div></div><figcaption>Pizarrón blanco</figcaption></figure>
+    <figure><div class="hoja pz dv"><div class="ts"><span class="tag">Ejemplo</span><span class="tag">Creado con IA (inteligencia artificial)</span></div><div class="arte"><h3>Lavarte las manos ayuda a prevenir infecciones</h3>
+      <div><p class="big">20 s</p><p>Tiempo mínimo para tallar con agua y jabón.</p></div><p class="cr">Aquí van tu institución, tu cédula y tu certificado.</p></div></div><figcaption>Pantalla dividida</figcaption></figure>
+    <figure><div class="hoja pz"><div class="ts"><span class="tag">Ejemplo</span><span class="tag">Creado con IA (inteligencia artificial)</span></div><div class="arte"><h3>¿Los antibióticos curan la gripe?</h3>
+      <div class="mi"><b>Lo que se dice</b>“Con un antibiótico se me quita.”</div><div class="mi v"><b>Lo que se sabe</b>La gripe la causa un virus. Los antibióticos actúan contra bacterias.</div><p class="cr">Aquí van tu institución, tu cédula y tu certificado.</p></div></div><figcaption>Desmentir mitos comunes</figcaption></figure>
+    <figure><div class="hoja pz"><div class="ts"><span class="tag">Ejemplo</span><span class="tag">Creado con IA (inteligencia artificial)</span></div><div class="arte"><h3>¿Por qué ves borroso de lejos?</h3>
+      <svg viewBox="0 0 230 150" fill="none" stroke="#23205F" stroke-width="2" role="img" aria-label="Ojo con miopía: la luz se junta antes de la retina"><circle cx="140" cy="84" r="58"/><path d="M96 63c9 13 9 29 0 42-8-13-8-29 0-42z" fill="#DEEBFC"/><path d="M187 50c15 21 15 47 0 68" stroke-width="5"/><path d="M4 68h92l68 16 30 7M4 100h92l68-16 30-7" stroke="#2349C9"/><circle cx="164" cy="84" r="5" fill="#2349C9" stroke="none"/><path d="M204 22l-6 32"/><g stroke="none" font-size="17" font-family="Schibsted Grotesk,Arial"><text x="4" y="56" fill="#2349C9">Luz</text><text x="228" y="16" text-anchor="end" fill="#23205F">Retina</text></g></svg>
+      <p>En la miopía, la luz se junta antes de la retina.</p><p class="cr">Aquí van tu institución, tu cédula y tu certificado.</p></div></div><figcaption>Formato visual sin cámara</figcaption></figure>
+  </div>
+  <p class="nota">Son ejemplos ficticios, sin personas reales, cédulas reales ni datos de pacientes.</p>
+</div></section>
+
+<!-- 7. Condiciones -->
+<style>
+.cd{display:grid;gap:20px}.cd>div{padding:24px;display:grid;gap:16px;align-content:start}.cd li{padding:12px 0;border-top:1px solid var(--linea)}.cd .cl{background:var(--menta);border-radius:6px;padding:12px 16px;font-weight:700}
+@media(min-width:1024px){.cd{grid-template-columns:1fr 1fr;gap:32px}}
+</style>
+<section id="condiciones"><div class="w">
+  <div class="head"><h2>Reglas claras antes de empezar</h2></div>
+  <div class="cd">
+    <div class="hoja"><h3>Condiciones de la agenda</h3><ul><li>Va solo en algunos paquetes. Aún no está disponible y no tiene fecha comprometida.</li><li>Primero la validamos con médicos.</li><li>También pasa por revisión legal de datos de pacientes.</li><li>Tú la aceptas por separado antes de activarla.</li></ul><p class="cl">El precio del paquete no cambia por la agenda.</p></div>
+    <div class="hoja"><h3>Reglas que cuidan tu nombre</h3><ul><li>Nada se publica sin tu visto bueno escrito.</li><li>Cada pieza lleva la institución de tu título, tu cédula profesional y tu certificado de especialidad vigente.</li><li>Tu cuenta profesional está siempre bajo tu control.</li><li>Te damos apoyo informativo sobre COFEPRIS (Comisión Federal para la Protección contra Riesgos Sanitarios). No es opinión legal.</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 8. Preguntas frecuentes -->
+<style>
+.pf{padding:0 24px}.pf div{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--linea)}.pf div:first-child{border-top:0}.pf dt{font-weight:700}
+@media(min-width:1024px){.pf div{grid-template-columns:1fr 1.7fr;gap:48px}}
+</style>
+<section id="preguntas"><div class="w">
+  <div class="head"><h2>Cinco dudas frecuentes, con su respuesta</h2></div>
+  <dl class="hoja pf">
+    <div><dt>No tengo tiempo.</dt><dd>Son 15 minutos cada 2 semanas en videollamada, o notas de voz por WhatsApp. Si lo autorizas, nosotros proponemos los temas. Tú das el visto bueno.</dd></div>
+    <div><dt>No quiero bailar ni perder seriedad.</dt><dd>No sales a cámara. El contenido usa tu voz real, es educativo y sobrio. Lleva la institución de tu título, tu cédula profesional y tu certificado de especialidad vigente. No se publica sin tu visto bueno.</dd></div>
+    <div><dt>Ya tengo pacientes por recomendación.</dt><dd>Quien llega por recomendación también te busca en Google antes de agendar. Le puede pasar que encuentre datos desactualizados.</dd></div>
+    <div><dt>¿Qué pasa con mi cuenta y mis datos?</dt><dd>La cuenta profesional es tuya y tu perfil personal queda aparte. Antes de empezar recibes el aviso de privacidad. También firmas un consentimiento escrito para usar tu voz, revisado por un abogado. Si terminas el servicio, borramos tus archivos de nuestros sistemas.</dd></div>
+    <div><dt>¿Me garantizan salir primero en Google?</dt><dd>No. No vendemos esa promesa. Trabajamos para que quien te busque encuentre tus datos de contacto vigentes y una presencia profesional.</dd></div>
+  </dl>
+</div></section>
+
+<!-- 9. Cierre -->
+<style>
+.ci{display:grid;gap:32px}.ci .iz{display:grid;gap:20px}.ci .cta{padding:24px;color:var(--tinta)}@media(min-width:640px){.ci .cta{justify-self:start}}
+.ci li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--linea-osc);align-items:center}.ci li:last-child{border-bottom:1px solid var(--linea-osc)}.ci li span{font:500 46px/1 var(--titulo);letter-spacing:-.02em;color:var(--tinta-suave)}
+@media(min-width:1024px){.ci{grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}}
+</style>
+<section class="osc" id="cierre"><div class="w ci">
+  <div class="iz"><h2>Revisemos juntos qué aparece cuando te buscan</h2><p class="lead">Es una llamada gratis de 30 minutos. Te mostramos lo que hay, sin juzgarte.</p>
+    <div class="hoja cta"><a class="btn" data-cta href="#cierre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>Agenda tu diagnóstico gratis</a><p class="nota">Revisamos tu presencia digital, no es un diagnóstico médico.</p></div></div>
+  <ol><li><span aria-hidden="true">1</span><p>Escribes por WhatsApp y apartas horario.</p></li><li><span aria-hidden="true">2</span><p>Llamada de 30 minutos para revisar tu presencia actual en vivo.</p></li><li><span aria-hidden="true">3</span><p>Te explicamos los paquetes y precios, y decides si contratas el servicio.</p></li></ol>
+</div></section>
+</main>
+
+<script>
+{
+// LIGA DE WHATSAPP. Pégala entre las comillas, por ejemplo: 'https://wa.me/52XXXXXXXXXX'
+// Vacía: los botones bajan al cierre. Con liga: abren WhatsApp en otra pestaña.
+const WHATSAPP_URL = '';
+
+const todos = s => [...document.querySelectorAll(s)];
+if (WHATSAPP_URL) todos('[data-cta]').forEach(a => { a.href = WHATSAPP_URL; a.target = '_blank'; a.rel = 'noopener'; });
+
+// La línea de Cómo funciona se dibuja una sola vez. Sin JavaScript o con movimiento reducido aparece completa.
+const sen = document.querySelector('.sen');
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches && sen.getBoundingClientRect().top > innerHeight) {
+  sen.classList.add('pre');
+  const ioSen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { sen.classList.replace('pre', 'va'); ioSen.disconnect(); } }, { threshold: .5 });
+  ioSen.observe(sen);
+}
+
+// Flechas izquierda y derecha en el carrusel de muestras
+const car = document.getElementById('car');
+car.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); car.scrollBy({ left: d * 284 }); } });
+
+// Para presentar en vivo: AvPág y RePág pasan de una pantalla a otra. Si una pantalla es más alta que la vista, el desplazamiento es normal.
+const pantallas = todos('main section');
+addEventListener('keydown', e => {
+  if (e.key !== 'PageDown' && e.key !== 'PageUp') return;
+  const enc = document.querySelector('header').offsetHeight, baja = e.key === 'PageDown';
+  const caja = s => s.getBoundingClientRect();
+  const i = Math.max(0, pantallas.findLastIndex(s => caja(s).top <= enc + 4)), r = caja(pantallas[i]);
+  if (baja ? r.bottom > innerHeight + 60 : r.top < enc - 4) return;
+  const s = pantallas[i + (baja ? 1 : -1)];
+  if (s) { e.preventDefault(); s.scrollIntoView(); }
+});
+}
+</script>
+</body>
+</html>
