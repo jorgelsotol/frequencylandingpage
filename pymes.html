@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frecuency · El analista de datos externo para tu PyME</title>
+<meta name="description" content="Frecuency es el analista de datos que tu PyME no tiene. Conectamos tus sistemas, ordenamos tus números y te los explicamos en español simple. Tu primer tablero en 2 semanas.">
+<meta name="theme-color" content="#FBF7F2">
+<meta name="robots" content="noindex">
+<meta name="author" content="Frecuency">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Frecuency">
+<meta property="og:title" content="Frecuency · Tu data en tu idioma">
+<meta property="og:description" content="El analista de datos externo para empresas pequeñas y medianas de Latinoamérica.">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://frecuency.ai/pymes">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Frecuency · Tu data en tu idioma">
+<meta name="twitter:description" content="El analista de datos externo para empresas pequeñas y medianas de Latinoamérica.">
+<link rel="canonical" href="https://frecuency.ai/pymes">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-500-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fuentes propias (OFL 1.1, ver /fonts). Newsreader fija en 500 con tamaño óptico. */
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/newsreader-latin-500-opsz.woff2) format('woff2')}
+:root{
+  --papel:#FBF7F2; --blanco:#FFFFFF; --humo:#E9E2D8; --tinta:#23205F; --grafito:#5A564F;
+  --frecuencia:#2349C9; --frecuencia-hover:#1B3AA6; --estable:#177E63; --estable-texto:#11634E;
+  --pulso:#D73220; --pulso-texto:#A8261A; --ambar-texto:#8A5A0A; --estable-tinte:#DCEFE6;
+  --borde:rgba(35,32,95,.22); --borde-suave:rgba(35,32,95,.10); --borde-campo:rgba(35,32,95,.25);
+  --cuadricula:rgba(35,32,95,.10);
+  --titulo:'Newsreader',Georgia,serif; --texto:'Schibsted Grotesk',Arial,sans-serif;
+  --mx:80px; --sec:64px;
+}
+@media (max-width:1024px){:root{--mx:40px;--sec:48px}}
+@media (max-width:640px){:root{--mx:20px;--sec:40px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:var(--frecuencia)}
+a:hover{color:var(--tinta)}
+:focus-visible{outline:2px solid var(--frecuencia);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--mx)}
+.sec{padding:var(--sec) 0}
+.grid{background-color:var(--papel);background-image:linear-gradient(var(--cuadricula) 1px,transparent 1px),linear-gradient(90deg,var(--cuadricula) 1px,transparent 1px);background-size:24px 24px}
+.blanco{background:var(--blanco)}
+.tinta{background:var(--tinta);color:var(--papel)}
+.h1{font-family:var(--titulo);font-weight:500;font-size:52px;line-height:1.05;letter-spacing:-.02em}
+.h2{font-family:var(--titulo);font-weight:500;font-size:34px;line-height:1.15;letter-spacing:-.015em}
+.dato{font-family:var(--titulo);font-weight:500;font-size:46px;line-height:1;letter-spacing:-.01em}
+.dot{color:var(--pulso)}
+.tinta .dot{color:#FF6A55}
+.lead{font-size:17px;line-height:1.6;color:var(--grafito);max-width:760px}
+.caps{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+.t18{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.body{color:var(--grafito);max-width:340px}
+.stack{display:flex;flex-direction:column}
+svg.i{flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter}
+/* botones */
+.btn{font-family:var(--texto);font-weight:700;border-radius:6px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms cubic-bezier(.4,0,.2,1)}
+.btn-lg{height:48px;padding:0 20px;font-size:16px}
+.btn-sm{height:36px;padding:0 12px;font-size:13px}
+.btn-p{background:var(--frecuencia);color:#fff}
+.btn-p:hover{background:var(--frecuencia-hover);color:#fff}
+.btn-s{background:var(--blanco);color:var(--tinta);border-color:var(--borde)}
+.btn-s:hover{background:var(--papel);color:var(--tinta)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn[aria-busy="true"]{opacity:1;cursor:default}
+.spin{display:inline-block;width:16px;height:16px;border-radius:99px;border:2px solid currentColor;border-right-color:transparent;animation:g 800ms linear infinite}
+.spin[hidden]{display:none}
+@keyframes g{to{transform:rotate(360deg)}}
+/* barra */
+.bar{position:sticky;top:0;z-index:20;background:var(--papel);border-bottom:1px solid var(--borde-suave)}
+.bar .wrap{height:68px;display:flex;align-items:center;gap:40px}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--tinta);font-weight:700;font-size:18px;letter-spacing:-.03em;line-height:1}
+.logo:hover{color:var(--tinta)}
+.logo .dot{color:var(--pulso)}
+.nav{display:flex;gap:24px;margin-left:auto}
+.nav a{font-size:14px;color:var(--tinta);text-decoration:none}
+.nav a:hover{color:var(--frecuencia);text-decoration:underline;text-underline-offset:4px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--borde);border-radius:6px;background:var(--blanco);color:var(--tinta);cursor:pointer;align-items:center;justify-content:center}
+.menu{display:none}
+@media (max-width:960px){
+  .nav,.bar .btn-sm{display:none}
+  .burger{display:inline-flex}
+  .menu{position:fixed;inset:0;z-index:30;background:var(--papel);padding:0 var(--mx) 40px;flex-direction:column;gap:32px}
+  .menu.open{display:flex}
+  .menu .top{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--borde-suave)}
+  .menu nav{display:flex;flex-direction:column}
+  .menu nav a{font-family:var(--titulo);font-size:34px;line-height:1.15;color:var(--tinta);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--borde-suave)}
+  .menu .btn{width:100%}
+}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero .txt{display:flex;flex-direction:column;gap:20px}
+.hero .lead{color:var(--tinta);max-width:560px}
+.hero .acc{display:flex;gap:12px;flex-wrap:wrap}
+.circ{position:relative;display:inline-block}
+.circ svg{position:absolute;left:-4px;top:-4px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible}
+.cifras{display:flex;gap:40px;padding-top:24px;border-top:1px solid var(--tinta);margin-top:48px}
+.cifras>div{display:flex;flex-direction:column;gap:4px}
+.cifras .caps{color:var(--grafito)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+/* tarjeta hero */
+.card{background:var(--blanco);border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+.tabs{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--papel);border-bottom:1px solid var(--borde-suave);flex-wrap:wrap}
+.tabs .l{display:flex;gap:4px;flex-wrap:wrap}
+.tab{height:36px;padding:0 12px;border-radius:6px;display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:500;color:var(--grafito);border:1px solid transparent}
+.tab.on{font-weight:700;color:var(--tinta);background:var(--blanco);border-color:var(--borde)}
+.pt{width:6px;height:6px;border-radius:99px;flex:none}
+.pt7{width:7px;height:7px;border-radius:99px;flex:none}
+.est{display:inline-flex;gap:4px;align-items:center}
+.cb{padding:16px;display:flex;flex-direction:column;gap:8px}
+.cb .fila{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sube{display:inline-flex;gap:4px;align-items:center;font-size:14px;font-weight:700;color:var(--estable-texto)}
+.graf{border:1px solid var(--borde-suave);border-radius:6px;padding:12px}
+.asoc{background:var(--papel);border:1px solid var(--borde-suave);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.asoc .pie{border-top:1px solid var(--borde-suave);padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.asoc .pie span:first-child{display:inline-flex;gap:8px;align-items:center}
+.asoc .pie a{font-weight:700;white-space:nowrap}
+/* problema / qué hacemos */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.sint{border-top:1px solid var(--tinta);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.sint .caps{color:var(--grafito)}
+@media (max-width:900px){.tres{grid-template-columns:1fr;gap:32px}}
+/* proceso */
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.paso{background:var(--blanco);border:1px solid var(--borde-suave);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.paso .top{display:flex;justify-content:space-between}
+.paso .caps:first-child{color:var(--frecuencia)}
+.paso .n{font-size:11px;font-weight:700;color:var(--grafito)}
+.paso .fill{flex:1}
+.paso .det{border-top:1px solid var(--borde-suave);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.paso .r{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--grafito)}
+.paso .r b{color:var(--estable-texto)}
+.paso .r b.w{color:var(--ambar-texto)}
+.paso .q{background:var(--papel);border-radius:6px;padding:8px 12px;font-size:14px;color:var(--tinta)}
+@media (max-width:900px){.pasos{grid-template-columns:1fr}}
+/* certeza */
+.cert{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cert>div{display:flex;flex-direction:column;gap:12px;padding-top:16px}
+.cert .caps{display:inline-flex;gap:4px;align-items:center}
+.cert .q{font-size:17px;line-height:1.5;font-weight:500}
+.cert p{color:#D9D4CC;max-width:440px}
+.tinta .lead{color:#D9D4CC}
+@media (max-width:640px){.cert{grid-template-columns:1fr;gap:32px}}
+/* precios + formulario */
+.pf{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.pf .izq{display:flex;flex-direction:column;gap:16px}
+.hoja{background:var(--blanco);border:1px solid var(--borde-suave);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.hoja .caps{color:var(--grafito)}
+.hoja small{font-family:var(--texto);font-size:14px;color:var(--grafito);letter-spacing:0}
+.hoja .sep{border-top:1px solid var(--borde-suave);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.hoja .li{display:flex;gap:8px;align-items:center}
+.hoja .li i{width:6px;height:6px;background:var(--frecuencia);flex:none}
+.ok{display:flex;gap:8px;align-items:flex-start;background:var(--estable-tinte);border-radius:8px;padding:12px;font-size:14px;line-height:1.45;font-weight:500;color:var(--tinta)}
+.ok svg{color:var(--estable-texto)}
+.form{background:var(--blanco);border:1px solid var(--borde-suave);border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campos .full{grid-column:1/-1}
+.campo{display:flex;flex-direction:column;gap:4px}
+.campo label,.campo .lbl{font-size:12px;font-weight:700;color:var(--tinta)}
+.campo input[type=text],.campo input[type=email]{height:44px;border:1px solid var(--borde-campo);border-radius:6px;background:var(--papel);padding:0 12px;font:400 14px var(--texto);color:var(--tinta);width:100%}
+.campo input::placeholder{color:var(--grafito)}
+.campo input:focus{outline:none;border-color:var(--frecuencia);box-shadow:0 0 0 3px rgba(35,73,201,.25)}
+.campo.err input{border-color:var(--pulso);box-shadow:inset 0 0 0 1px var(--pulso)}
+.msg{display:none;gap:4px;align-items:center;font-size:12px;color:var(--pulso-texto)}
+.campo.err .msg{display:flex}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chip span{height:36px;padding:0 12px;border:1px solid var(--borde);border-radius:6px;background:var(--papel);display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--tinta);transition:background-color 150ms}
+.chip input:checked+span{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.chip input:focus-visible+span{outline:2px solid var(--frecuencia);outline-offset:2px}
+.alerta{display:none;gap:8px;align-items:flex-start;background:#FBE3DF;border-radius:8px;padding:12px;font-size:14px;line-height:1.45;font-weight:500;color:var(--tinta)}
+.alerta svg{color:var(--pulso-texto)}
+.form.fallo .alerta{display:flex}
+.nota{font-size:12px;color:var(--grafito);text-align:center}
+.form .btn{width:100%}
+.listo{display:none;flex-direction:column;gap:16px}
+.form.enviado .listo{display:flex}
+.form.enviado .normal{display:none}
+.listo .ico{width:40px;height:40px;border-radius:99px;background:var(--estable-tinte);color:var(--estable-texto);display:flex;align-items:center;justify-content:center}
+@media (max-width:900px){.pf{grid-template-columns:1fr}}
+@media (max-width:640px){.form{padding:24px 20px}.campos{grid-template-columns:1fr}}
+/* preguntas */
+.faq{border-bottom:1px solid var(--borde-suave)}
+.faq details{border-top:1px solid var(--borde-suave)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:18px;font-weight:700;color:var(--tinta)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{color:var(--tinta);transition:transform 150ms}
+.faq details[open] summary svg{transform:rotate(180deg);color:var(--frecuencia)}
+.faq details p{color:var(--grafito);max-width:880px;padding:0 0 20px}
+/* pie */
+footer{background:var(--papel);border-top:1px solid var(--borde-suave);padding:40px 0}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer .c{display:flex;flex-direction:column;gap:8px}
+footer .c .caps{color:var(--grafito)}
+footer .c a:not(.btn){font-size:14px;color:var(--tinta);text-decoration:none}
+footer .c a:not(.btn):hover{color:var(--frecuencia);text-decoration:underline}
+footer .frase{font-size:14px;line-height:1.5;color:var(--grafito);max-width:320px}
+footer .base{border-top:1px solid var(--borde-suave);padding-top:16px;margin-top:24px;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--grafito)}
+footer .base a{color:var(--grafito);text-decoration:underline}
+@media (max-width:900px){footer .cols{grid-template-columns:1fr 1fr}footer .cols .c:first-child{grid-column:1/-1}}
+@media (max-width:640px){footer .cols{grid-template-columns:1fr}footer .c .btn{width:100%;height:48px;font-size:16px}footer .base{flex-direction:column-reverse}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--tinta);color:var(--papel);padding:8px 12px;border-radius:6px;z-index:40}
+.skip:focus{left:8px}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Frecuency", "url": "https://frecuency.ai/", "logo": "https://frecuency.ai/favicon.svg", "description": "El analista de datos externo para empresas pequeñas y medianas de Latinoamérica.", "areaServed": "Latinoamérica"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Necesito saber de datos o tener equipo técnico?", "acceptedAnswer": {"@type": "Answer", "text": "Para nada. Existimos para que no tengas que contratar analistas ni aprender herramientas como SQL o Python. Nosotros conectamos tus fuentes, limpiamos tus datos y te entregamos un reporte cada semana, en español simple y con lo que puedes usar."}}, {"@type": "Question", "name": "¿Qué sistemas pueden conectar?", "acceptedAnswer": {"@type": "Answer", "text": "Los más comunes: punto de venta, CRM, tienda en línea, hojas de cálculo y bases de datos. Si tu sistema puede exportar datos, casi seguro podemos trabajar con él. En el diagnóstico lo confirmamos sin costo."}}, {"@type": "Question", "name": "¿En cuánto tiempo veo resultados?", "acceptedAnswer": {"@type": "Answer", "text": "Tu primer tablero queda funcionando unas 2 semanas después de conectar tus sistemas. Desde ese momento empiezas a recibir reportes con tus números reales, explicados en español simple."}}, {"@type": "Question", "name": "¿Qué pasa si mis datos están desordenados?", "acceptedAnswer": {"@type": "Answer", "text": "Es lo normal. Casi nadie los tiene perfectos. Ordenarlos es parte del arranque: limpiamos y cruzamos tus números para que cuadren. Es la parte más valiosa de nuestro trabajo."}}, {"@type": "Question", "name": "¿Cómo cuidan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "Accedemos solo a lo necesario, de preferencia en modo de solo lectura, y no compartimos tu información con nadie."}}]}]</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="onda" viewBox="0 0 24 24" overflow="visible"><path d="M5 13A6 6 0 0 1 11 19" stroke="#2349C9" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M5 8A11 11 0 0 1 16 19" stroke="#2349C9" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M5 3A16 16 0 0 1 21 19" stroke="#2349C9" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="5" cy="19" r="2.8" fill="#D73220"/></symbol>
+</svg>
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="frecuency, inicio"><svg width="23" height="23" aria-hidden="true"><use href="#onda"/></svg><span>frecuency<span class="dot">.</span></span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#problema">El problema</a><a href="#que-hacemos">Qué hacemos</a><a href="#proceso">Proceso</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-sm btn-p" href="#agendar">Agendar diagnóstico</a>
+    <button class="burger" id="abrir" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="top">
+    <a class="logo" href="#inicio" data-cerrar><svg width="23" height="23" aria-hidden="true"><use href="#onda"/></svg><span>frecuency<span class="dot">.</span></span></a>
+    <button class="burger" id="cerrar" style="display:inline-flex;margin:0" aria-label="Cerrar menú"><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <nav aria-label="Menú">
+    <a href="#problema" data-cerrar>El problema</a><a href="#que-hacemos" data-cerrar>Qué hacemos</a><a href="#proceso" data-cerrar>Proceso</a><a href="#precios" data-cerrar>Precios</a><a href="#preguntas" data-cerrar>Preguntas</a>
+  </nav>
+  <a class="btn btn-lg btn-p" href="#agendar" data-cerrar>Agendar diagnóstico</a>
+</div>
+
+<main id="contenido">
+<section class="sec grid" id="inicio">
+  <div class="wrap">
+    <div class="hero">
+      <div class="txt">
+        <h1 class="h1">Tu data en tu <span class="circ">idioma<svg viewBox="0 0 170 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30 C 2 12, 40 2, 90 4 C 140 6, 168 16, 164 32 C 160 50, 100 58, 52 54 C 18 51, 2 44, 10 26" stroke="#D73220" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span class="dot">.</span></h1>
+        <p class="lead">Frecuency es el analista de datos que tu PyME no tiene. Conectamos tus sistemas, ordenamos tus números y te los explicamos en español simple. Tu primer tablero en 2 semanas.</p>
+        <div class="acc">
+          <a class="btn btn-lg btn-p" href="#agendar">Agendar diagnóstico<svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-lg btn-s" href="#proceso">Ver cómo funciona<svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </div>
+      </div>
+      <div class="card" role="img" aria-label="Ejemplo de tablero: ventas de la semana $128,400, subió 12%, fuera del rango esperado. El martes vendiste $18,200, 22% menos que tu martes normal.">
+        <div class="tabs"><div class="l">
+          <span class="tab on"><i class="pt" style="background:#177E63"></i>Punto de venta</span>
+          <span class="tab"><i class="pt" style="background:#2349C9"></i>CRM de clientes</span>
+          <span class="tab"><i class="pt" style="background:#5A564F"></i>Hoja de gastos</span></div>
+          <span class="est caps" style="color:#11634E"><i class="pt7" style="background:#177E63"></i>En vivo</span></div>
+        <div class="cb">
+          <div class="fila"><span class="caps" style="color:var(--grafito)">Ventas de la semana</span><span class="est caps" style="color:var(--pulso-texto)"><i class="pt7" style="background:#D73220"></i>Fuera del rango</span></div>
+          <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="dato">$128,400</span><span class="sube"><svg class="i" width="14" height="14" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Subió 12%</span></div>
+          <span style="font-size:13px;color:var(--grafito)">Comparado con la semana pasada · Arriba del rango esperado</span>
+          <div class="graf"><svg viewBox="0 0 640 150" width="100%" aria-hidden="true" font-family="'Schibsted Grotesk',Arial,sans-serif"><rect x="0" y="40" width="640" height="62" fill="#DCEFE6" opacity=".8"/><line x1="0" x2="640" y1="40" y2="40" stroke="#177E63" stroke-dasharray="3 4"/><line x1="0" x2="640" y1="102" y2="102" stroke="#177E63" stroke-dasharray="3 4"/><path d="M0 100 L30 92 L60 86 L80 96 L100 108 L130 92 L155 80 L185 88 L210 90" stroke="#5A564F" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M210 90 C 300 90, 340 66, 420 66 S 540 52, 600 26" stroke="#2349C9" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="600" cy="26" r="14" fill="#D73220" opacity=".18"/><circle cx="600" cy="26" r="5.5" fill="#D73220"/><text x="0" y="140" font-size="11" fill="#5A564F">Ruido inicial</text><text x="300" y="140" font-size="11" font-weight="700" fill="#2349C9" text-anchor="middle">Señal limpia</text><text x="640" y="140" font-size="11" font-weight="700" fill="#A8261A" text-anchor="end">Pico semanal</text></svg></div>
+          <div class="asoc">
+            <span class="est caps" style="color:var(--frecuencia)"><i class="pt7" style="background:#2349C9"></i>Asociación</span>
+            <span style="font-size:14px;line-height:1.5">El martes vendiste $18,200, 22% menos que tu martes normal. Coincidió con que el punto de venta estuvo caído de 2 a 5 pm. No lo damos por causa hasta confirmarlo.</span>
+            <div class="pie"><span><svg class="i" width="16" height="16" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>¿Por qué cayeron las ventas el martes?</span><a href="#agendar">Ver respuesta</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cifras">
+      <div><span class="dato">2 sem</span><span class="caps">Al primer tablero</span></div>
+      <div><span class="dato">24/7</span><span class="caps">Tus datos al día</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec blanco" id="problema">
+  <div class="wrap stack" style="gap:20px">
+    <h2 class="h2">Tienes los datos. Te falta quien te los explique<span class="dot">.</span></h2>
+    <p class="lead">Frecuency es el analista de datos externo para empresas sin equipo de datos. Casi nunca falta información. El problema es este:</p>
+    <div class="tres" style="margin-top:20px">
+      <div class="sint"><span class="caps">01. Síntoma</span><span class="t18">Información regada</span><p class="body">Tus ventas viven en el punto de venta, tus clientes en el CRM y tus gastos en Excel. Nada se habla entre sí.</p></div>
+      <div class="sint"><span class="caps">02. Síntoma</span><span class="t18">Nadie que la traduzca</span><p class="body">Los reportes existen, pero nadie te dice qué significan ni qué hacer con ellos. Los abres, los miras y los cierras.</p></div>
+      <div class="sint"><span class="caps">03. Síntoma</span><span class="t18">Decisiones a ciegas</span><p class="body">Sin números claros, decides por intuición. A veces sale bien. A veces cuesta caro y no sabes por qué.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grid" id="que-hacemos">
+  <div class="wrap stack" style="gap:32px">
+    <h2 class="h2">Tu analista de datos externo: conecta, ordena, explica<span class="dot">.</span></h2>
+    <div class="tres">
+      <div class="stack" style="gap:12px"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H4v10h5M15 7h5v10h-5M8 12h8"/></svg><span class="t18">Conectamos</span><p class="body">Tu punto de venta, tu CRM, tu tienda en línea y tus hojas de cálculo, en un mismo lugar.</p></div>
+      <div class="stack" style="gap:12px"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zM4 10h16v4H4zM4 16h16v4H4z"/></svg><span class="t18">Ordenamos</span><p class="body">Limpiamos y ordenamos tus números para que cuadren. Es la parte difícil, y la que más cuidamos.</p></div>
+      <div class="stack" style="gap:12px"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span class="t18">Explicamos</span><p class="body">Cada semana sabes qué pasó, si es normal y qué conviene mirar. En español simple, sin tecnicismos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proceso">
+  <div class="wrap stack" style="gap:20px">
+    <h2 class="h2">De sistemas regados a números claros<span class="dot">.</span></h2>
+    <p class="lead">Sin plataformas complicadas ni equipo técnico. Nosotros hacemos la parte difícil. Tú solo lees los números.</p>
+    <div class="pasos" style="margin-top:16px">
+      <div class="paso"><div class="top"><span class="caps">Paso 01</span><span class="n">01 / 03</span></div><span class="t18">Diagnóstico</span><p class="body">Una llamada de 30 minutos. Revisamos qué sistemas usas y qué preguntas quieres responder. Sin costo y sin compromiso.</p><div class="fill"></div><div class="det"><div class="r"><span>Tono: Cercano y claro</span><b>Listo</b></div></div></div>
+      <div class="paso"><div class="top"><span class="caps">Paso 02</span><span class="n">02 / 03</span></div><span class="t18">Conexión y orden</span><p class="body">Conectamos tu punto de venta, tu tienda en línea, tu CRM y tus hojas de cálculo. Limpiamos y cruzamos tus números para que por fin cuadren.</p><div class="fill"></div><div class="det"><div class="r"><span>Clip Terminal POS</span><b>Conectado</b></div><div class="r"><span>Shopify Store</span><b class="w">Ordenando…</b></div></div></div>
+      <div class="paso"><div class="top"><span class="caps">Paso 03</span><span class="n">03 / 03</span></div><span class="t18">Análisis continuo</span><p class="body">Cada semana te contamos qué pasó y si es normal. Si tienes una duda, la preguntas en el chat, en español, y te contestamos con tus datos.</p><div class="fill"></div><div class="det"><div class="q">“¿Por qué cayeron las ventas el martes?”</div><div class="r"><b>Reporte semanal directo</b></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tinta" id="certeza">
+  <div class="wrap stack" style="gap:24px">
+    <h2 class="h2" style="color:var(--papel)">Te decimos qué es seguro y qué no<span class="dot">.</span></h2>
+    <p class="lead">La confianza no viene de gráficas bonitas. Viene de números que están bien y de decirte la verdad sobre lo que sabemos.</p>
+    <div class="cert">
+      <div style="border-top:2px solid #3FBF93"><span class="caps"><i class="pt7" style="background:#3FBF93"></i>Hecho comprobado</span><span class="t18">Decimos lo que sabemos</span><span class="q">“Tus ventas subieron 12% esta semana.”</span><p>Cuando un número está comprobado, te lo decimos directo y sin adornos.</p></div>
+      <div style="border-top:2px solid #7FA6F5"><span class="caps"><i class="pt7" style="background:#7FA6F5"></i>Asociación</span><span class="t18">No confundimos coincidencia con causa</span><span class="q">“El alza coincidió con la quincena.”</span><p>Decimos “coincidió con”. Nunca decimos “porque” sin evidencia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec grid" id="precios">
+  <div class="wrap">
+    <div class="pf">
+      <div class="izq">
+        <h2 class="h2">Cuesta menos que el analista de datos que no tienes<span class="dot">.</span></h2>
+        <p class="body" style="max-width:460px">Cada negocio es distinto. El precio depende de cuántas fuentes conectamos y de qué tan ordenados están tus datos. En el diagnóstico te damos un precio cerrado, sin sorpresas.</p>
+        <div class="hoja">
+          <span class="caps">El analista tradicional</span>
+          <span class="dato">$30,000+<small> al mes</small></span>
+          <p style="font-size:14px;color:var(--grafito)">Súmale reclutamiento, prestaciones y meses de entrenarlo.</p>
+          <div class="sep"><b>Tu precio depende de tu negocio:</b>
+            <span class="li"><i></i>Cuántas fuentes conectamos</span>
+            <span class="li"><i></i>Qué tan ordenados están tus datos hoy</span>
+            <span class="li"><i></i>Con qué frecuencia quieres tus reportes</span></div>
+          <div class="ok"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg><span>En el diagnóstico sales con un precio claro. Sin costo y sin compromiso.</span></div>
+        </div>
+      </div>
+
+      <div id="agendar" class="form" data-form>
+        <div class="normal stack" style="gap:16px">
+          <h2 class="h2">Deja de decidir a ciegas<span class="dot">.</span></h2>
+          <p class="body" style="max-width:520px">El diagnóstico es una llamada de 30 minutos. Revisamos tus sistemas, escuchamos tus preguntas y te decimos con honestidad si te podemos ayudar. Sin costo y sin compromiso.</p>
+          <div class="alerta" role="alert"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v5M12 17.5v.5"/></svg><span>No pudimos enviar tus datos. Lo que escribiste sigue aquí. Inténtalo de nuevo.</span></div>
+          <form id="f" novalidate class="stack" style="gap:16px">
+            <div class="campos">
+              <div class="campo" data-c="nombre"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Escribe tu nombre" aria-describedby="e-nombre"><span class="msg" id="e-nombre"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v5"/></svg><span></span></span></div>
+              <div class="campo" data-c="correo"><label for="correo">Tu correo</label><input id="correo" name="correo" type="email" autocomplete="email" placeholder="Escribe tu correo" aria-describedby="e-correo"><span class="msg" id="e-correo"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v5"/></svg><span></span></span></div>
+              <div class="campo full"><label for="empresa">Nombre de tu empresa</label><input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Cuéntanos cómo se llama tu empresa"></div>
+            </div>
+            <fieldset style="border:0;padding:0;margin:0" class="campo"><legend class="lbl" style="padding:0;margin-bottom:8px;font-size:12px;font-weight:700">Qué sistemas usas</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="sistemas" value="Excel / Sheets"><span>Excel / Sheets</span></label>
+                <label class="chip"><input type="checkbox" name="sistemas" value="Shopify"><span>Shopify</span></label>
+                <label class="chip"><input type="checkbox" name="sistemas" value="Punto de venta"><span>Punto de venta</span></label>
+                <label class="chip"><input type="checkbox" name="sistemas" value="HubSpot / CRM"><span>HubSpot / CRM</span></label>
+              </div>
+              <input id="otros" name="otros" type="text" placeholder="Dinos qué sistemas usas, aunque solo sea Excel" aria-label="Otros sistemas" style="margin-top:8px;text-overflow:ellipsis;height:44px;border:1px solid var(--borde-campo);border-radius:6px;background:var(--papel);padding:0 12px;font:400 14px var(--texto);color:var(--tinta);width:100%">
+            </fieldset>
+            <button class="btn btn-lg btn-p" type="submit" id="enviar"><span class="spin" hidden></span><span id="enviar-t">Agendar diagnóstico</span></button>
+            <span class="nota">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>. Solo usamos tus datos para contactarte.</span>
+          </form>
+        </div>
+        <div class="listo" role="status" aria-live="polite" tabindex="-1" id="listo">
+          <span class="ico"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <h2 class="h2" style="font-size:34px">Recibimos tus datos<span class="dot">.</span></h2>
+          <p class="body" style="max-width:520px">Te escribimos a <b id="mail" style="color:var(--tinta)"></b> para agendar tu llamada de 30 minutos.</p>
+          <p style="font-size:13px;color:var(--grafito)">Si no te llega, revisa tu carpeta de correo no deseado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec blanco" id="preguntas">
+  <div class="wrap stack" style="gap:20px">
+    <h2 class="h2">Lo que nos preguntan antes de empezar<span class="dot">.</span></h2>
+    <div class="faq" id="faq">
+      <details open><summary>¿Necesito saber de datos o tener equipo técnico?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Para nada. Existimos para que no tengas que contratar analistas ni aprender herramientas como SQL o Python. Nosotros conectamos tus fuentes, limpiamos tus datos y te entregamos un reporte cada semana, en español simple y con lo que puedes usar.</p></details>
+      <details><summary>¿Qué sistemas pueden conectar?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Los más comunes: punto de venta, CRM, tienda en línea, hojas de cálculo y bases de datos. Si tu sistema puede exportar datos, casi seguro podemos trabajar con él. En el diagnóstico lo confirmamos sin costo.</p></details>
+      <details><summary>¿En cuánto tiempo veo resultados?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Tu primer tablero queda funcionando unas 2 semanas después de conectar tus sistemas. Desde ese momento empiezas a recibir reportes con tus números reales, explicados en español simple.</p></details>
+      <details><summary>¿Qué pasa si mis datos están desordenados?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Es lo normal. Casi nadie los tiene perfectos. Ordenarlos es parte del arranque: limpiamos y cruzamos tus números para que cuadren. Es la parte más valiosa de nuestro trabajo.</p></details>
+      <details><summary>¿Cómo cuidan mis datos?<svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Accedemos solo a lo necesario, de preferencia en modo de solo lectura, y no compartimos tu información con nadie.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="c" style="gap:12px"><a class="logo" href="#inicio"><svg width="23" height="23" aria-hidden="true"><use href="#onda"/></svg><span>frecuency<span class="dot">.</span></span></a><span class="frase">El analista de datos externo para empresas pequeñas y medianas de Latinoamérica.</span></div>
+      <div class="c"><span class="caps">El sitio</span><a href="#problema">El problema</a><a href="#que-hacemos">Qué hacemos</a><a href="#proceso">Proceso</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></div>
+      <div class="c" style="gap:12px;align-items:flex-start"><span class="caps">Empieza</span><a class="btn btn-sm btn-p" href="#agendar">Agendar diagnóstico</a></div>
+    </div>
+    <div class="base"><span>© 2026 Frecuency</span><a href="/aviso-de-privacidad">Aviso de privacidad</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // menú móvil
+  var m=document.getElementById('menu'),a=document.getElementById('abrir');
+  function abre(v){m.classList.toggle('open',v);a.setAttribute('aria-expanded',v);document.body.style.overflow=v?'hidden':''}
+  a.addEventListener('click',function(){abre(true)});
+  document.getElementById('cerrar').addEventListener('click',function(){abre(false)});
+  m.querySelectorAll('[data-cerrar]').forEach(function(x){x.addEventListener('click',function(){abre(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')abre(false)});
+  window.addEventListener('resize',function(){if(innerWidth>960)abre(false)});
+  // preguntas: una abierta a la vez
+  var ds=document.querySelectorAll('#faq details');
+  ds.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ds.forEach(function(o){if(o!==d)o.open=false})})});
+  // formulario
+  var box=document.querySelector('[data-form]'),f=document.getElementById('f'),btn=document.getElementById('enviar'),sp=btn.querySelector('.spin'),bt=document.getElementById('enviar-t');
+  var campos={nombre:document.getElementById('nombre'),correo:document.getElementById('correo')};
+  function msg(k,t){var c=document.querySelector('[data-c="'+k+'"]');c.classList.toggle('err',!!t);c.querySelector('.msg span').textContent=t||'';campos[k].setAttribute('aria-invalid',!!t)}
+  function val(k){
+    var v=campos[k].value.trim();
+    if(k==='nombre'){msg(k,v?'':'Escribe tu nombre');return !!v}
+    if(!v){msg(k,'Escribe tu correo');return false}
+    if(!/^[^\s@]+@[^\s@]+$/.test(v)){msg(k,'Escribe tu correo');return false}
+    if(!/\.[^\s@.]{2,}$/.test(v)){msg(k,'A tu correo le falta el dominio, por ejemplo .com');return false}
+    msg(k,'');return true;
+  }
+  Object.keys(campos).forEach(function(k){campos[k].addEventListener('blur',function(){val(k)});campos[k].addEventListener('input',function(){if(document.querySelector('[data-c="'+k+'"]').classList.contains('err'))val(k)})});
+  /* Envío a /api/diagnostico (functions/api/diagnostico.js), que manda el
+     evento "diagnostico_solicitado" a Loops. */
+  function enviarDatos(d){
+    var sistemas=d.getAll('sistemas');
+    var otros=(d.get('otros')||'').trim();
+    if(otros)sistemas.push(otros);
+    return fetch('/api/diagnostico',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({nombre:(d.get('nombre')||'').trim(),correo:(d.get('correo')||'').trim(),empresa:(d.get('empresa')||'').trim(),sistemas:sistemas.join(', ')})
+    }).then(function(r){if(!r.ok)throw new Error('envio')});
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(btn.getAttribute('aria-busy')==='true')return;
+    var a=val('nombre'),b=val('correo');
+    if(!a||!b){(a?campos.correo:campos.nombre).focus();return}
+    box.classList.remove('fallo');
+    btn.setAttribute('aria-busy','true');sp.hidden=false;bt.textContent='Enviando';
+    [].forEach.call(f.elements,function(x){if(x!==btn)x.readOnly=true});
+    var d=new FormData(f);
+    enviarDatos(d).then(function(){
+      document.getElementById('mail').textContent=campos.correo.value.trim();
+      box.classList.add('enviado');document.getElementById('listo').focus();
+    }).catch(function(){
+      box.classList.add('fallo');
+    }).then(function(){
+      btn.removeAttribute('aria-busy');sp.hidden=true;bt.textContent='Agendar diagnóstico';
+      [].forEach.call(f.elements,function(x){x.readOnly=false});
+    });
+  });
+})();
+</script>
+</body>
+</html>
