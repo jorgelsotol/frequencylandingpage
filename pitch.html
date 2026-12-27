@@ -205,20 +205,27 @@ thead th{font-weight:700}tbody th{font-weight:700}tbody th,tbody td{border-top:1
   </div>
 </div></section>
 
-<!-- 8. Preguntas frecuentes -->
+<!-- 8. Preguntas frecuentes, con el mismo acordeón de la portada -->
 <style>
-.pf{padding:0 24px}.pf div{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--linea)}.pf div:first-child{border-top:0}.pf dt{font-weight:700}
-@media(min-width:1024px){.pf div{grid-template-columns:1fr 1.7fr;gap:48px}}
+.faq{display:grid;gap:12px}.faq details{interpolate-size:allow-keywords}.faq details[open]{border-color:rgba(35,73,201,.35)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:12px 16px;font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.01em}.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:20px;height:20px;flex:none}.faq details[open] summary svg{transform:scaleY(-1)}
+.faq p{padding:0 16px 16px;color:var(--grafito);font-size:17px;max-width:672px}
+.faq details::details-content{block-size:0;overflow:clip;transition:block-size .2s cubic-bezier(.4,0,.2,1),content-visibility .2s allow-discrete}.faq details[open]::details-content{block-size:auto}
+@media(max-width:1023px){.preg .cta{display:none}}
+@media(min-width:1024px){.preg{display:grid;grid-template-columns:1fr 1.6fr;column-gap:64px;align-items:start}.preg .head{gap:24px;margin:0}}
+@media(prefers-reduced-motion:reduce){.faq details::details-content{transition:none}}
 </style>
-<section id="preguntas"><div class="w">
-  <div class="head"><h2>Cinco dudas frecuentes, con su respuesta</h2></div>
-  <dl class="hoja pf">
-    <div><dt>No tengo tiempo.</dt><dd>Son 15 minutos cada 2 semanas en videollamada, o notas de voz por WhatsApp. Si lo autorizas, nosotros proponemos los temas. Tú das el visto bueno.</dd></div>
-    <div><dt>No quiero bailar ni perder seriedad.</dt><dd>No sales a cámara. El contenido usa tu voz real, es educativo y sobrio. Lleva la institución de tu título, tu cédula profesional y tu certificado de especialidad vigente. No se publica sin tu visto bueno.</dd></div>
-    <div><dt>Ya tengo pacientes por recomendación.</dt><dd>Quien llega por recomendación también te busca en Google antes de agendar. Le puede pasar que encuentre datos desactualizados.</dd></div>
-    <div><dt>¿Qué pasa con mi cuenta y mis datos?</dt><dd>La cuenta profesional es tuya y tu perfil personal queda aparte. Antes de empezar recibes el aviso de privacidad. También firmas un consentimiento escrito para usar tu voz, revisado por un abogado. Si terminas el servicio, borramos tus archivos de nuestros sistemas.</dd></div>
-    <div><dt>¿Me garantizan salir primero en Google?</dt><dd>No. No vendemos esa promesa. Trabajamos para que quien te busque encuentre tus datos de contacto vigentes y una presencia profesional.</dd></div>
-  </dl>
+<section id="preguntas"><div class="w preg">
+  <div class="head"><h2>Cinco dudas frecuentes, con su respuesta</h2>
+    <div class="cta"><a class="btn" data-cta href="#cierre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg>Agenda tu diagnóstico gratis</a><p class="nota">Revisamos tu presencia digital, no es un diagnóstico médico.</p></div></div>
+  <div class="faq">
+    <details class="hoja" open><summary>No tengo tiempo.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Son 15 minutos cada 2 semanas en videollamada, o notas de voz por WhatsApp. Si lo autorizas, nosotros proponemos los temas. Tú das el visto bueno.</p></details>
+    <details class="hoja"><summary>No quiero bailar ni perder seriedad.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>No sales a cámara. El contenido usa tu voz real, es educativo y sobrio. Lleva la institución de tu título, tu cédula profesional y tu certificado de especialidad vigente. No se publica sin tu visto bueno.</p></details>
+    <details class="hoja"><summary>Ya tengo pacientes por recomendación.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Quien llega por recomendación también te busca en Google antes de agendar. Le puede pasar que encuentre datos desactualizados.</p></details>
+    <details class="hoja"><summary>¿Qué pasa con mi cuenta y mis datos?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>La cuenta profesional es tuya y tu perfil personal queda aparte. Antes de empezar recibes el aviso de privacidad. También firmas un consentimiento escrito para usar tu voz, revisado por un abogado. Si terminas el servicio, borramos tus archivos de nuestros sistemas.</p></details>
+    <details class="hoja"><summary>¿Me garantizan salir primero en Google?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>No. No vendemos esa promesa. Trabajamos para que quien te busque encuentre tus datos de contacto vigentes y una presencia profesional.</p></details>
+  </div>
 </div></section>
 
 <!-- 9. Cierre -->
